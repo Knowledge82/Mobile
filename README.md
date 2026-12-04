@@ -79,6 +79,7 @@ Mobile/                          ← личный репозиторий (GitHub
 │   ├── check_flutter_version.sh  ← сверка установленного Flutter/Dart с ожидаемой версией
 │   ├── make_background.py        ← генератор фона модуля 03 (картинка рисуется кодом, без лицензии)
 │   ├── make_leaves.py            ← генератор листвы для первого экрана модуля 04
+│   ├── clean_builds.sh           ← чистка build/ и .dart_tool/ у всех проектов (место в home)
 │   └── set_android_min_sdk.sh    ← поднимает minSdk Android до 24 (нужно плагинам Firebase)
 ├── docs/                        ← конспекты по упражнениям
 │   ├── index.md
@@ -561,9 +562,16 @@ find ~/Projects -type d \( -name build -o -name .dart_tool \) -prune -exec du -s
 **Реальный случай (26.11.2026).** При `flutter run` на ex00 сборка прошла, приложение установилось, а затем упала отладочная сессия: `FileSystemException: writeFrom failed ... No space left on device, errno = 28` (Flutter копирует временный `app.dill` в `build/` проекта, а проект лежит в home). `df -h` показал `/dev/sdb 4.7G 4.7G 45M 100% /home/<login>`, при этом в `/goinfre` было свободно 188 ГБ. Скрипт тут ни при чём: `GRADLE_USER_HOME`, `PUB_CACHE` и Android SDK были вне home. Съели home каталоги `build/` проектов. `flutter clean` в ex00 и ex01 вернул 2.3 ГБ (50% свободно).
 Две соседние безобидные строки того же лога: `INSTALL_FAILED_UPDATE_INCOMPATIBLE ... signatures do not match` означает, что на телефоне стояла сборка с другим debug-ключом (из другого дома/машины); Flutter сам удаляет старую и ставит новую (`Uninstalling old version...`), данные приложения теряются, больше ничего. Остальное (`Impeller`, `Width is zero`) это обычные сообщения запуска.
 
+Быстрая очистка всех проектов одной командой (работает и без Flutter): [`tools/clean_builds.sh`](tools/clean_builds.sh). Флаг `-n` только показывает размеры, `-k <проект>` чистит всё, кроме проекта, над которым вы сейчас работаете:
+
+```bash
+tools/clean_builds.sh -n                         # посмотреть
+tools/clean_builds.sh -k mobileModule00/ex02     # почистить всё, кроме ex02
+```
+
 Правила гигиены:
 
-1. Закончили упражнение, сделали `flutter clean`. Держите в home не больше одного-двух собранных Flutter-проектов одновременно.
+1. Закончили упражнение, сделали `flutter clean` (или `tools/clean_builds.sh`). Держите в home не больше одного-двух собранных Flutter-проектов одновременно.
 2. Не копируем проекты «про запас».
 3. После установки окружения один раз проверяем `du` (см. камень про Android CLI в [3.6](#36-подводные-камни)).
 
