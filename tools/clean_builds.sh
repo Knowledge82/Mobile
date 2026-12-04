@@ -13,6 +13,7 @@
 # Что удаляется в каждом проекте (всё пересоздаётся при следующем flutter run):
 #   build/   .dart_tool/   android/.gradle/   android/.kotlin/
 # Исходники, pubspec.lock, android/local.properties и прочее НЕ трогаются.
+# Перед удалением останавливает демоны Gradle/Kotlin (см. комментарий ниже).
 # Flutter для этого не нужен (можно запускать, даже когда он сломан).
 # =============================================================================
 set -euo pipefail
@@ -30,6 +31,16 @@ while [ $# -gt 0 ]; do
 	esac
 	shift
 done
+
+# Демоны Gradle и Kotlin живут после сборки и держат блокировки каталогов
+# android/.gradle. Если удалить каталог у них из-под носа, следующая сборка падает
+# с «Cannot lock execution history cache ... already been locked by this process».
+# Поэтому перед удалением останавливаем их (они запустятся сами при следующей сборке).
+if [ "$DRY" -eq 0 ] && pgrep -u "$(id -u)" -f 'GradleDaemon|KotlinCompileDaemon' >/dev/null 2>&1; then
+	echo "Останавливаю демоны Gradle/Kotlin (иначе они держат блокировки)"
+	pkill -u "$(id -u)" -f 'GradleDaemon|KotlinCompileDaemon' || true
+	sleep 1
+fi
 
 total=0
 while IFS= read -r pub; do
