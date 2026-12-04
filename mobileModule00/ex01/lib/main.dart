@@ -45,8 +45,6 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       body: SafeArea(
         child: Center(
-          // Center gives the scroll view "loose" limits (0..height of the area),
-          // so a short content stays in the middle and a long one scrolls
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(
