@@ -44,41 +44,29 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              //0..inf
-              child: ConstrainedBox(
-                // 0..776 from LayoutBuilder 800-24=776
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 480),
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            _isHello ? _helloText : _initialText,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.headlineMedium,
-                          ),
-                          const SizedBox(
-                            height: 24,
-                          ), //empty space between text and button
-                          ElevatedButton(
-                            onPressed: _onButtonPressed, // w/o "()" - pointer on function
-                            child: const Text('Click me'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+        child: Center(
+          // Center gives the scroll view "loose" limits (0..height of the area),
+          // so a short content stays in the middle and a long one scrolls
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  _isHello ? _helloText : _initialText,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
-              ),
-            );
-          },
+                const SizedBox(
+                  height: 24,
+                ), //empty space between text and button
+                ElevatedButton(
+                  onPressed: _onButtonPressed, // w/o "()" - pointer on function
+                  child: const Text('Click me'),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
