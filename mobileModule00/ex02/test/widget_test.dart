@@ -32,10 +32,7 @@ void main() {
     }
   });
 
-  // ВКЛЮЧИТЬ после слоя 4 (когда у кнопок появится обработчик с debugPrint):
-  // удалить строку `skip: true,` ниже. (У testWidgets skip это bool, а не строка.)
   testWidgets('every button prints its text to the debug console',
-      skip: true, // layer 4: button handler is not implemented yet
       (WidgetTester tester) async {
     final List<String?> printed = <String?>[];
     final original = debugPrint;

@@ -57,6 +57,12 @@ class _CalculatorPageState extends State<CalculatorPage> {
   final TextEditingController _resultController =
       TextEditingController(text: '0');
 
+  // un boton pulsado: por ahora solo salida a la consola (por requisito del sujeto).
+  // en ex03 aqui aparecera la logica de la calculadora
+  void _onKeyPressed(String label) {
+    debugPrint('button pressed :$label');
+  }
+
   //liberacion de los recursos
   @override
   void dispose() {
@@ -92,7 +98,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
                 ),
                 Expanded(
                   flex: isLandscape ? 2 : 3,
-                  child: const _Keypad(),
+                  child: _Keypad(onKeyPressed: _onKeyPressed),
                 ),
               ],
             ),
@@ -130,7 +136,7 @@ class _Display extends StatelessWidget {
           Expanded(
             child: _DisplayField(
               controller: resultController,
-              style: textTheme.headlineSmall
+              style: textTheme.headlineSmall,
             ),
           ),
         ],
@@ -166,7 +172,9 @@ class _DisplayField extends StatelessWidget {
 }
 
 class _Keypad extends StatelessWidget {
-  const _Keypad();
+  const _Keypad({required this.onKeyPressed});
+
+  final ValueChanged<String> onKeyPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -181,13 +189,16 @@ class _Keypad extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final _CalcKey key in row)
-                  Expanded(
-                    flex: key.flex,
-                    child: Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: _CalcButton(label: key.label),
+                    Expanded(
+                      flex: key.flex,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: _CalcButton(
+                          label: key.label,
+                          onPressed: onKeyPressed,
+                        ),
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -198,13 +209,14 @@ class _Keypad extends StatelessWidget {
 }
 
 class _CalcButton extends StatelessWidget {
-  const _CalcButton({required this.label});
+  const _CalcButton({required this.label, required this.onPressed});
 
   final String label;
+  final ValueChanged<String> onPressed;
 
   @override
   Widget build(BuildContext context) {
-    void handlePressed() {} // layer 4
+    void handlePressed() => onPressed(label); // el boton solo avisa hacia arriba
 
     final ButtonStyle style = FilledButton.styleFrom(padding: EdgeInsets.zero);
     final Widget text = FittedBox(
@@ -215,9 +227,9 @@ class _CalcButton extends StatelessWidget {
     return _accentLabels.contains(label)
         ? FilledButton(onPressed: handlePressed, style: style, child: text)
         : FilledButton.tonal(
-          onPressed: handlePressed,
-          style: style,
-          child: text,
+            onPressed: handlePressed,
+            style: style,
+            child: text,
           );
   }
 }
