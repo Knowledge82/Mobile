@@ -38,7 +38,8 @@ const List<List<_CalcKey>> _keyRows = [
   [_CalcKey('0', flex: 2), _CalcKey('.'), _CalcKey('=', flex: 2)],
 ];
 
-// boton de color acentuado (acciones y operadores)
+// boton de color acentuado (acciones y operadores).
+// lo unico que nos interesa es "esta dentro?"
 const Set<String> _accentLabels = {'C', 'AC', '+', '-', '*', '/', '='};
 
 // createState su unico proposito
@@ -58,12 +59,12 @@ class _CalculatorPageState extends State<CalculatorPage> {
       TextEditingController(text: '0');
 
   // un boton pulsado: por ahora solo salida a la consola (por requisito del sujeto).
-  // en ex03 aqui aparecera la logica de la calculadora
+  // luego aqui aparecera la logica de la calculadora
   void _onKeyPressed(String label) {
     debugPrint('button pressed :$label');
   }
 
-  //liberacion de los recursos
+  // liberacion de los recursos
   @override
   void dispose() {
     _expressionController.dispose();
@@ -71,7 +72,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     super.dispose();
   }
 
-  //build se llama a menudo, asi que dentro nada pesado o cosas tipo TextEditingController()
+  // build se llama a menudo, asi que dentro nada pesado o cosas tipo TextEditingController()
   @override
   Widget build(BuildContext context) {
     final bool isLandscape =
