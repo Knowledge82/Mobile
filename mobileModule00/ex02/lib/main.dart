@@ -155,10 +155,9 @@ class _DisplayField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
-      controller: controller,
-      readOnly: true,
-      showCursor: false,
-      expands: true,
+      controller: controller, // guarda el texto
+      readOnly: true, // prohibimos escritura
+      expands: true, // ocupar todo, no solo una linia
       maxLines: null, // obligatorio con expands: null
       textAlign: TextAlign.end, // respetando RTL
       textAlignVertical: TextAlignVertical.center,
