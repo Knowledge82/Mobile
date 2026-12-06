@@ -164,7 +164,7 @@ class _DisplayField extends StatelessWidget {
       style: style,
       decoration: const InputDecoration(
         border: InputBorder.none,
-        isDense: true,// menos standard vertical paddings
+        isDense: true, // menos standard vertical paddings
         contentPadding: EdgeInsets.zero,
       ),
     );
