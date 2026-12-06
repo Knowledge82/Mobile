@@ -3,8 +3,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:calculator_app/main.dart';
 
 const List<String> _labels = [
-  '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
-  '.', 'AC', 'C', '=', '+', '-', '*', '/',
+  '0',
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '.',
+  'AC',
+  'C',
+  '=',
+  '+',
+  '-',
+  '*',
+  '/',
 ];
 
 void _setScreen(WidgetTester tester, Size size) {
@@ -24,20 +40,23 @@ Future<void> _tapKeys(WidgetTester tester, String keys) async {
 
 // Текст поля: 0 это выражение (верхнее), 1 это результат (нижнее).
 String _text(WidgetTester tester, int index) {
-  final List<TextField> fields =
-      tester.widgetList<TextField>(find.byType(TextField)).toList();
+  final List<TextField> fields = tester
+      .widgetList<TextField>(find.byType(TextField))
+      .toList();
   return fields[index].controller!.text;
 }
 
 void main() {
-  testWidgets('shows AppBar, two fields with 0 and all buttons',
-      (WidgetTester tester) async {
+  testWidgets('shows AppBar, two fields with 0 and all buttons', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
 
     expect(find.widgetWithText(AppBar, 'Calculator'), findsOneWidget);
 
-    final List<TextField> fields =
-        tester.widgetList<TextField>(find.byType(TextField)).toList();
+    final List<TextField> fields = tester
+        .widgetList<TextField>(find.byType(TextField))
+        .toList();
     expect(fields.length, 2);
     expect(fields.map((TextField f) => f.controller!.text), ['0', '0']);
 
@@ -47,8 +66,9 @@ void main() {
     }
   });
 
-  testWidgets('every button prints its text to the debug console',
-      (WidgetTester tester) async {
+  testWidgets('every button prints its text to the debug console', (
+    WidgetTester tester,
+  ) async {
     final List<String?> printed = <String?>[];
     final original = debugPrint;
     debugPrint = (String? message, {int? wrapWidth}) => printed.add(message);
@@ -59,15 +79,13 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, label));
     }
 
-    expect(
-      printed,
-      _labels.map((String l) => 'button pressed :$l').toList(),
-    );
+    expect(printed, _labels.map((String l) => 'button pressed :$l').toList());
   });
 
   group('calculator flows', () {
-    testWidgets('example from the subject: 59-89+-20/6',
-        (WidgetTester tester) async {
+    testWidgets('example from the subject: 59-89+-20/6', (
+      WidgetTester tester,
+    ) async {
       _setScreen(tester, const Size(400, 800));
       await tester.pumpWidget(const MyApp());
 
@@ -79,8 +97,9 @@ void main() {
       expect(_text(tester, 1), '-33.333333333333336');
     });
 
-    testWidgets('priority of operations: 1+2*3-5/2 = 4.5',
-        (WidgetTester tester) async {
+    testWidgets('priority of operations: 1+2*3-5/2 = 4.5', (
+      WidgetTester tester,
+    ) async {
       _setScreen(tester, const Size(400, 800));
       await tester.pumpWidget(const MyApp());
 
@@ -89,8 +108,9 @@ void main() {
       expect(_text(tester, 1), '4.5');
     });
 
-    testWidgets('C deletes the last char, AC clears everything',
-        (WidgetTester tester) async {
+    testWidgets('C deletes the last char, AC clears everything', (
+      WidgetTester tester,
+    ) async {
       _setScreen(tester, const Size(400, 800));
       await tester.pumpWidget(const MyApp());
 
@@ -106,8 +126,9 @@ void main() {
       expect(_text(tester, 1), '0');
     });
 
-    testWidgets('division by zero shows Error and the app keeps working',
-        (WidgetTester tester) async {
+    testWidgets('division by zero shows Error and the app keeps working', (
+      WidgetTester tester,
+    ) async {
       _setScreen(tester, const Size(400, 800));
       await tester.pumpWidget(const MyApp());
 
@@ -130,8 +151,9 @@ void main() {
       expect(_text(tester, 0).length, lessThanOrEqualTo(50));
     });
 
-    testWidgets('rotation in the middle of an expression keeps the text',
-        (WidgetTester tester) async {
+    testWidgets('rotation in the middle of an expression keeps the text', (
+      WidgetTester tester,
+    ) async {
       _setScreen(tester, const Size(400, 800));
       await tester.pumpWidget(const MyApp());
       await _tapKeys(tester, '12+34=');
@@ -151,8 +173,9 @@ void main() {
     Size(800, 360), // телефон, ландшафт
     Size(1280, 800), // планшет или окно браузера
   ]) {
-    testWidgets('no layout errors at ${size.width}x${size.height}',
-        (WidgetTester tester) async {
+    testWidgets('no layout errors at ${size.width}x${size.height}', (
+      WidgetTester tester,
+    ) async {
       _setScreen(tester, size);
       await tester.pumpWidget(const MyApp());
       await _tapKeys(tester, '59-89+-20/6=');

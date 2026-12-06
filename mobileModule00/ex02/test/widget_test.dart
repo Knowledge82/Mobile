@@ -3,8 +3,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ex02/main.dart';
 
 const List<String> _labels = [
-  '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
-  '.', 'AC', 'C', '=', '+', '-', '*', '/',
+  '0',
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '.',
+  'AC',
+  'C',
+  '=',
+  '+',
+  '-',
+  '*',
+  '/',
 ];
 
 void _setScreen(WidgetTester tester, Size size) {
@@ -15,14 +31,16 @@ void _setScreen(WidgetTester tester, Size size) {
 }
 
 void main() {
-  testWidgets('shows AppBar, two fields with 0 and all buttons',
-      (WidgetTester tester) async {
+  testWidgets('shows AppBar, two fields with 0 and all buttons', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
 
     expect(find.widgetWithText(AppBar, 'Calculator'), findsOneWidget);
 
-    final List<TextField> fields =
-        tester.widgetList<TextField>(find.byType(TextField)).toList();
+    final List<TextField> fields = tester
+        .widgetList<TextField>(find.byType(TextField))
+        .toList();
     expect(fields.length, 2);
     expect(fields.map((TextField f) => f.controller!.text), ['0', '0']);
 
@@ -32,8 +50,9 @@ void main() {
     }
   });
 
-  testWidgets('every button prints its text to the debug console',
-      (WidgetTester tester) async {
+  testWidgets('every button prints its text to the debug console', (
+    WidgetTester tester,
+  ) async {
     final List<String?> printed = <String?>[];
     final original = debugPrint;
     debugPrint = (String? message, {int? wrapWidth}) => printed.add(message);
@@ -44,10 +63,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, label));
     }
 
-    expect(
-      printed,
-      _labels.map((String l) => 'button pressed :$l').toList(),
-    );
+    expect(printed, _labels.map((String l) => 'button pressed :$l').toList());
   });
 
   for (final Size size in const <Size>[
@@ -56,8 +72,9 @@ void main() {
     Size(800, 360), // телефон, ландшафт
     Size(1280, 800), // планшет или окно браузера
   ]) {
-    testWidgets('no layout errors at ${size.width}x${size.height}',
-        (WidgetTester tester) async {
+    testWidgets('no layout errors at ${size.width}x${size.height}', (
+      WidgetTester tester,
+    ) async {
       _setScreen(tester, size);
       await tester.pumpWidget(const MyApp());
 

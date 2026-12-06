@@ -53,10 +53,12 @@ class CalculatorPage extends StatefulWidget {
 class _CalculatorPageState extends State<CalculatorPage> {
   static const double _maxContentWidth = 600;
 
-  final TextEditingController _expressionController =
-      TextEditingController(text: '0');
-  final TextEditingController _resultController =
-      TextEditingController(text: '0');
+  final TextEditingController _expressionController = TextEditingController(
+    text: '0',
+  );
+  final TextEditingController _resultController = TextEditingController(
+    text: '0',
+  );
 
   // un boton pulsado: por ahora solo salida a la consola (por requisito del sujeto).
   // luego aqui aparecera la logica de la calculadora
@@ -80,15 +82,19 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Calculator'), // const = se crea 1 vez en la compilacion
+        title: const Text(
+          'Calculator',
+        ), // const = se crea 1 vez en la compilacion
         centerTitle: true,
       ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-            child: Column( // pila vertical de los hijos
-              crossAxisAlignment: CrossAxisAlignment.stretch, //stretch = toda la anchura para cada hijo
+            child: Column(
+              // pila vertical de los hijos
+              crossAxisAlignment: CrossAxisAlignment
+                  .stretch, //stretch = toda la anchura para cada hijo
               children: [
                 Expanded(
                   flex: isLandscape ? 1 : 2,
@@ -216,7 +222,8 @@ class _CalcButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void handlePressed() => onPressed(label); // el boton solo avisa hacia arriba
+    void handlePressed() =>
+        onPressed(label); // el boton solo avisa hacia arriba
 
     final ButtonStyle style = FilledButton.styleFrom(padding: EdgeInsets.zero);
     final Widget text = FittedBox(

@@ -163,8 +163,8 @@ CalcState _operator(CalcState state, String op) {
 
   // Выражение заканчивается оператором. Минус, стоящий в начале или сразу
   // после другого оператора, это знак числа: после него допустима только цифра.
-  final bool lastIsSign = last == '-' &&
-      (e.length == 1 || _operators.contains(e[e.length - 2]));
+  final bool lastIsSign =
+      last == '-' && (e.length == 1 || _operators.contains(e[e.length - 2]));
   if (lastIsSign) return state;
 
   // Последний символ это бинарный оператор.

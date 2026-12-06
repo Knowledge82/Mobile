@@ -253,7 +253,16 @@ void main() {
 
   group('calculate и formatNumber', () {
     test('calculate не бросает исключений', () {
-      for (final String e in ['', '+', '5+', '1/0', '1..2', '(1)', 'abc', '--']) {
+      for (final String e in [
+        '',
+        '+',
+        '5+',
+        '1/0',
+        '1..2',
+        '(1)',
+        'abc',
+        '--',
+      ]) {
         expect(() => calculate(e), returnsNormally);
       }
     });
@@ -274,18 +283,24 @@ void main() {
 
   group('CalcState', () {
     test('равенство по значению', () {
-      expect(const CalcState(expression: '1', result: '2'),
-          const CalcState(expression: '1', result: '2'));
-      expect(const CalcState(expression: '1', result: '2'),
-          isNot(const CalcState(expression: '1', result: '3')));
+      expect(
+        const CalcState(expression: '1', result: '2'),
+        const CalcState(expression: '1', result: '2'),
+      );
+      expect(
+        const CalcState(expression: '1', result: '2'),
+        isNot(const CalcState(expression: '1', result: '3')),
+      );
       expect(
         const CalcState(expression: '1', result: '2').hashCode,
         const CalcState(expression: '1', result: '2').hashCode,
       );
     });
     test('toString читается', () {
-      expect(const CalcState().toString(),
-          'CalcState(expression: 0, result: 0)');
+      expect(
+        const CalcState().toString(),
+        'CalcState(expression: 0, result: 0)',
+      );
     });
   });
 
@@ -294,8 +309,24 @@ void main() {
     test('ни исключений, ни нарушения правил ввода', () {
       final Random random = Random(42);
       const List<String> keys = [
-        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
-        '.', '+', '-', '*', '/', 'C', 'AC', '=',
+        '0',
+        '1',
+        '2',
+        '3',
+        '4',
+        '5',
+        '6',
+        '7',
+        '8',
+        '9',
+        '.',
+        '+',
+        '-',
+        '*',
+        '/',
+        'C',
+        'AC',
+        '=',
       ];
       CalcState state = const CalcState();
 
@@ -322,8 +353,11 @@ void main() {
         expect(e.startsWith('--'), isFalse, reason: why);
 
         final String r = state.result;
-        expect(r == errorText || double.tryParse(r) != null, isTrue,
-            reason: why);
+        expect(
+          r == errorText || double.tryParse(r) != null,
+          isTrue,
+          reason: why,
+        );
       }
     });
   });
