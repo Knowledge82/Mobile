@@ -253,7 +253,16 @@ void main() {
     test('пустое выражение (не должно возникать) не роняет ввод', () {
       const CalcState empty = CalcState(expression: '', result: '0');
       for (final String key in const <String>[
-        '0', '1', '.', '+', '-', '*', '/', 'C', 'AC', '=',
+        '0',
+        '1',
+        '.',
+        '+',
+        '-',
+        '*',
+        '/',
+        'C',
+        'AC',
+        '=',
       ]) {
         expect(() => pressKey(empty, key), returnsNormally);
       }

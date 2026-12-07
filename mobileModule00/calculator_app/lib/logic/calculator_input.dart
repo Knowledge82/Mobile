@@ -28,8 +28,12 @@ class CalcState {
   @override
   bool operator ==(Object other) =>
       other is CalcState &&
+      /// es nustro CalcState?
       other.expression == expression &&
+      /// strings iguales?
       other.result == result;
+
+  /// result igual?
 
   @override
   int get hashCode => Object.hash(expression, result);

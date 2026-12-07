@@ -1,10 +1,10 @@
 // puro Dart aqui sin Flutter.
 // hacemos calculos de una String.
 
-// Ejemplos: 
+// Ejemplos:
 // "1+2*3-5/2" = 4.5;
 // "59-89+-20/6" = -33.333333333333336;
-// "5--3" = 8 
+// "5--3" = 8
 
 /// Error de evaluación: expresión incorrecta, división por cero, desbordamiento.
 class CalcError implements Exception {
@@ -22,11 +22,13 @@ double evaluate(String source) {
   final _Parser parser = _Parser(source);
   final double value = parser.parseExpression();
   parser.expectEnd();
-    return value;
+  return value;
 }
 
 bool _isDigit(String ch) {
-  final int code = ch.codeUnitAt(0); // no hay char en Dart, siempre es una String
+  final int code = ch.codeUnitAt(
+    0,
+  ); // no hay char en Dart, siempre es una String
   return code >= 48 && code <= 57; // '0'..'9'
 }
 
