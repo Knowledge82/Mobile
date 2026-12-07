@@ -1,25 +1,28 @@
-// Правила ввода калькулятора: что происходит с выражением и результатом при
-// нажатии каждой кнопки. Чистый Dart (без Flutter): вход «состояние + кнопка»,
-// выход «новое состояние». Благодаря этому всю логику можно проверять тестами
-// без экрана, а интерфейс остаётся тонкой оболочкой.
+// Reglas de entrada de la calculadora: qué ocurre con la expresión y con el
+// resultado al pulsar cada botón. Dart puro (sin Flutter): entrada «estado +
+// botón», salida «estado nuevo». Así toda la lógica se puede probar con tests
+// sin pantalla, y la interfaz queda como una capa fina.
 //
-// Два уровня защиты от падений:
-//   1) ввод не пускает мусор (две точки в числе, «5*/», ведущие нули и т. д.);
-//   2) вычисление всё равно защищено: любая ошибка превращается в 'Error'.
+// Dos niveles de protección contra caídas:
+//   1) la entrada no deja pasar basura (dos puntos en un número, «5*/»,
+//      ceros a la izquierda, etc.);
+//   2) el cálculo también está protegido: cualquier error se convierte en
+//      'Error'.
 
 import 'expression_evaluator.dart';
 
-/// Текст в поле результата, когда посчитать нельзя.
+/// Texto del campo de resultado cuando no se puede calcular.
 const String errorText = 'Error';
 
-/// Предел длины выражения. Нужен, чтобы выражение не росло бесконечно
-/// (поле на экране маленькое, а парсеру незачем получать мегабайты).
+/// Límite de longitud de la expresión. Hace falta para que la expresión no
+/// crezca sin fin (el campo en pantalla es pequeño y el analizador no tiene
+/// por qué recibir megabytes).
 const int maxExpressionLength = 50;
 
 const String _zero = '0';
 const Set<String> _operators = {'+', '-', '*', '/'};
 
-/// Что показывают два поля калькулятора.
+/// Lo que muestran los dos campos de la calculadora.
 class CalcState {
   const CalcState({this.expression = _zero, this.result = _zero});
 
@@ -39,8 +42,8 @@ class CalcState {
   String toString() => 'CalcState(expression: $expression, result: $result)';
 }
 
-/// Главная функция: применяет нажатие кнопки [key] к состоянию [state].
-/// Неизвестная кнопка не меняет ничего. Никогда не бросает исключений.
+/// Función principal: aplica la pulsación del botón [key] al estado [state].
+/// Un botón desconocido no cambia nada. Nunca lanza excepciones.
 CalcState pressKey(CalcState state, String key) {
   switch (key) {
     case 'AC':
@@ -65,11 +68,11 @@ CalcState pressKey(CalcState state, String key) {
   }
 }
 
-/// Считает выражение и возвращает текст для поля результата. Никогда не
-/// бросает исключений: любая проблема даёт 'Error'.
+/// Calcula la expresión y devuelve el texto para el campo de resultado. Nunca
+/// lanza excepciones: cualquier problema da 'Error'.
 String calculate(String expression) {
   try {
-    // Оборванное выражение ("5+", "5*-") считаем без хвостовых операторов.
+    // Una expresión cortada ("5+", "5*-") se calcula sin los operadores finales.
     String text = expression;
     while (text.isNotEmpty && _operators.contains(text[text.length - 1])) {
       text = text.substring(0, text.length - 1);
@@ -79,14 +82,14 @@ String calculate(String expression) {
   } on CalcError {
     return errorText;
   } catch (_) {
-    // Страховка «приложение никогда не падает»: даже непредвиденная ошибка
-    // не должна дойти до пользователя как краш.
+    // Red de seguridad «la aplicación nunca se cae»: ni siquiera un error
+    // imprevisto debe llegar al usuario como un fallo.
     return errorText;
   }
 }
 
-/// Красивая запись числа: целые без ".0", дроби полным `double` (как на
-/// картинке сабжа: -33.333333333333336).
+/// Escritura bonita del número: los enteros sin ".0", las fracciones con el
+/// `double` completo (como en la imagen del sujeto: -33.333333333333336).
 String formatNumber(double value) {
   if (value == value.truncateToDouble() && value.abs() < 1e15) {
     return value.toInt().toString(); // 6.0 -> "6", -0.0 -> "0"
@@ -96,7 +99,7 @@ String formatNumber(double value) {
 }
 
 // ---------------------------------------------------------------------------
-// Ввод
+// Entrada
 // ---------------------------------------------------------------------------
 
 bool _isDigitChar(String ch) {
@@ -107,8 +110,8 @@ bool _isDigitChar(String ch) {
 CalcState _withExpression(CalcState state, String expression) =>
     CalcState(expression: expression, result: state.result);
 
-/// Хвост выражения из цифр и точек: текущее вводимое число ("" если выражение
-/// заканчивается оператором).
+/// Cola de la expresión formada por dígitos y puntos: el número que se está
+/// escribiendo ("" si la expresión termina en un operador).
 String _trailingNumber(String expression) {
   int i = expression.length;
   while (i > 0 &&
@@ -118,8 +121,9 @@ String _trailingNumber(String expression) {
   return expression.substring(i);
 }
 
-// Цифра. "0" в начале это заглушка: первая цифра заменяет её. Ведущие нули
-// в числе ("000123", "5+007") не копятся: единственный "0" заменяется цифрой.
+// Dígito. El "0" del principio es un marcador de posición: el primer dígito lo
+// sustituye. Los ceros a la izquierda de un número ("000123", "5+007") no se
+// acumulan: un único "0" se sustituye por el dígito.
 CalcState _digit(CalcState state, String digit) {
   final String e = state.expression;
   if (e == _zero) return _withExpression(state, digit);
@@ -130,7 +134,8 @@ CalcState _digit(CalcState state, String digit) {
   return _withExpression(state, e + digit);
 }
 
-// Точка. Одна на число; после оператора вставляем "0." ("5+" -> "5+0.").
+// Punto. Solo uno por número; después de un operador insertamos "0."
+// ("5+" -> "5+0.").
 CalcState _dot(CalcState state) {
   final String e = state.expression;
   final String number = _trailingNumber(e);
@@ -143,41 +148,43 @@ CalcState _dot(CalcState state) {
   return _withExpression(state, '$e.');
 }
 
-// Оператор. Разрешены: бинарный оператор после числа; "-" как знак числа в
-// начале и после оператора ("-5", "5*-3", "5--3"); замена оператора на другой.
+// Operador. Permitidos: un operador binario después de un número; "-" como
+// signo del número al principio y después de un operador ("-5", "5*-3",
+// "5--3"); y sustituir un operador por otro.
 CalcState _operator(CalcState state, String op) {
   final String e = state.expression;
 
   if (e == _zero) {
-    // Заглушка "0": минус начинает отрицательное число, остальные
-    // операторы работают с нулём ("0+").
+    // Marcador "0": el menos empieza un número negativo, los demás operadores
+    // trabajan con el cero ("0+").
     return _withExpression(state, op == '-' ? '-' : '0$op');
   }
 
   final String last = e[e.length - 1];
   if (!_operators.contains(last)) {
-    // Выражение заканчивается числом: дописываем оператор.
+    // La expresión termina en un número: añadimos el operador.
     if (e.length >= maxExpressionLength) return state;
     return _withExpression(state, e + op);
   }
 
-  // Выражение заканчивается оператором. Минус, стоящий в начале или сразу
-  // после другого оператора, это знак числа: после него допустима только цифра.
+  // La expresión termina en un operador. Un menos que está al principio o justo
+  // después de otro operador es el signo de un número: después solo se admite
+  // un dígito.
   final bool lastIsSign =
       last == '-' && (e.length == 1 || _operators.contains(e[e.length - 2]));
   if (lastIsSign) return state;
 
-  // Последний символ это бинарный оператор.
+  // El último carácter es un operador binario.
   if (op == '-') {
-    // "5*" + "-" -> "5*-" (отрицательное число), "5-" + "-" -> "5--".
+    // "5*" + "-" -> "5*-" (número negativo), "5-" + "-" -> "5--".
     if (e.length >= maxExpressionLength) return state;
     return _withExpression(state, '$e-');
   }
-  // Любой другой оператор заменяет предыдущий: "5+" + "*" -> "5*".
+  // Cualquier otro operador sustituye al anterior: "5+" + "*" -> "5*".
   return _withExpression(state, e.substring(0, e.length - 1) + op);
 }
 
-// C: удалить последний символ; пустое выражение превращается в "0".
+// C: borrar el último carácter; una expresión vacía se convierte en "0".
 CalcState _deleteLast(CalcState state) {
   final String e = state.expression;
   if (e.length <= 1) return _withExpression(state, _zero);
