@@ -249,6 +249,17 @@ void main() {
       expect(pressKey(s, ''), s);
       expect(pressKey(s, '12'), s);
     });
+
+    test('пустое выражение (не должно возникать) не роняет ввод', () {
+      const CalcState empty = CalcState(expression: '', result: '0');
+      for (final String key in const <String>[
+        '0', '1', '.', '+', '-', '*', '/', 'C', 'AC', '=',
+      ]) {
+        expect(() => pressKey(empty, key), returnsNormally);
+      }
+      expect(pressKey(empty, '-').expression, '-');
+      expect(pressKey(empty, '+').expression, '0+');
+    });
   });
 
   group('calculate и formatNumber', () {

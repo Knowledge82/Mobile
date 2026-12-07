@@ -150,7 +150,9 @@ CalcState _dot(CalcState state) {
 CalcState _operator(CalcState state, String op) {
   final String e = state.expression;
 
-  if (e == _zero) {
+  // La expresión vacía no debería existir, pero la tratamos como "0" por
+  // seguridad: así `e[e.length - 1]` de abajo nunca falla.
+  if (e.isEmpty || e == _zero) {
     // Marcador "0": el menos empieza un número negativo, los demás operadores
     // trabajan con el cero ("0+").
     return _withExpression(state, op == '-' ? '-' : '0$op');
