@@ -794,7 +794,7 @@ flutter --version
 
 | Модуль | Папка сдачи | Упражнения (что сдавать) | Статус | Разборы |
 |---|---|---|---|---|
-| 00 | `mobileModule00` | `ex00`, `ex01`, `ex02`, `calculator_app` | ex00, ex01 и ex02 в репозитории; ex03 (`calculator_app`) подготовлен заранее, **не запускался**: нужен первый `flutter analyze && flutter test` | [ex00](docs/00-ex00.md), [ex01](docs/00-ex01.md), [ex02](docs/00-ex02.md), [ex03](docs/00-ex03.md) |
+| 00 | `mobileModule00` | `ex00`, `ex01`, `ex02`, `calculator_app` | все четыре проекта в репозитории; `flutter test` зелёный и ручная проверка пройдены (07.12.2026), ex03 запущен и проверен автором | [ex00](docs/00-ex00.md), [ex01](docs/00-ex01.md), [ex02](docs/00-ex02.md), [ex03](docs/00-ex03.md) |
 | 01 | `mobileModule01` | `weather_app` (один проект на ex00 и ex01) | код и разборы подготовлены заранее, **не запускались**: нужен первый прогон | [ex00](docs/01-ex00.md), [ex01](docs/01-ex01.md) |
 | 02 | `mobileModule02` | `medium_weather_app` (один проект на ex00–ex03) | код и разборы подготовлены заранее, **не запускались**: нужен первый прогон | [ex00](docs/02-ex00.md), [ex01](docs/02-ex01.md), [ex02](docs/02-ex02.md), [ex03](docs/02-ex03.md) |
 | 03 | `mobileModule03` | `advanced_weather_app` (один проект на ex00–ex04) | код и разборы подготовлены заранее, **не запускались**: нужен первый прогон и осмотр глазами | [ex00](docs/03-ex00.md), [ex01](docs/03-ex01.md), [ex02](docs/03-ex02.md), [ex03](docs/03-ex03.md), [ex04](docs/03-ex04.md) |
