@@ -1,7 +1,6 @@
 // Reglas de entrada de la calculadora: qué ocurre con la expresión y con el
 // resultado al pulsar cada botón. Dart puro (sin Flutter): entrada «estado +
-// botón», salida «estado nuevo». Así toda la lógica se puede probar con tests
-// sin pantalla, y la interfaz queda como una capa fina.
+// botón», salida «estado nuevo».
 //
 // Dos niveles de protección contra caídas:
 //   1) la entrada no deja pasar basura (dos puntos en un número, «5*/»,
@@ -11,12 +10,9 @@
 
 import 'expression_evaluator.dart';
 
-/// Texto del campo de resultado cuando no se puede calcular.
 const String errorText = 'Error';
 
-/// Límite de longitud de la expresión. Hace falta para que la expresión no
-/// crezca sin fin (el campo en pantalla es pequeño y el analizador no tiene
-/// por qué recibir megabytes).
+/// Límite de longitud de la expresión.
 const int maxExpressionLength = 50;
 
 const String _zero = '0';

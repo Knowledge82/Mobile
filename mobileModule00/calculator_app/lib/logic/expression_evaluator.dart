@@ -16,13 +16,13 @@ class CalcError implements Exception {
   String toString() => 'CalcError: $message';
 }
 
-/// Calcula [source] y devuelve numero (no NaN ni inf)
+/// Calcula [source] y devuelve numero (ni NaN ni inf)
 /// Tira [CalcError] si falla
 double evaluate(String source) {
   final _Parser parser = _Parser(source);
   final double value = parser.parseExpression();
   parser.expectEnd();
-  return value;
+    return value;
 }
 
 bool _isDigit(String ch) {
