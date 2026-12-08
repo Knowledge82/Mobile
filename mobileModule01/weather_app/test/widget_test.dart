@@ -13,16 +13,12 @@ import 'package:weather_app/search_request.dart';
 import 'package:weather_app/weather_tab.dart';
 
 // Текст именно на странице вкладки (а не в нижней панели, где те же слова).
-Finder pageText(String text) => find.descendant(
-  of: find.byType(TabBarView),
-  matching: find.text(text),
-);
+Finder pageText(String text) =>
+    find.descendant(of: find.byType(TabBarView), matching: find.text(text));
 
 // Кнопка вкладки в нижней панели.
-Finder barTab(String title) => find.descendant(
-  of: find.byType(TabBar),
-  matching: find.text(title),
-);
+Finder barTab(String title) =>
+    find.descendant(of: find.byType(TabBar), matching: find.text(title));
 
 // Индекс выбранной вкладки у TabController.
 int selectedIndex(WidgetTester tester) =>
@@ -36,10 +32,11 @@ void main() {
     });
 
     test('вкладки: три штуки, в нужном порядке и с нужными именами', () {
-      expect(
-        WeatherTab.values.map((WeatherTab t) => t.title),
-        ['Currently', 'Today', 'Weekly'],
-      );
+      expect(WeatherTab.values.map((WeatherTab t) => t.title), [
+        'Currently',
+        'Today',
+        'Weekly',
+      ]);
     });
   });
 
