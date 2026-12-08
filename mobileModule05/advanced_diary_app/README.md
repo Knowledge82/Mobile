@@ -33,7 +33,7 @@
 ## Первый запуск (коротко; подробно в разборах)
 
     cd ~/Projects/Mobile/mobileModule05/advanced_diary_app
-    flutter create --platforms=android,web --project-name advanced_diary_app .
+    flutter create --platforms=android --project-name advanced_diary_app .
     cd ~/Projects/Mobile
     PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule05/advanced_diary_app/android/app/src/main/AndroidManifest.xml
     tools/set_android_min_sdk.sh mobileModule05/advanced_diary_app/android/app/build.gradle.kts

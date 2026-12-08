@@ -4,7 +4,6 @@
 // писались, нет Flutter). Первый прогон: `flutter test`. Если какой-то тест
 // красный, сначала разберитесь, кто неправ: тест или код. См. docs/01-ex01.md.
 
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -87,28 +86,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(selectedIndex(tester), 0);
       expect(pageText('Currently'), findsOneWidget);
-    });
-  });
-
-  group('ex00: мышь (Chrome)', () {
-    testWidgets('перетаскивание мышью листает вкладки', (tester) async {
-      await tester.pumpWidget(const WeatherApp());
-
-      final Finder pages = find.byType(TabBarView);
-      final double width = tester.getSize(pages).width;
-
-      final TestGesture mouse = await tester.startGesture(
-        tester.getCenter(pages),
-        kind: PointerDeviceKind.mouse,
-      );
-      // Тянем больше половины ширины страницы. Мышь отпускается без скорости,
-      // и PageView тогда докатывается до ближайшей страницы: при сдвиге
-      // меньше половины (раньше было 300 из 800) он откатился бы назад.
-      await mouse.moveBy(Offset(-width * 0.7, 0));
-      await mouse.up();
-      await tester.pumpAndSettle();
-
-      expect(selectedIndex(tester), 1);
     });
   });
 

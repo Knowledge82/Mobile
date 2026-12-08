@@ -441,12 +441,12 @@ dart fix --apply --code=migrate_design_widgets
 
 ```bash
 cd ~/Projects/Mobile/mobileModule00
-flutter create --platforms=android,web ex00
+flutter create --platforms=android ex00
 ```
 
 - Имя проекта берём **точно из сабжа**: `ex00`, `ex01`, `ex02`, а для упражнения ex03 проект называется **`calculator_app`** (так указано в сабже).
 - Имя должно быть в формате Dart-пакета: строчные буквы, цифры и `_`, не начинается с цифры.
-- `--platforms=android,web` не создаёт папки `ios/`, `linux/`, `macos/`, `windows/`: меньше мусора в репозитории и меньше места. iOS на Linux всё равно не собрать.
+- `--platforms=android` создаёт только папку `android/` и не создаёт `ios/`, `web/`, `linux/`, `macos/`, `windows/`: меньше мусора в репозитории и меньше места. iOS на Linux всё равно не собрать, а веб мы не используем (сабж его не требует, проверка идёт на телефоне через scrcpy). Проекты модуля 00 созданы раньше с `--platforms=android,web`, и папка `web/` в них лежит: это нормально, её просто никто не запускает.
 - Когда сабж говорит «retrieve the code from your previous exercise and create a new ex01 project», это значит: создать **новый** проект командой `flutter create`, затем перенести в него код (`lib/main.dart` и тест) из предыдущего. **Не копируйте папку целиком**: в `pubspec.yaml` останется старое имя пакета, а импорты в тестах (`package:ex00/...`) будут указывать не туда. Предыдущее упражнение не меняем: оно сдаётся тоже.
 - `flutter create` кладёт в проект рабочий пример (счётчик). Его **заменяем**, и тут есть ловушка с тестом: см. [`docs/00-ex00.md`](docs/00-ex00.md#7-диагностика).
 
@@ -802,7 +802,7 @@ flutter --version
 | Модуль | Папка сдачи | Упражнения (что сдавать) | Статус | Разборы |
 |---|---|---|---|---|
 | 00 | `mobileModule00` | `ex00`, `ex01`, `ex02`, `calculator_app` | все четыре проекта в репозитории; `flutter test` зелёный и ручная проверка пройдены (07.12.2026), ex03 запущен и проверен автором | [ex00](docs/00-ex00.md), [ex01](docs/00-ex01.md), [ex02](docs/00-ex02.md), [ex03](docs/00-ex03.md), [вопросы для защиты](docs/00-defense.md) |
-| 01 | `mobileModule01` | `weather_app` (один проект на ex00 и ex01) | `flutter analyze` чистый, `flutter test` зелёный (19 тестов), запущен и проверен на телефоне автором (08.12.2026); осталось выгрузить и проверить в клоне кампуса | [ex00](docs/01-ex00.md), [ex01](docs/01-ex01.md), [вопросы для защиты](docs/01-defense.md) |
+| 01 | `mobileModule01` | `weather_app` (один проект на ex00 и ex01) | `flutter analyze` чистый, `flutter test` зелёный (18 тестов), запущен и проверен на телефоне автором (08.12.2026); осталось выгрузить и проверить в клоне кампуса | [ex00](docs/01-ex00.md), [ex01](docs/01-ex01.md), [вопросы для защиты](docs/01-defense.md) |
 | 02 | `mobileModule02` | `medium_weather_app` (один проект на ex00–ex03) | код и разборы подготовлены заранее, **не запускались**: нужен первый прогон | [ex00](docs/02-ex00.md), [ex01](docs/02-ex01.md), [ex02](docs/02-ex02.md), [ex03](docs/02-ex03.md) |
 | 03 | `mobileModule03` | `advanced_weather_app` (один проект на ex00–ex04) | код и разборы подготовлены заранее, **не запускались**: нужен первый прогон и осмотр глазами | [ex00](docs/03-ex00.md), [ex01](docs/03-ex01.md), [ex02](docs/03-ex02.md), [ex03](docs/03-ex03.md), [ex04](docs/03-ex04.md) |
 | 04 | `mobileModule04` | `diary_app` (один проект на ex00–ex01) | код и разборы подготовлены заранее, **не запускались**: нужны настройка Firebase и первый прогон | [ex00](docs/04-ex00.md), [ex01](docs/04-ex01.md) |
@@ -814,21 +814,21 @@ flutter --version
 
 ```bash
 cd ~/Projects/Mobile/mobileModule01/weather_app
-flutter create --platforms=android,web --project-name weather_app .   # не затирает существующие файлы
+flutter create --platforms=android --project-name weather_app .   # не затирает существующие файлы
 git status                      # lib/, test/, pubspec.yaml, analysis_options.yaml, README.md не должны быть изменены
 flutter pub get && flutter analyze && flutter test
-git add -A && git commit -m "weather_app: platforms"                  # android/ и web/ должны быть в git, иначе при выгрузке не попадут
+git add -A && git commit -m "weather_app: platforms"                  # android/ должен быть в git, иначе при выгрузке не попадёт
 # выгрузка (ожидаемая папка одна):
 cd ~/Projects/Mobile && EXPECTED="weather_app" CHECK=1 tools/export_module.sh 01 ~/Projects/campus-mobile-01
 ```
 
-Хотите пройти модуль сами, слоями: создайте проект заново (`flutter create --platforms=android,web weather_app`, `flutter pub add material_ui`) и набирайте слои из разборов, а готовые файлы используйте как эталон. Если `flutter analyze` или `flutter test` покажет ошибки, пришлите вывод: в разборах есть раздел «Диагностика», и туда добавится найденное.
+Хотите пройти модуль сами, слоями: создайте проект заново (`flutter create --platforms=android weather_app`, `flutter pub add material_ui`) и набирайте слои из разборов, а готовые файлы используйте как эталон. Если `flutter analyze` или `flutter test` покажет ошибки, пришлите вывод: в разборах есть раздел «Диагностика», и туда добавится найденное.
 
 **Модуль 02: что подготовлено и как этим пользоваться.** В репозитории лежит готовый проект `mobileModule02/medium_weather_app` (код `lib/` по слоям `models/`, `services/`, `state/`, `ui/`, шесть файлов тестов в `test/`, `pubspec.yaml`, `analysis_options.yaml`), четыре разбора по слоям: [02-ex00](docs/02-ex00.md) (GPS и разрешения), [02-ex01](docs/02-ex01.md) (поиск, подсказки, геокодинг), [02-ex02](docs/02-ex02.md) (прогноз и три вкладки), [02-ex03](docs/02-ex03.md) (ошибки и повтор) и скрипт [`tools/patch_android_manifest.sh`](tools/patch_android_manifest.sh), который идемпотентно вписывает в `AndroidManifest.xml` разрешения `INTERNET` и геолокации. Как и модуль 01, всё написано **без запуска** (нет Flutter, нет доступа к pub.dev и к самим API): ответы Open-Meteo и BigDataCloud сверены по документации, но не по живым запросам. Первый шаг: достроить платформы, вписать разрешения и прогнать проверки.
 
 ```bash
 cd ~/Projects/Mobile/mobileModule02/medium_weather_app
-flutter create --platforms=android,web --project-name medium_weather_app .   # не затирает существующие файлы
+flutter create --platforms=android --project-name medium_weather_app .   # не затирает существующие файлы
 git status                      # lib/, test/, pubspec.yaml, analysis_options.yaml, README.md не должны быть изменены
 cd ~/Projects/Mobile
 tools/patch_android_manifest.sh mobileModule02/medium_weather_app/android/app/src/main/AndroidManifest.xml
@@ -845,7 +845,7 @@ cd ~/Projects/Mobile && EXPECTED="medium_weather_app" CHECK=1 tools/export_modul
 
 ```bash
 cd ~/Projects/Mobile/mobileModule03/advanced_weather_app
-flutter create --platforms=android,web --project-name advanced_weather_app .   # не затирает существующие файлы
+flutter create --platforms=android --project-name advanced_weather_app .   # не затирает существующие файлы
 git status                      # lib/, test/, assets/, pubspec.yaml, analysis_options.yaml, README.md не должны быть изменены
 cd ~/Projects/Mobile
 tools/patch_android_manifest.sh mobileModule03/advanced_weather_app/android/app/src/main/AndroidManifest.xml
@@ -857,13 +857,13 @@ git add -A && git commit -m "advanced_weather_app: platforms and permissions"
 cd ~/Projects/Mobile && EXPECTED="advanced_weather_app" CHECK=1 tools/export_module.sh 03 ~/Projects/campus-mobile-03
 ```
 
-Если вы хотите **начать модуль 03 сами** из своего модуля 02 (как требует сабж: копия проекта в новую папку), в [03-ex00, раздел 1.7](docs/03-ex00.md#17-как-начать-модуль-копирование-проекта) расписано, как скопировать `lib/`, `test/` и конфигурацию **без** `android/` и `web/` (в них зашито имя проекта) и достроить платформы заново. Если нужно заменить фон на свою картинку, оставьте то же имя файла (или поправьте `backgroundAsset` и `pubspec.yaml`) и проверьте лицензию.
+Если вы хотите **начать модуль 03 сами** из своего модуля 02 (как требует сабж: копия проекта в новую папку), в [03-ex00, раздел 1.7](docs/03-ex00.md#17-как-начать-модуль-копирование-проекта) расписано, как скопировать `lib/`, `test/` и конфигурацию **без** `android/` (в них зашито имя проекта) и достроить платформы заново. Если нужно заменить фон на свою картинку, оставьте то же имя файла (или поправьте `backgroundAsset` и `pubspec.yaml`) и проверьте лицензию.
 
 **Модуль 04: что подготовлено и как этим пользоваться.** В репозитории лежит готовый проект `mobileModule04/diary_app` (по сабжу новый проект и **новый репозиторий кампуса `mobileModule04`**, поэтому выгрузка пойдёт в свежий клон). Приложение: страница приветствия с кнопкой Login, страница входа (Google или GitHub через Firebase Authentication), профиль со списком записей и созданием, чтением и удалением (Cloud Firestore, список обновляется сам). Устройство кода: экраны знают только интерфейсы `AuthService` и `DiaryRepository`, настоящие сервисы создаются в `main.dart`, в тестах стоят подделки; записи лежат по пути `users/{uid}/entries/{id}`; `firestore.rules` не пускает чужие записи; без сети запись видна сразу, а через 8 секунд пользователь получает честное «сохранено на устройстве». Два разбора: [04-ex00](docs/04-ex00.md) (вход, OAuth простыми словами, **пошаговая настройка Firebase, GitHub OAuth App, SHA-1, экран согласия Google**) и [04-ex01](docs/04-ex01.md) (модель данных, `snapshots()`, правила безопасности, работа без сети, **аккаунт для проверяющего**). Как и раньше, всё написано **без запуска**. Здесь это значит ещё и то, что **облачную настройку и вход никто не проверял**: сначала облако, потом код (раздел 1.6 разбора ex00).
 
 ```bash
 cd ~/Projects/Mobile/mobileModule04/diary_app
-flutter create --platforms=android,web --project-name diary_app .   # не затирает существующие файлы
+flutter create --platforms=android --project-name diary_app .   # не затирает существующие файлы
 cd ~/Projects/Mobile
 PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule04/diary_app/android/app/src/main/AndroidManifest.xml
 tools/set_android_min_sdk.sh mobileModule04/diary_app/android/app/build.gradle.kts   # minSdk 24
@@ -882,7 +882,7 @@ cd ~/Projects/Mobile && EXPECTED="diary_app" CHECK=1 tools/export_module.sh 04 ~
 
 ```bash
 cd ~/Projects/Mobile/mobileModule05/advanced_diary_app
-flutter create --platforms=android,web --project-name advanced_diary_app .   # не затирает существующие файлы
+flutter create --platforms=android --project-name advanced_diary_app .   # не затирает существующие файлы
 cd ~/Projects/Mobile
 PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule05/advanced_diary_app/android/app/src/main/AndroidManifest.xml
 tools/set_android_min_sdk.sh mobileModule05/advanced_diary_app/android/app/build.gradle.kts   # minSdk 24
