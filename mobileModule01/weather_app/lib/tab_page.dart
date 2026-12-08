@@ -3,23 +3,23 @@ import 'package:material_ui/material_ui.dart';
 import 'search_request.dart';
 import 'weather_tab.dart';
 
-// Содержимое одной вкладки: её имя и (если был поиск) его результат.
-// StatelessWidget: сам ничего не помнит, всё получает от HomePage.
+// Contenido de una pestaña: su nombre y (si hubo búsqueda) su resultado.
+// StatelessWidget: no recuerda nada por sí mismo, todo lo recibe de HomePage.
 class TabPage extends StatelessWidget {
   const TabPage({super.key, required this.tab, required this.request});
 
   final WeatherTab tab;
-  final SearchRequest? request; // null = ещё ничего не искали
+  final SearchRequest? request; // null = aún no se ha buscado nada
 
   @override
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final SearchRequest? request = this.request;
 
-    // Center даёт колонке «свободу»: она занимает ровно столько, сколько нужно,
-    // и стоит по центру. SingleChildScrollView страхует от переполнения:
-    // повёрнутый экран, клавиатура, огромный шрифт или длинный текст -
-    // содержимое просто прокручивается вместо жёлто-чёрной полосы overflow.
+    // Center le da «libertad» a la columna: ocupa justo lo que necesita y queda
+    // centrada. SingleChildScrollView protege del desbordamiento: pantalla
+    // girada, teclado, fuente enorme o texto largo; el contenido simplemente
+    // se desplaza en vez de mostrar la franja amarilla y negra de overflow.
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

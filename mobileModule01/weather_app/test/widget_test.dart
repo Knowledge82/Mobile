@@ -1,8 +1,7 @@
-// Тесты weather_app (модуль 01, ex00 + ex01).
+// Pruebas de weather_app (módulo 01, ex00 + ex01).
 //
-// ВАЖНО: на момент написания эти тесты не запускались (в среде, где они
-// писались, нет Flutter). Первый прогон: `flutter test`. Если какой-то тест
-// красный, сначала разберитесь, кто неправ: тест или код. См. docs/01-ex01.md.
+// Ejecución: `flutter test`. Si alguna prueba falla, primero hay que decidir
+// quién se equivoca: la prueba o el código. Ver docs/01-ex01.md.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,15 +10,16 @@ import 'package:weather_app/main.dart';
 import 'package:weather_app/search_request.dart';
 import 'package:weather_app/weather_tab.dart';
 
-// Текст именно на странице вкладки (а не в нижней панели, где те же слова).
+// El texto justo en la página de la pestaña (y no en la barra inferior,
+// donde están las mismas palabras).
 Finder pageText(String text) =>
     find.descendant(of: find.byType(TabBarView), matching: find.text(text));
 
-// Кнопка вкладки в нижней панели.
+// Botón de la pestaña en la barra inferior.
 Finder barTab(String title) =>
     find.descendant(of: find.byType(TabBar), matching: find.text(title));
 
-// Индекс выбранной вкладки у TabController.
+// Índice de la pestaña seleccionada en el TabController.
 int selectedIndex(WidgetTester tester) =>
     DefaultTabController.of(tester.element(find.byType(TabBarView))).index;
 

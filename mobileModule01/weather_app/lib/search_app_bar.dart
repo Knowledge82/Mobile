@@ -2,19 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import 'search_request.dart';
 
-// Верхняя панель: поле поиска + кнопка геолокации.
+// Barra superior: campo de búsqueda + botón de geolocalización.
 //
-// Почему StatefulWidget: у поля есть TextEditingController, а контроллер надо
-// создать один раз, а в конце освободить (dispose). Это работа State.
+// Por qué StatefulWidget: el campo tiene un TextEditingController, y el
+// controlador hay que crearlo una sola vez y liberarlo al final (dispose).
+// Eso es trabajo del State.
 //
-// Почему implements PreferredSizeWidget: Scaffold.appBar принимает только
-// виджеты, которые заранее умеют сказать свою высоту (preferredSize), чтобы
-// Scaffold знал, сколько места отдать телу страницы.
+// Por qué implements PreferredSizeWidget: Scaffold.appBar solo acepta
+// widgets que saben decir de antemano su altura (preferredSize), para que
+// Scaffold sepa cuánto espacio dejar al cuerpo de la página.
 class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
   const SearchAppBar({super.key, required this.onRequest});
 
-  // Панель сама ничего не показывает, она только сообщает наверх, что искали.
-  // null = поле очистили, искать нечего.
+  // La barra no muestra nada por sí sola: solo avisa hacia arriba de qué se
+  // buscó. null = se vació el campo, no hay nada que buscar.
   final ValueChanged<SearchRequest?> onRequest;
 
   @override
@@ -25,7 +26,7 @@ class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class _SearchAppBarState extends State<SearchAppBar> {
-  // Поле на широких экранах не растягиваем до безобразия.
+  // En pantallas anchas no estiramos el campo hasta el absurdo.
   static const double _maxFieldWidth = 760;
 
   final TextEditingController _controller = TextEditingController();
@@ -33,20 +34,21 @@ class _SearchAppBarState extends State<SearchAppBar> {
   @override
   void dispose() {
     _controller.dispose();
-    super.dispose(); // super.dispose() всегда последним
+    super.dispose(); // super.dispose() siempre va el último
   }
 
-  // Срабатывает на каждый введённый или стёртый символ.
+  // Se dispara con cada carácter escrito o borrado.
   void _handleTextChanged(String text) {
     final String query = text.trim();
     widget.onRequest(query.isEmpty ? null : TextSearch(query));
   }
 
   void _handleGeolocation() {
-    // Очищаем поле, чтобы то, что в поле, и то, что на вкладках, не расходились.
-    // Программная очистка onChanged НЕ вызывает, поэтому дальше сообщаем сами.
+    // Vaciamos el campo para que lo que hay en el campo y lo que se ve en las
+    // pestañas no se desincronicen. El vaciado por código NO llama a
+    // onChanged, así que avisamos nosotros a continuación.
     _controller.clear();
-    // Убираем фокус: на телефоне клавиатура закрывается.
+    // Quitamos el foco: en el móvil se cierra el teclado.
     FocusScope.of(context).unfocus();
     widget.onRequest(const GeolocationSearch());
   }

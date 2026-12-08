@@ -1,13 +1,14 @@
-// СНИМОК ЭТАПА ex00 (модуль 01): весь код в одном файле lib/main.dart.
+// SNAPSHOT DE LA ETAPA ex00 (módulo 01): todo el código en un solo archivo
+// lib/main.dart.
 //
-// Что умеет: AppBar с полем поиска и кнопкой (пока ничего не делают),
-// нижняя панель из трёх вкладок, переключение нажатием и свайпом,
-// на вкладке просто её название. Состояния нет вообще.
+// Qué hace: AppBar con campo de búsqueda y botón (todavía no hacen nada),
+// barra inferior con tres pestañas, cambio por pulsación y por deslizamiento,
+// y en cada pestaña solo su nombre. No hay estado en absoluto.
 //
-// Файл лежит в docs/code/ как справка и НЕ входит ни в какой проект:
-// чтобы попробовать этап, скопируйте его в weather_app/lib/main.dart
-// (и временно уберите остальные файлы из lib/, они понадобятся на ex01).
-// Подробности: docs/01-ex00.md.
+// El archivo está en docs/code/ como referencia y NO forma parte de ningún
+// proyecto: para probar la etapa, cópielo a weather_app/lib/main.dart
+// (y quite temporalmente el resto de archivos de lib/, harán falta en ex01).
+// Detalles: docs/01-ex00.md.
 
 import 'package:material_ui/material_ui.dart';
 
@@ -31,7 +32,7 @@ class WeatherApp extends StatelessWidget {
   }
 }
 
-// Названия и иконки трёх вкладок. Порядок = порядок на экране.
+// Nombres e iconos de las tres pestañas. El orden = el orden en pantalla.
 enum WeatherTab {
   currently('Currently', Icons.wb_sunny_outlined),
   today('Today', Icons.today_outlined),
@@ -43,7 +44,7 @@ enum WeatherTab {
   final IconData icon;
 }
 
-// Состояния пока нет, поэтому StatelessWidget.
+// Todavía no hay estado, por eso StatelessWidget.
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -71,7 +72,7 @@ class HomePage extends StatelessWidget {
             IconButton(
               icon: const Icon(Icons.my_location),
               tooltip: 'Geolocation',
-              onPressed: () {}, // заглушка: работать начнёт в ex01
+              onPressed: () {}, // marcador: empezará a funcionar en ex01
             ),
           ],
         ),

@@ -6,7 +6,7 @@ void main() {
   runApp(const WeatherApp());
 }
 
-// Корневой виджет: тема и первая страница. Больше здесь ничего нет.
+// Widget raíz: tema y primera página. Aquí no hay nada más.
 class WeatherApp extends StatelessWidget {
   const WeatherApp({super.key});
 
@@ -18,7 +18,7 @@ class WeatherApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
       ),
-      home: const HomePage(), // home = первый экран
+      home: const HomePage(), // home = primera pantalla
     );
   }
 }
