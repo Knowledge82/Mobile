@@ -28,7 +28,7 @@ ex00 (страница входа) и ex01 (профиль: список, соз
 ## Первый запуск (коротко; подробно в разборах)
 
     cd ~/Projects/Mobile/mobileModule04/diary_app
-    flutter create --platforms=android,web --project-name diary_app .
+    flutter create --platforms=android --project-name diary_app .
     cd ~/Projects/Mobile
     PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule04/diary_app/android/app/src/main/AndroidManifest.xml
     tools/set_android_min_sdk.sh mobileModule04/diary_app/android/app/build.gradle.kts

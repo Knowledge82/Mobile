@@ -13,6 +13,7 @@
 | [00-defense.md](00-defense.md) | Модуль 00: вопросы и ответы для защиты | `ex00`, `ex01`, `ex02`, `calculator_app` | Шпаргалка к защите: Flutter и Dart, по упражнениям, быстрые правки на месте, каверзные вопросы |
 | [01-ex00.md](01-ex00.md) | Модуль 01, ex00: BottomBar | `weather_app` | Каркас погодного приложения: нижняя панель из трёх вкладок (`TabBar`, `TabBarView`, `BottomAppBar`), `DefaultTabController`, свайп и нажатие | полный разбор по слоям (код не запускался) |
 | [01-ex01.md](01-ex01.md) | Модуль 01, ex01: TopBar | `weather_app` | Поле поиска и кнопка геолокации, подъём состояния, `sealed class`, `TextEditingController` | полный разбор по слоям (код не запускался) |
+| [01-defense.md](01-defense.md) | Модуль 01: вопросы и ответы для защиты | `weather_app` | Шпаргалка к защите: вкладки, подъём состояния, `sealed class`, быстрые правки на месте | готово |
 | [02-ex00.md](02-ex00.md) | Модуль 02, ex00: Where are we? | `medium_weather_app` | GPS и разрешения Android (`geolocator`), `Future`/`async`, исключения, `ChangeNotifier`, сервис за интерфейсом | полный разбор по слоям (код не запускался) |
 | [02-ex01.md](02-ex01.md) | Модуль 02, ex01: Searcher | `medium_weather_app` | Геокодинг Open-Meteo, подсказки при наборе, HTTP и JSON, debounce, гонки запросов, `Stack` | полный разбор по слоям (код не запускался) |
 | [02-ex02.md](02-ex02.md) | Модуль 02, ex02: Fill the Views | `medium_weather_app` | Прогноз Open-Meteo, модели, разбор JSON, коды погоды WMO, три вкладки со списками | полный разбор по слоям (код не запускался) |
