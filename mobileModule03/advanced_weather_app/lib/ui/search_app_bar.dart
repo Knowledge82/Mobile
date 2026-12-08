@@ -28,7 +28,7 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(_height);
 
   // Поле не растягиваем на всю ширину в широком окне.
-  static const double _maxFieldWidth = 560;
+  static const double _maxFieldWidth = 760;
 
   void _clear() {
     controller.clear(); // программная очистка onChanged не вызывает...

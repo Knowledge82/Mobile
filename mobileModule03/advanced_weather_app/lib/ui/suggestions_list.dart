@@ -25,7 +25,7 @@ class SuggestionsList extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
+        constraints: const BoxConstraints(maxWidth: 760),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
           child: Material(

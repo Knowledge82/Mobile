@@ -26,7 +26,7 @@ class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
 
 class _SearchAppBarState extends State<SearchAppBar> {
   // Поле на широких экранах не растягиваем до безобразия.
-  static const double _maxFieldWidth = 560;
+  static const double _maxFieldWidth = 760;
 
   final TextEditingController _controller = TextEditingController();
 
