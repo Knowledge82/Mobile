@@ -94,11 +94,17 @@ void main() {
     testWidgets('перетаскивание мышью листает вкладки', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
+      final Finder pages = find.byType(TabBarView);
+      final double width = tester.getSize(pages).width;
+
       final TestGesture mouse = await tester.startGesture(
-        tester.getCenter(find.byType(TabBarView)),
+        tester.getCenter(pages),
         kind: PointerDeviceKind.mouse,
       );
-      await mouse.moveBy(const Offset(-300, 0));
+      // Тянем больше половины ширины страницы. Мышь отпускается без скорости,
+      // и PageView тогда докатывается до ближайшей страницы: при сдвиге
+      // меньше половины (раньше было 300 из 800) он откатился бы назад.
+      await mouse.moveBy(Offset(-width * 0.7, 0));
       await mouse.up();
       await tester.pumpAndSettle();
 
