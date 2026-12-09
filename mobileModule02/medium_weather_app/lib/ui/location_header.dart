@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/place.dart';
 
-// «Барселона / Catalonia, Spain»: заголовок над данными на каждой вкладке.
+// «Barcelona / Catalonia, Spain»: encabezado sobre los datos de cada pestaña.
 class LocationHeader extends StatelessWidget {
   const LocationHeader({super.key, required this.place});
 

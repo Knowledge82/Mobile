@@ -1,4 +1,4 @@
-// Подделки сервисов для тестов: без сети, без GPS, мгновенные и управляемые.
+// Dobles de prueba (fakes) de los servicios: sin red, sin GPS, instantáneos y controlables.
 
 import 'package:medium_weather_app/failures.dart';
 import 'package:medium_weather_app/models/coordinates.dart';
@@ -33,7 +33,7 @@ const Place barcelona = Place(
 
 const Coordinates deviceCoordinates = Coordinates(41.3874, 2.1686);
 
-// result: либо Coordinates, либо WeatherFailure (его подделка выбросит).
+// result: o bien Coordinates, o bien WeatherFailure (el doble lo lanzará).
 class FakeLocationService implements LocationService {
   FakeLocationService([this.result = deviceCoordinates]);
 
@@ -72,7 +72,7 @@ class FakeGeocodingService implements GeocodingService {
 class FakeReverseGeocodingService implements ReverseGeocodingService {
   FakeReverseGeocodingService([this.result = barcelona]);
 
-  // Place или WeatherFailure.
+  // Place o WeatherFailure.
   Object result;
 
   @override
@@ -96,8 +96,8 @@ class FakeWeatherService implements WeatherService {
   }
 }
 
-// Правдоподобный отчёт: 24 часа, 7 дней, температура зависит от номера часа/дня,
-// чтобы строки в списках отличались друг от друга.
+// Informe verosímil: 24 horas, 7 días, la temperatura depende del número de hora/día,
+// para que las filas de las listas se distingan entre sí.
 WeatherReport sampleReport(Place place) => WeatherReport(
   place: place,
   current: const CurrentWeather(temperature: 12.3, weatherCode: 2, windSpeed: 10.5),
@@ -121,7 +121,7 @@ WeatherReport sampleReport(Place place) => WeatherReport(
   ],
 );
 
-// Набор подделок и контроллер на них, одной строкой.
+// Conjunto de dobles y un controlador sobre ellos, en una sola línea.
 class Rig {
   Rig({
     Duration debounce = const Duration(milliseconds: 300),

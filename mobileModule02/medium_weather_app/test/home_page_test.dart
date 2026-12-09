@@ -1,7 +1,7 @@
-// Виджет-тесты всего экрана на подделках сервисов: то, что видит пользователь.
-// Время в тестах поддельное: tester.pump(Duration) «перематывает» таймеры.
+// Tests de widget de toda la pantalla con dobles de los servicios: lo que ve el usuario.
+// El tiempo en los tests es simulado: tester.pump(Duration) «adelanta» los temporizadores.
 //
-// ВАЖНО: тесты не запускались (см. docs/02-ex0*.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex0*.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +12,7 @@ import 'package:medium_weather_app/ui/today_view.dart';
 
 import 'fakes.dart';
 
-// Текст именно на странице вкладки (а не в нижней панели с теми же словами).
+// Texto justo en la página de la pestaña (y no en la barra inferior, que tiene las mismas palabras).
 Finder pageText(String text) => find.descendant(
   of: find.byType(TabBarView),
   matching: find.text(text),
@@ -31,7 +31,7 @@ Finder barTab(String title) => find.descendant(
 int selectedIndex(WidgetTester tester) =>
     DefaultTabController.of(tester.element(find.byType(TabBarView))).index;
 
-// Дать цепочке async-вызовов дойти до конца и перерисоваться.
+// Dejar que la cadena de llamadas async llegue al final y se redibuje.
 Future<void> settle(WidgetTester tester, [Duration time = Duration.zero]) async {
   await tester.pump(time);
   await tester.pump();
@@ -52,8 +52,8 @@ Future<void> typeAndSubmit(WidgetTester tester, String text) async {
 }
 
 void main() {
-  group('ex00: геолокация при старте', () {
-    testWidgets('GPS разрешён: на Currently видны место и погода', (tester) async {
+  group('ex00: geolocalización al arrancar', () {
+    testWidgets('GPS permitido: en Currently se ven el lugar y el tiempo', (tester) async {
       await pumpApp(tester);
 
       expect(selectedIndex(tester), 0);
@@ -64,16 +64,16 @@ void main() {
       expect(pageText('Wind: 10.5 km/h'), findsOneWidget);
     });
 
-    testWidgets('GPS запрещён: приложение живо и сообщает об этом', (tester) async {
+    testWidgets('GPS denegado: la app sigue viva y lo avisa', (tester) async {
       final Rig rig = Rig();
       rig.location.result = const LocationDeniedFailure();
       await pumpApp(tester, rig: rig);
 
       expect(pageTextContaining('No access to your location'), findsOneWidget);
-      expect(find.byType(TextField), findsOneWidget); // поиск доступен
+      expect(find.byType(TextField), findsOneWidget); // la búsqueda está disponible
     });
 
-    testWidgets('после отказа можно найти город', (tester) async {
+    testWidgets('tras la denegación se puede buscar una ciudad', (tester) async {
       final Rig rig = Rig();
       rig.location.result = const LocationDeniedFailure();
       await pumpApp(tester, rig: rig);
@@ -84,7 +84,7 @@ void main() {
       expect(pageTextContaining('No access to your location'), findsNothing);
     });
 
-    testWidgets('кнопка геолокации очищает поле и снова спрашивает GPS', (tester) async {
+    testWidgets('el botón de geolocalización vacía el campo y vuelve a pedir el GPS', (tester) async {
       final Rig rig = await pumpApp(tester);
       await typeAndSubmit(tester, 'Paris');
       expect(pageText('Paris'), findsOneWidget);
@@ -99,8 +99,8 @@ void main() {
     });
   });
 
-  group('ex01: поиск и подсказки', () {
-    testWidgets('набираем Par: появляются подсказки с регионом и страной', (tester) async {
+  group('ex01: búsqueda y sugerencias', () {
+    testWidgets('escribimos Par: aparecen sugerencias con región y país', (tester) async {
       await pumpApp(tester);
 
       await tester.enterText(find.byType(TextField), 'Par');
@@ -113,7 +113,7 @@ void main() {
       expect(find.text('Emilia-Romagna, Italy'), findsOneWidget);
     });
 
-    testWidgets('выбор подсказки: погода для этого города, поле заполнено, список закрыт', (tester) async {
+    testWidgets('elegir una sugerencia: tiempo de esa ciudad, campo rellenado, lista cerrada', (tester) async {
       final Rig rig = await pumpApp(tester);
       await tester.enterText(find.byType(TextField), 'Par');
       await settle(tester, const Duration(milliseconds: 400));
@@ -128,7 +128,7 @@ void main() {
       expect(rig.weather.requested.last, parma);
     });
 
-    testWidgets('поиск без выбора из списка (Enter) работает', (tester) async {
+    testWidgets('la búsqueda sin elegir de la lista (Enter) funciona', (tester) async {
       await pumpApp(tester);
 
       await typeAndSubmit(tester, 'Paris');
@@ -138,8 +138,8 @@ void main() {
     });
   });
 
-  group('ex02: вкладки', () {
-    testWidgets('Today: список по часам с температурой, описанием и ветром', (tester) async {
+  group('ex02: pestañas', () {
+    testWidgets('Today: lista por horas con temperatura, descripción y viento', (tester) async {
       await pumpApp(tester);
 
       await tester.tap(barTab('Today'));
@@ -150,7 +150,7 @@ void main() {
       expect(pageText('5.0°C'), findsOneWidget);
       expect(pageText('Wind: 4.0 km/h'), findsOneWidget);
 
-      // дальше по списку (он прокручивается)
+      // más abajo en la lista (se desplaza)
       await tester.scrollUntilVisible(
         find.text('23:00  Slight rain'),
         300,
@@ -162,18 +162,18 @@ void main() {
       expect(find.text('23:00  Slight rain'), findsOneWidget);
     });
 
-    testWidgets('Weekly: даты, min и max, описание', (tester) async {
+    testWidgets('Weekly: fechas, mín. y máx., descripción', (tester) async {
       await pumpApp(tester);
 
       await tester.tap(barTab('Weekly'));
       await tester.pumpAndSettle();
 
       expect(pageText('2026-11-28'), findsOneWidget);
-      expect(pageText('Clear sky'), findsWidgets); // чётные дни: 0, 2, 4, 6
+      expect(pageText('Clear sky'), findsWidgets); // días pares: 0, 2, 4, 6
       expect(pageText('min 3.0°C\nmax 11.0°C'), findsOneWidget);
     });
 
-    testWidgets('после поиска остаёмся на той же вкладке, данные новые', (tester) async {
+    testWidgets('tras buscar seguimos en la misma pestaña, con datos nuevos', (tester) async {
       await pumpApp(tester);
       await tester.tap(barTab('Today'));
       await tester.pumpAndSettle();
@@ -184,7 +184,7 @@ void main() {
       expect(pageText('Paris'), findsOneWidget);
     });
 
-    testWidgets('при переключении вкладок везде данные последнего поиска', (tester) async {
+    testWidgets('al cambiar de pestaña, en todas están los datos de la última búsqueda', (tester) async {
       await pumpApp(tester);
       await typeAndSubmit(tester, 'Paris');
 
@@ -196,17 +196,17 @@ void main() {
     });
   });
 
-  group('ex03: ошибки', () {
-    testWidgets('города нет: сообщение висит, пока не введён верный город', (tester) async {
+  group('ex03: errores', () {
+    testWidgets('la ciudad no existe: el mensaje se queda hasta que se escribe una ciudad válida', (tester) async {
       await pumpApp(tester);
 
       await typeAndSubmit(tester, 'Atlantis');
       expect(pageTextContaining('"Atlantis" was not found'), findsOneWidget);
 
-      await settle(tester, const Duration(seconds: 60)); // время идёт, сообщение на месте
+      await settle(tester, const Duration(seconds: 60)); // pasa el tiempo, el mensaje sigue en su sitio
       expect(pageTextContaining('"Atlantis" was not found'), findsOneWidget);
 
-      // сообщение видно и на других вкладках
+      // el mensaje se ve también en las demás pestañas
       await tester.tap(barTab('Weekly'));
       await tester.pumpAndSettle();
       expect(pageTextContaining('"Atlantis" was not found'), findsOneWidget);
@@ -216,48 +216,48 @@ void main() {
       expect(pageText('Paris'), findsOneWidget);
     });
 
-    testWidgets('нет связи: сообщение висит, а при восстановлении пропадает само', (tester) async {
+    testWidgets('sin conexión: el mensaje se queda y desaparece solo al recuperarla', (tester) async {
       final Rig rig = Rig();
       rig.weather.failure = const ConnectionFailure();
       await pumpApp(tester, rig: rig);
 
       expect(pageTextContaining('Connection problem'), findsOneWidget);
-      await settle(tester, const Duration(seconds: 5)); // ещё без связи
+      await settle(tester, const Duration(seconds: 5)); // aún sin conexión
       expect(pageTextContaining('Connection problem'), findsOneWidget);
 
-      rig.weather.failure = null; // интернет вернулся
-      await settle(tester, const Duration(seconds: 11)); // дольше интервала повтора
+      rig.weather.failure = null; // volvió internet
+      await settle(tester, const Duration(seconds: 11)); // más que el intervalo de reintento
 
       expect(pageTextContaining('Connection problem'), findsNothing);
       expect(pageText('Barcelona'), findsOneWidget);
     });
 
-    testWidgets('поиск при обрыве связи: сообщение о соединении, не о городе', (tester) async {
+    testWidgets('búsqueda con la conexión cortada: mensaje de conexión, no de ciudad', (tester) async {
       final Rig rig = await pumpApp(tester);
       rig.geocoding.failure = const ConnectionFailure();
 
       await typeAndSubmit(tester, 'Paris');
       expect(pageTextContaining('Connection problem'), findsOneWidget);
 
-      // чтобы в конце теста не остался таймер повтора
+      // para que al final del test no quede un temporizador de reintento
       rig.geocoding.failure = null;
       await settle(tester, const Duration(seconds: 11));
       expect(pageText('Paris'), findsOneWidget);
     });
   });
 
-  group('адаптивность: ни одного overflow', () {
+  group('adaptabilidad: ningún overflow', () {
     const Map<String, Size> sizes = {
-      'узкий телефон': Size(320, 480),
-      'телефон': Size(390, 844),
-      'телефон в ландшафте': Size(844, 390),
-      'низкий ландшафт': Size(640, 280),
-      'планшет': Size(1024, 768),
-      'широкий веб': Size(1600, 900),
+      'teléfono estrecho': Size(320, 480),
+      'teléfono': Size(390, 844),
+      'teléfono en horizontal': Size(844, 390),
+      'horizontal bajo': Size(640, 280),
+      'tableta': Size(1024, 768),
+      'pantalla ancha': Size(1600, 900),
     };
 
     sizes.forEach((String name, Size size) {
-      testWidgets('$name: все вкладки, подсказки, ошибка', (tester) async {
+      testWidgets('$name: todas las pestañas, sugerencias, error', (tester) async {
         tester.view.physicalSize = size;
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.reset);
@@ -272,13 +272,13 @@ void main() {
         await settle(tester, const Duration(milliseconds: 400));
         expect(find.byType(SuggestionsList), findsOneWidget);
 
-        await typeAndSubmit(tester, 'Atlantis'); // сообщение об ошибке
+        await typeAndSubmit(tester, 'Atlantis'); // mensaje de error
 
         expect(tester.takeException(), isNull);
       });
     });
 
-    testWidgets('крупный шрифт на всех вкладках', (tester) async {
+    testWidgets('fuente grande en todas las pestañas', (tester) async {
       tester.view.physicalSize = const Size(360, 640);
       tester.view.devicePixelRatio = 1.0;
       tester.platformDispatcher.textScaleFactorTestValue = 2.0;

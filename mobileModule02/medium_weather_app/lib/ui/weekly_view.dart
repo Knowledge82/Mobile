@@ -4,7 +4,7 @@ import '../models/weather_report.dart';
 import 'formatters.dart';
 import 'location_header.dart';
 
-// Вкладка Weekly: место и список «дата, мин и макс температура, описание».
+// Pestaña Weekly: lugar y lista «fecha, temperatura mín. y máx., descripción».
 class WeeklyView extends StatelessWidget {
   const WeeklyView({super.key, required this.report});
 

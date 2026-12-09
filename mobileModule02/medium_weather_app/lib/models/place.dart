@@ -1,6 +1,6 @@
 import 'coordinates.dart';
 
-// Место на карте: то, что пользователь видит как «город, регион, страна».
+// Lugar en el mapa: lo que el usuario ve como «ciudad, región, país».
 class Place {
   const Place({
     required this.name,
@@ -9,17 +9,17 @@ class Place {
     this.country,
   });
 
-  // Место, про которое известны только координаты (обратный геокодер не ответил).
-  // Погоду по координатам получить всё равно можно, а на экране будет «41.3874, 2.1686».
+  // Lugar del que solo se conocen las coordenadas (el geocodificador inverso no respondió).
+  // Aun así se puede pedir el tiempo por coordenadas, y en pantalla saldrá «41.3874, 2.1686».
   factory Place.atCoordinates(Coordinates coordinates) =>
       Place(name: coordinates.toString(), coordinates: coordinates);
 
   final String name;
-  final String? region; // admin1 у Open-Meteo: область, провинция, штат...
+  final String? region; // admin1 en Open-Meteo: comunidad, provincia, estado...
   final String? country;
   final Coordinates coordinates;
 
-  // «Île-de-France, France»: всё, что есть, кроме названия. Пусто, если ничего нет.
+  // «Île-de-France, France»: todo lo que haya, salvo el nombre. Vacío si no hay nada.
   String get subtitle => [
     if (region != null && region!.isNotEmpty) region!,
     if (country != null && country!.isNotEmpty) country!,

@@ -12,11 +12,11 @@ import '../services/reverse_geocoding_service.dart';
 import '../services/weather_service.dart';
 import 'weather_state.dart';
 
-// «Мозг» приложения: хранит состояние (что показывать и какие есть подсказки),
-// умеет четыре действия (геолокация, поиск по тексту, выбор подсказки,
-// набор текста) и сообщает экрану об изменениях (ChangeNotifier).
+// «Cerebro» de la app: guarda el estado (qué mostrar y qué sugerencias hay),
+// sabe hacer cuatro acciones (geolocalización, búsqueda por texto, elegir una sugerencia,
+// escribir texto) y avisa a la pantalla de los cambios (ChangeNotifier).
 //
-// Виджеты ничего не знают про сеть и GPS: они зовут методы и перерисовываются.
+// Los widgets no saben nada de red ni de GPS: llaman a los métodos y se redibujan.
 class WeatherController extends ChangeNotifier {
   WeatherController({
     required LocationService location,
@@ -35,13 +35,13 @@ class WeatherController extends ChangeNotifier {
   final ReverseGeocodingService _reverse;
   final WeatherService _weather;
 
-  // Пауза после последнего символа, прежде чем идти за подсказками.
+  // Pausa tras el último carácter, antes de ir a buscar sugerencias.
   final Duration suggestDebounce;
 
-  // Через сколько повторять запрос после потери связи.
+  // Cuánto esperar para repetir la petición tras perder la conexión.
   final Duration retryInterval;
 
-  // ---------------------------------------------------------------- состояние
+  // ---------------------------------------------------------------- estado
 
   WeatherState _state = const WeatherIdle();
   WeatherState get state => _state;
@@ -49,8 +49,8 @@ class WeatherController extends ChangeNotifier {
   List<Place> _suggestions = const [];
   List<Place> get suggestions => _suggestions;
 
-  // «Номерки» запросов: ответ принимается, только если номерок ещё последний.
-  // Так медленный старый ответ не затрёт новый (гонка запросов).
+  // «Números de turno» de las peticiones: una respuesta se acepta solo si su número aún es el último.
+  // Así una respuesta antigua y lenta no pisa a la nueva (condición de carrera).
   int _requestId = 0;
   int _suggestId = 0;
 
@@ -58,12 +58,12 @@ class WeatherController extends ChangeNotifier {
   Timer? _debounceTimer;
   bool _disposed = false;
 
-  // ----------------------------------------------------------------- действия
+  // ----------------------------------------------------------------- acciones
 
-  // Погода по GPS. Зовётся при старте и по кнопке геолокации.
+  // El tiempo por GPS. Se llama al arrancar y con el botón de geolocalización.
   Future<void> useCurrentLocation() {
     _clearSuggestions();
-    Coordinates? known; // запомним координаты, чтобы при повторе не просить GPS заново
+    Coordinates? known; // guardamos las coordenadas para no pedir el GPS otra vez al reintentar
     return _run(() async {
       final Coordinates coordinates = known ??= await _location.currentCoordinates();
       final Place place = await _placeAt(coordinates);
@@ -71,12 +71,12 @@ class WeatherController extends ChangeNotifier {
     });
   }
 
-  // Поиск «без выбора из списка»: берём первое, что нашёл геокодер.
+  // Búsqueda «sin elegir de la lista»: tomamos lo primero que encontró el geocodificador.
   Future<void> search(String text) {
     final String query = text.trim();
     _clearSuggestions();
     if (query.isEmpty) {
-      return Future.value(); // пустой запрос игнорируем: экран остаётся как был
+      return Future.value(); // ignoramos la búsqueda vacía: la pantalla se queda como estaba
     }
     return _run(() async {
       final List<Place> found = await _geocoding.search(query, count: 1);
@@ -87,19 +87,19 @@ class WeatherController extends ChangeNotifier {
     });
   }
 
-  // Пользователь выбрал город из списка подсказок.
+  // El usuario eligió una ciudad de la lista de sugerencias.
   Future<void> select(Place place) {
     _clearSuggestions();
     return _run(() => _weather.fetch(place));
   }
 
-  // Пользователь печатает: обновляем подсказки (с задержкой, см. suggestDebounce).
+  // El usuario escribe: actualizamos las sugerencias (con retraso, ver suggestDebounce).
   void queryChanged(String text) {
     _debounceTimer?.cancel();
     final String query = text.trim();
     final int id = ++_suggestId;
 
-    // Геокодер на 0 и 1 символ ничего не возвращает: не тратим запросы.
+    // Con 0 y 1 carácter el geocodificador no devuelve nada: no gastamos peticiones.
     if (query.length < 2) {
       _setSuggestions(const []);
       return;
@@ -107,11 +107,11 @@ class WeatherController extends ChangeNotifier {
     _debounceTimer = Timer(suggestDebounce, () => _loadSuggestions(query, id));
   }
 
-  // --------------------------------------------------------------- внутренняя кухня
+  // --------------------------------------------------------------- cocina interna
 
-  // Единая «обвязка» любого запроса погоды: загрузка, результат, ошибка, повтор.
+  // «Envoltorio» común de cualquier petición del tiempo: carga, resultado, error, reintento.
   Future<void> _run(Future<WeatherReport> Function() job, {bool silent = false}) async {
-    final int id = ++_requestId; // новый запрос обесценивает все старые
+    final int id = ++_requestId; // una petición nueva invalida todas las anteriores
     _retryTimer?.cancel();
     if (!silent) {
       _emit(const WeatherLoading());
@@ -119,27 +119,27 @@ class WeatherController extends ChangeNotifier {
 
     try {
       final WeatherReport report = await job();
-      if (id != _requestId) return; // пока ждали, началось что-то новее
+      if (id != _requestId) return; // mientras esperábamos, empezó algo más reciente
       _emit(WeatherLoaded(report));
     } on WeatherFailure catch (failure) {
       if (id != _requestId) return;
       _emit(WeatherFailed(failure));
-      // Потеряли связь: сообщение остаётся на экране, а мы тихо пробуем снова.
-      // Как только получится, _emit(WeatherLoaded) заменит сообщение данными.
+      // Se perdió la conexión: el mensaje se queda en pantalla y nosotros reintentamos en silencio.
+      // En cuanto salga bien, _emit(WeatherLoaded) sustituirá el mensaje por los datos.
       if (failure is ConnectionFailure && !_disposed) {
         _retryTimer = Timer(retryInterval, () => _run(job, silent: true));
       }
     } on Object catch (error, stack) {
-      // Страховка: непредвиденная ошибка не должна оставить экран в вечной загрузке.
+      // Red de seguridad: un error imprevisto no debe dejar la pantalla en carga eterna.
       debugPrint('Unexpected error: $error\n$stack');
       if (id != _requestId) return;
       _emit(const WeatherFailed(ServerFailure()));
     }
   }
 
-  // Название места по координатам. Если геокодер «поломался», не страшно:
-  // погоду можно получить и по координатам, а показать их цифрами.
-  // А вот потеря связи (ConnectionFailure) пробрасывается дальше: повторим всё.
+  // Nombre del lugar a partir de las coordenadas. Si el geocodificador «falla», no pasa nada:
+  // el tiempo se puede obtener igualmente por coordenadas, y se muestran como cifras.
+  // Pero la pérdida de conexión (ConnectionFailure) se propaga: repetiremos todo.
   Future<Place> _placeAt(Coordinates coordinates) async {
     try {
       return await _reverse.lookup(coordinates);
@@ -151,11 +151,11 @@ class WeatherController extends ChangeNotifier {
   Future<void> _loadSuggestions(String query, int id) async {
     try {
       final List<Place> found = await _geocoding.search(query, count: 5);
-      if (id != _suggestId) return; // устарело: пользователь уже напечатал дальше
+      if (id != _suggestId) return; // obsoleto: el usuario ya siguió escribiendo
       _setSuggestions(found);
     } on WeatherFailure {
-      // Подсказки это удобство, а не функция: при ошибке просто прячем список.
-      // Сообщение об ошибке пользователь увидит при самом поиске.
+      // Las sugerencias son una comodidad, no una función: ante un error simplemente ocultamos la lista.
+      // El mensaje de error el usuario lo verá al buscar de verdad.
       if (id != _suggestId) return;
       _setSuggestions(const []);
     }
@@ -163,12 +163,12 @@ class WeatherController extends ChangeNotifier {
 
   void _clearSuggestions() {
     _debounceTimer?.cancel();
-    _suggestId++; // обесценить уже летящие запросы подсказок
+    _suggestId++; // invalidar las peticiones de sugerencias que ya van en camino
     _setSuggestions(const []);
   }
 
   void _setSuggestions(List<Place> places) {
-    if (_suggestions.isEmpty && places.isEmpty) return; // менять нечего
+    if (_suggestions.isEmpty && places.isEmpty) return; // no hay nada que cambiar
     _suggestions = places;
     _notify();
   }
@@ -178,8 +178,8 @@ class WeatherController extends ChangeNotifier {
     _notify();
   }
 
-  // После dispose() notifyListeners() бросает ошибку, а ответы из сети
-  // могут прийти позже. Поэтому всё, что рассылает изменения, идёт через этот метод.
+  // Tras dispose(), notifyListeners() lanza un error, y las respuestas de la red
+  // pueden llegar más tarde. Por eso todo lo que notifica cambios pasa por este método.
   void _notify() {
     if (!_disposed) {
       notifyListeners();

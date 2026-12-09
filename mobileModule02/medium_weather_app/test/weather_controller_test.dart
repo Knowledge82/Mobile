@@ -1,7 +1,7 @@
-// Тесты контроллера на подделках: вся логика приложения без сети, GPS и экрана.
-// Таймеры здесь настоящие, но короткие (миллисекунды): debounce и повтор.
+// Tests del controlador con dobles: toda la lógica de la app sin red, GPS ni pantalla.
+// Los temporizadores aquí son reales pero cortos (milisegundos): debounce y reintento.
 //
-// ВАЖНО: тесты не запускались (см. docs/02-ex00.md ... docs/02-ex03.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex00.md ... docs/02-ex03.md).
 
 import 'dart:async';
 
@@ -18,7 +18,7 @@ import 'fakes.dart';
 Future<void> pause([int milliseconds = 60]) =>
     Future<void>.delayed(Duration(milliseconds: milliseconds));
 
-// Создаёт набор подделок и гарантирует dispose контроллера в конце теста.
+// Crea un conjunto de dobles y garantiza el dispose del controlador al final del test.
 Rig makeRig({int debounceMs = 10, int retryMs = 30}) {
   final Rig rig = Rig(
     debounce: Duration(milliseconds: debounceMs),
@@ -28,7 +28,7 @@ Rig makeRig({int debounceMs = 10, int retryMs = 30}) {
   return rig;
 }
 
-// Подделка, которая отвечает, только когда тест разрешит (для проверки гонок).
+// Doble que responde solo cuando el test lo permite (para comprobar las condiciones de carrera).
 class ManualWeatherService implements WeatherService {
   final Map<String, Completer<WeatherReport>> pending = {};
 
@@ -41,13 +41,13 @@ class ManualWeatherService implements WeatherService {
 }
 
 void main() {
-  group('ex00: геолокация', () {
-    test('в начале состояния нет', () {
+  group('ex00: geolocalización', () {
+    test('al principio no hay estado', () {
       final Rig rig = makeRig();
       expect(rig.controller.state, isA<WeatherIdle>());
     });
 
-    test('GPS разрешён: Loading, затем Loaded с названием места', () async {
+    test('GPS permitido: Loading y luego Loaded con el nombre del lugar', () async {
       final Rig rig = makeRig();
       final List<Type> seen = [];
       rig.controller.addListener(() => seen.add(rig.controller.state.runtimeType));
@@ -56,11 +56,11 @@ void main() {
 
       expect(seen, [WeatherLoading, WeatherLoaded]);
       final WeatherLoaded loaded = rig.controller.state as WeatherLoaded;
-      expect(loaded.report.place, barcelona); // название от обратного геокодера
+      expect(loaded.report.place, barcelona); // nombre que viene del geocodificador inverso
       expect(rig.weather.requested.single, barcelona);
     });
 
-    test('разрешение отклонено: понятная ошибка, приложение живо', () async {
+    test('permiso denegado: error comprensible, la app sigue viva', () async {
       final Rig rig = makeRig();
       rig.location.result = const LocationDeniedFailure();
 
@@ -72,7 +72,7 @@ void main() {
       expect(rig.weather.requested, isEmpty);
     });
 
-    test('после отказа поиск по городу работает', () async {
+    test('tras la denegación la búsqueda por ciudad funciona', () async {
       final Rig rig = makeRig();
       rig.location.result = const LocationDeniedFailure();
       await rig.controller.useCurrentLocation();
@@ -83,7 +83,7 @@ void main() {
       expect(loaded.report.place, paris);
     });
 
-    test('любая из ошибок геолокации превращается в состояние, а не в падение', () async {
+    test('cualquier error de geolocalización se convierte en estado, no en caída', () async {
       for (final WeatherFailure failure in const [
         LocationDeniedFailure(),
         LocationDeniedForeverFailure(),
@@ -100,8 +100,8 @@ void main() {
     });
   });
 
-  group('ex01: поиск и подсказки', () {
-    test('обратный геокодер не ответил: вместо названия координаты', () async {
+  group('ex01: búsqueda y sugerencias', () {
+    test('el geocodificador inverso no respondió: coordenadas en vez de nombre', () async {
       final Rig rig = makeRig();
       rig.reverse.result = const ServerFailure();
 
@@ -111,7 +111,7 @@ void main() {
       expect(loaded.report.place.name, deviceCoordinates.toString());
     });
 
-    test('search берёт первый найденный город (count = 1)', () async {
+    test('search toma la primera ciudad encontrada (count = 1)', () async {
       final Rig rig = makeRig();
 
       await rig.controller.search('Par');
@@ -119,7 +119,7 @@ void main() {
       expect((rig.controller.state as WeatherLoaded).report.place, paris);
     });
 
-    test('search обрезает пробелы', () async {
+    test('search recorta los espacios', () async {
       final Rig rig = makeRig();
 
       await rig.controller.search('  Paris \n');
@@ -127,7 +127,7 @@ void main() {
       expect(rig.geocoding.queries, ['Paris']);
     });
 
-    test('пустой запрос игнорируется', () async {
+    test('una búsqueda vacía se ignora', () async {
       final Rig rig = makeRig();
 
       await rig.controller.search('   ');
@@ -136,7 +136,7 @@ void main() {
       expect(rig.geocoding.queries, isEmpty);
     });
 
-    test('select загружает погоду для выбранного места без поиска', () async {
+    test('select carga el tiempo del lugar elegido sin buscar', () async {
       final Rig rig = makeRig();
 
       await rig.controller.select(parma);
@@ -145,17 +145,17 @@ void main() {
       expect((rig.controller.state as WeatherLoaded).report.place, parma);
     });
 
-    test('подсказки появляются после паузы в наборе', () async {
+    test('las sugerencias aparecen tras una pausa al escribir', () async {
       final Rig rig = makeRig();
 
       rig.controller.queryChanged('Par');
-      expect(rig.controller.suggestions, isEmpty); // ещё не успели
+      expect(rig.controller.suggestions, isEmpty); // todavía no dio tiempo
       await pause();
 
       expect(rig.controller.suggestions, [paris, parma]);
     });
 
-    test('быстрый набор даёт ОДИН запрос (debounce)', () async {
+    test('escribir rápido da UNA sola petición (debounce)', () async {
       final Rig rig = makeRig(debounceMs: 30);
 
       rig.controller.queryChanged('Pa');
@@ -167,7 +167,7 @@ void main() {
       expect(rig.controller.suggestions, [paris]);
     });
 
-    test('один символ не ищем', () async {
+    test('con un carácter no buscamos', () async {
       final Rig rig = makeRig();
 
       rig.controller.queryChanged('P');
@@ -176,7 +176,7 @@ void main() {
       expect(rig.geocoding.queries, isEmpty);
     });
 
-    test('стёрли текст: подсказки пропадают', () async {
+    test('se borró el texto: las sugerencias desaparecen', () async {
       final Rig rig = makeRig();
       rig.controller.queryChanged('Par');
       await pause();
@@ -187,18 +187,18 @@ void main() {
       expect(rig.controller.suggestions, isEmpty);
     });
 
-    test('выбор и поиск убирают подсказки и отменяют ожидающий запрос', () async {
+    test('elegir y buscar quitan las sugerencias y cancelan la petición pendiente', () async {
       final Rig rig = makeRig(debounceMs: 40);
       rig.controller.queryChanged('Par');
 
-      await rig.controller.select(paris); // раньше, чем истёк debounce
+      await rig.controller.select(paris); // antes de que venza el debounce
       await pause(100);
 
       expect(rig.geocoding.queries, isEmpty);
       expect(rig.controller.suggestions, isEmpty);
     });
 
-    test('ошибка подсказок молчаливая: список пуст, состояние не трогаем', () async {
+    test('el error de las sugerencias es silencioso: lista vacía, no tocamos el estado', () async {
       final Rig rig = makeRig();
       rig.geocoding.failure = const ConnectionFailure();
 
@@ -210,8 +210,8 @@ void main() {
     });
   });
 
-  group('ex02: гонки запросов', () {
-    test('медленный старый ответ не затирает новый', () async {
+  group('ex02: condiciones de carrera', () {
+    test('una respuesta antigua y lenta no pisa a la nueva', () async {
       final ManualWeatherService manual = ManualWeatherService();
       final Rig rig = makeRig();
       final controller = controllerWith(rig, manual);
@@ -219,7 +219,7 @@ void main() {
 
       final Future<void> first = controller.select(paris);
       final Future<void> second = controller.select(parma);
-      // ответы приходят в обратном порядке: сначала новый, потом старый
+      // las respuestas llegan en orden inverso: primero la nueva, luego la antigua
       manual.pending['Parma']!.complete(sampleReport(parma));
       manual.pending['Paris']!.complete(sampleReport(paris));
       await Future.wait([first, second]);
@@ -228,8 +228,8 @@ void main() {
     });
   });
 
-  group('ex03: ошибки и повтор', () {
-    test('города нет: CityNotFound с введённым текстом, и сообщение остаётся', () async {
+  group('ex03: errores y reintento', () {
+    test('la ciudad no existe: CityNotFound con el texto escrito, y el mensaje se queda', () async {
       final Rig rig = makeRig();
 
       await rig.controller.search('Atlantis');
@@ -240,7 +240,7 @@ void main() {
       expect((failed.failure as CityNotFoundFailure).query, 'Atlantis');
     });
 
-    test('верный город после ошибки убирает сообщение', () async {
+    test('una ciudad válida tras el error quita el mensaje', () async {
       final Rig rig = makeRig();
       await rig.controller.search('Atlantis');
 
@@ -249,7 +249,7 @@ void main() {
       expect(rig.controller.state, isA<WeatherLoaded>());
     });
 
-    test('обрыв связи: сообщение остаётся, а при восстановлении исчезает само', () async {
+    test('corte de conexión: el mensaje se queda y al recuperarla desaparece solo', () async {
       final Rig rig = makeRig();
       final List<Type> seen = [];
       rig.controller.addListener(() => seen.add(rig.controller.state.runtimeType));
@@ -258,15 +258,15 @@ void main() {
       await rig.controller.search('Paris');
       expect((rig.controller.state as WeatherFailed).failure, isA<ConnectionFailure>());
 
-      rig.weather.failure = null; // «интернет вернулся»
-      await pause(120); // дольше интервала повтора
+      rig.weather.failure = null; // «volvió internet»
+      await pause(120); // más que el intervalo de reintento
 
       expect(rig.controller.state, isA<WeatherLoaded>());
-      // между ошибкой и данными НЕ было индикатора загрузки: сообщение не мигало
+      // entre el error y los datos NO hubo indicador de carga: el mensaje no parpadeó
       expect(seen.where((Type t) => t == WeatherLoading), hasLength(1));
     });
 
-    test('пока связи нет, повторы идут, а сообщение не пропадает', () async {
+    test('mientras no hay conexión, se reintenta y el mensaje no desaparece', () async {
       final Rig rig = makeRig();
       rig.weather.failure = const ConnectionFailure();
 
@@ -274,23 +274,23 @@ void main() {
       final int before = rig.weather.requested.length;
       await pause(150);
 
-      expect(rig.weather.requested.length, greaterThan(before)); // повторяли
+      expect(rig.weather.requested.length, greaterThan(before)); // se reintentó
       expect(rig.controller.state, isA<WeatherFailed>());
     });
 
-    test('новый запрос отменяет ожидающий повтор', () async {
+    test('una petición nueva cancela el reintento pendiente', () async {
       final Rig rig = makeRig(retryMs: 50);
       rig.weather.failure = const ConnectionFailure();
       await rig.controller.search('Paris');
 
       rig.weather.failure = null;
-      await rig.controller.select(parma); // раньше, чем сработал повтор
+      await rig.controller.select(parma); // antes de que saltara el reintento
       await pause(150);
 
       expect((rig.controller.state as WeatherLoaded).report.place, parma);
     });
 
-    test('ServerFailure не повторяется сам', () async {
+    test('ServerFailure no se reintenta solo', () async {
       final Rig rig = makeRig();
       rig.weather.failure = const ServerFailure(statusCode: 500);
 
@@ -301,16 +301,16 @@ void main() {
       expect(rig.weather.requested.length, before);
     });
 
-    test('dispose во время ожидания повтора не бросает исключений', () async {
+    test('dispose durante la espera del reintento no lanza excepciones', () async {
       final Rig rig = Rig(retry: const Duration(milliseconds: 20));
       rig.weather.failure = const ConnectionFailure();
       await rig.controller.search('Paris');
 
       rig.controller.dispose();
-      await pause(100); // таймеры отменены, нового ничего не происходит
+      await pause(100); // temporizadores cancelados, no pasa nada nuevo
     });
 
-    test('потеря связи при геолокации: GPS не опрашивается заново на повторе', () async {
+    test('pérdida de conexión durante la geolocalización: el GPS no se vuelve a consultar al reintentar', () async {
       final Rig rig = makeRig();
       rig.weather.failure = const ConnectionFailure();
 
@@ -324,7 +324,7 @@ void main() {
   });
 }
 
-// Контроллер на подделках из Rig, но с подменённым сервисом погоды.
+// Controlador con los dobles de Rig, pero con el servicio del tiempo sustituido.
 WeatherController controllerWith(Rig rig, WeatherService weather) =>
     WeatherController(
       location: rig.location,

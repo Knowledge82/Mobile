@@ -8,12 +8,12 @@ import 'services/weather_service.dart';
 import 'state/weather_controller.dart';
 import 'ui/home_page.dart';
 
-// «Сборочный цех» приложения: здесь, и только здесь, создаются настоящие
-// сервисы и склеиваются в контроллер. Всё остальное получает готовое снаружи
-// (внедрение зависимостей), поэтому в тестах подставляются подделки.
+// «Sala de montaje» de la app: aquí, y solo aquí, se crean los servicios reales
+// y se unen en el controlador. Todo lo demás recibe lo ya hecho desde fuera
+// (inyección de dependencias), por eso en los tests se pueden poner dobles de prueba.
 void main() {
-  // Один HTTP-клиент на всё приложение (он держит соединения, их выгодно переиспользовать).
-  // Закрывать его не нужно: он живёт, пока живёт приложение.
+  // Un solo cliente HTTP para toda la app (mantiene conexiones abiertas y conviene reutilizarlas).
+  // No hace falta cerrarlo: vive mientras viva la app.
   final http.Client client = http.Client();
 
   runApp(

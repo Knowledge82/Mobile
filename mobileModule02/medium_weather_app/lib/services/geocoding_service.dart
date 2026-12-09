@@ -5,14 +5,14 @@ import '../models/coordinates.dart';
 import '../models/place.dart';
 import 'http_json.dart';
 
-// «Название => места»: поиск города по тексту.
+// «Nombre => lugares»: búsqueda de una ciudad por texto.
 abstract interface class GeocodingService {
-  // Возвращает до [count] подходящих мест (пустой список = ничего не нашлось).
-  // Бросает ConnectionFailure или ServerFailure.
+  // Devuelve hasta [count] lugares que encajen (lista vacía = no se encontró nada).
+  // Lanza ConnectionFailure o ServerFailure.
   Future<List<Place>> search(String query, {int count = 5});
 }
 
-// Geocoding API от Open-Meteo: https://open-meteo.com/en/docs/geocoding-api
+// Geocoding API de Open-Meteo: https://open-meteo.com/en/docs/geocoding-api
 final class OpenMeteoGeocodingService implements GeocodingService {
   OpenMeteoGeocodingService(this._client);
 
@@ -20,7 +20,7 @@ final class OpenMeteoGeocodingService implements GeocodingService {
 
   @override
   Future<List<Place>> search(String query, {int count = 5}) async {
-    // Uri.https сам экранирует параметры: «São Paulo, Brazil» уйдёт как надо.
+    // Uri.https escapa los parámetros solo: «São Paulo, Brazil» sale como corresponde.
     final Uri uri = Uri.https('geocoding-api.open-meteo.com', '/v1/search', {
       'name': query,
       'count': '$count',
@@ -32,15 +32,15 @@ final class OpenMeteoGeocodingService implements GeocodingService {
     try {
       json = await getJson(_client, uri);
     } on ServerFailure catch (failure) {
-      // 400 здесь значит «эти параметры недопустимы» (например, слишком
-      // длинное название). Для пользователя это «такого города нет».
+      // Aquí 400 significa «estos parámetros no son válidos» (por ejemplo, un nombre demasiado
+      // largo). Para el usuario eso es «esa ciudad no existe».
       if (failure.statusCode == 400) {
         return const [];
       }
       rethrow;
     }
 
-    // Если ничего не найдено, ключа `results` в ответе просто нет.
+    // Si no se encontró nada, la clave `results` simplemente no viene en la respuesta.
     final Object? results = json['results'];
     if (results == null) {
       return const [];

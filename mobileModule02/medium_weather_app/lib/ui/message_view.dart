@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../failures.dart';
 
-// Сообщение об ошибке посреди вкладки. Висит, пока его не заменят данные.
+// Mensaje de error en medio de la pestaña. Se queda hasta que lo sustituyan los datos.
 class MessageView extends StatelessWidget {
   const MessageView({super.key, required this.failure});
 
   final WeatherFailure failure;
 
-  // switch по sealed-классу: компилятор следит, что иконка есть для каждой ошибки.
+  // switch sobre una clase sealed: el compilador vigila que haya icono para cada error.
   IconData get _icon => switch (failure) {
     LocationDeniedFailure() ||
     LocationDeniedForeverFailure() ||

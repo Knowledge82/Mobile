@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/place.dart';
 
-// Выпадающий список подсказок: «город / регион, страна».
-// Лежит поверх вкладок (в Stack), поэтому сам прижимается к верху и не
-// превышает 320 px по высоте: длиннее и так не бывает (подсказок не больше 5).
+// Lista desplegable de sugerencias: «ciudad / región, país».
+// Va encima de las pestañas (en un Stack), por eso se pega arriba sola y no
+// pasa de 320 px de alto: más largo no ocurre (no hay más de 5 sugerencias).
 class SuggestionsList extends StatelessWidget {
   const SuggestionsList({
     super.key,
@@ -17,8 +17,8 @@ class SuggestionsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Align не «съедает» нажатия вне списка: клики мимо проваливаются
-    // на вкладки под ним.
+    // Align no «se come» los toques fuera de la lista: los clics que fallan
+    // pasan a las pestañas que hay debajo.
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(

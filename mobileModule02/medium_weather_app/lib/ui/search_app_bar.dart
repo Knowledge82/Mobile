@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-// Верхняя панель: поле поиска + кнопка геолокации.
+// Barra superior: campo de búsqueda + botón de geolocalización.
 //
-// В модуле 01 это был StatefulWidget со своим контроллером поля. Теперь поле
-// должно меняться и снаружи (выбор подсказки вписывает город в поле), поэтому
-// контроллер ПОДНЯТ в HomePage, а панель снова StatelessWidget: всё получает
-// параметрами. Это тот же «подъём состояния», только на этот раз вверх уехал
-// ещё один кусок.
+// En el módulo 01 era un StatefulWidget con su propio controlador del campo. Ahora el campo
+// debe poder cambiar también desde fuera (elegir una sugerencia escribe la ciudad en el campo), por eso
+// el controlador está ELEVADO a HomePage, y la barra vuelve a ser StatelessWidget: todo lo recibe
+// por parámetros. Es el mismo «elevar el estado», solo que esta vez subió
+// una pieza más.
 class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   const SearchAppBar({
     super.key,
@@ -17,14 +17,14 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   final TextEditingController controller;
-  final ValueChanged<String> onTextChanged; // каждый символ: для подсказок
-  final ValueChanged<String> onSubmitted; // «ввод»/«поиск» на клавиатуре
+  final ValueChanged<String> onTextChanged; // cada carácter: para las sugerencias
+  final ValueChanged<String> onSubmitted; // «intro»/«buscar» del teclado
   final VoidCallback onGeolocation;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
-  // Поле поиска не растягиваем на всю ширину в широком окне.
+  // El campo de búsqueda no se estira a todo el ancho en una ventana ancha.
   static const double _maxFieldWidth = 760;
 
   @override

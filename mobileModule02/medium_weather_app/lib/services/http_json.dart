@@ -4,9 +4,9 @@ import 'package:http/http.dart' as http;
 
 import '../failures.dart';
 
-// Общая часть всех запросов: GET, проверка кода ответа, разбор JSON-объекта.
-// Все ошибки превращаются в WeatherFailure, чтобы остальной код не знал про
-// SocketException, ClientException и прочую «сантехнику».
+// Parte común de todas las peticiones: GET, comprobación del código de respuesta, análisis del objeto JSON.
+// Todos los errores se convierten en WeatherFailure, para que el resto del código no sepa de
+// SocketException, ClientException y demás «fontanería».
 Future<Map<String, dynamic>> getJson(
   http.Client client,
   Uri uri, {
@@ -16,9 +16,9 @@ Future<Map<String, dynamic>> getJson(
   try {
     response = await client.get(uri).timeout(timeout);
   } on Exception {
-    // Сюда попадает всё, что бывает на проводе: нет сети (ClientException,
-    // в том числе с SocketException внутри), обрыв, TLS, таймаут (TimeoutException).
-    // dart:io здесь не импортируем: на вебе его нет.
+    // Aquí cae todo lo que pasa «en el cable»: sin red (ClientException,
+    // incluso con SocketException dentro), corte, TLS, tiempo de espera (TimeoutException).
+    // dart:io no se importa aquí: en la web no existe.
     throw const ConnectionFailure();
   }
 
@@ -27,21 +27,21 @@ Future<Map<String, dynamic>> getJson(
   }
 
   try {
-    // Декодируем БАЙТЫ как UTF-8 сами. response.body угадывает кодировку по
-    // заголовку, и без `charset=utf-8` «Île-de-France» превращается в кракозябры.
+    // Decodificamos los BYTES como UTF-8 nosotros. response.body adivina la codificación por la
+    // cabecera, y sin `charset=utf-8` «Île-de-France» se convierte en caracteres rotos.
     final Object? decoded = jsonDecode(utf8.decode(response.bodyBytes));
     if (decoded is Map<String, dynamic>) {
       return decoded;
     }
   } on FormatException {
-    // не JSON: падаем ниже
+    // no es JSON: fallamos más abajo
   }
   throw const ServerFailure();
 }
 
-// Обёртка для разбора ЧУЖИХ данных: любая неожиданность в их форме
-// (нет ключа, не тот тип, число вместо строки) означает «сервер ответил не то».
-// Мы ловим именно Object: TypeError и RangeError это Error, а не Exception.
+// Envoltorio para analizar datos AJENOS: cualquier sorpresa en su forma
+// (falta una clave, tipo distinto, número en vez de texto) significa «el servidor respondió algo raro».
+// Capturamos justo Object: TypeError y RangeError son Error, no Exception.
 T parseResponse<T>(T Function() parse) {
   try {
     return parse();

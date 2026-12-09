@@ -1,19 +1,19 @@
-// Пара «широта, долгота» в градусах (система WGS84, как у GPS и у Open-Meteo).
+// Par «latitud, longitud» en grados (sistema WGS84, el mismo de GPS y de Open-Meteo).
 //
-// Свой маленький класс вместо Position из geolocator: так вся остальная
-// программа не зависит от пакета геолокации (и тесты работают без него).
+// Clase propia y pequeña en lugar de Position de geolocator: así el resto del
+// programa no depende del paquete de geolocalización (y los tests funcionan sin él).
 class Coordinates {
   const Coordinates(this.latitude, this.longitude);
 
   final double latitude;
   final double longitude;
 
-  // «41.3874, 2.1686»: 4 знака после запятой это примерно 10 метров, для города с головой.
+  // «41.3874, 2.1686»: 4 decimales son unos 10 metros, de sobra para una ciudad.
   @override
   String toString() =>
       '${latitude.toStringAsFixed(4)}, ${longitude.toStringAsFixed(4)}';
 
-  // Равенство по значению: нужно тестам (expect(a, b)) и сравнению состояний.
+  // Igualdad por valor: la necesitan los tests (expect(a, b)) y la comparación de estados.
   @override
   bool operator ==(Object other) =>
       other is Coordinates &&

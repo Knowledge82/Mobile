@@ -1,14 +1,14 @@
 import '../failures.dart';
 import '../models/weather_report.dart';
 
-// Что сейчас показывать на вкладках. Ровно одно из четырёх: «пусто», «грузим»,
-// «есть данные» или «ошибка». Это и есть наследник идеи SearchRequest из модуля 01:
-// «либо то, либо другое» описано ТИПОМ, а не набором флагов.
+// Qué mostrar en las pestañas. Exactamente una de cuatro: «vacío», «cargando»,
+// «hay datos» o «error». Es el heredero de la idea de SearchRequest del módulo 01:
+// «una cosa u otra» se describe con un TIPO, y no con un conjunto de banderas.
 sealed class WeatherState {
   const WeatherState();
 }
 
-// Ещё ничего не запрашивали (мгновение между созданием экрана и первым запросом).
+// Aún no se pidió nada (el instante entre crear la pantalla y la primera petición).
 final class WeatherIdle extends WeatherState {
   const WeatherIdle();
 }

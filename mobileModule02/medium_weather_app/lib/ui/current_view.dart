@@ -4,7 +4,7 @@ import '../models/weather_report.dart';
 import 'formatters.dart';
 import 'location_header.dart';
 
-// Вкладка Currently: место, температура, описание, ветер.
+// Pestaña Currently: lugar, temperatura, descripción, viento.
 class CurrentView extends StatelessWidget {
   const CurrentView({super.key, required this.report});
 
@@ -15,8 +15,8 @@ class CurrentView extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final CurrentWeather current = report.current;
 
-    // Тот же приём, что в модуле 01: Center + SingleChildScrollView + Column(min).
-    // Ландшафт, клавиатура и крупный шрифт не дадут overflow, а прокрутят.
+    // El mismo recurso que en el módulo 01: Center + SingleChildScrollView + Column(min).
+    // El modo horizontal, el teclado y una fuente grande no producen overflow, sino que hacen scroll.
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

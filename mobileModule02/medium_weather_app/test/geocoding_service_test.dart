@@ -1,7 +1,7 @@
-// Тесты поиска города (Open-Meteo Geocoding) на подставном HTTP-клиенте.
-// Сети нет: MockClient получает запрос и возвращает заранее приготовленный ответ.
+// Tests de la búsqueda de ciudades (Open-Meteo Geocoding) con un cliente HTTP simulado.
+// No hay red: MockClient recibe la petición y devuelve una respuesta preparada de antemano.
 //
-// ВАЖНО: тесты не запускались (см. docs/02-ex01.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex01.md).
 
 import 'dart:async';
 import 'dart:convert';
@@ -13,7 +13,7 @@ import 'package:medium_weather_app/failures.dart';
 import 'package:medium_weather_app/models/place.dart';
 import 'package:medium_weather_app/services/geocoding_service.dart';
 
-// Ответ в UTF-8 с правильным заголовком, как у настоящего сервера.
+// Respuesta en UTF-8 con la cabecera correcta, como la de un servidor real.
 http.Response jsonResponse(Object body, [int status = 200]) =>
     http.Response.bytes(
       utf8.encode(jsonEncode(body)),
@@ -22,7 +22,7 @@ http.Response jsonResponse(Object body, [int status = 200]) =>
     );
 
 void main() {
-  test('разбирает список мест: название, регион, страна, координаты', () async {
+  test('analiza la lista de lugares: nombre, región, país, coordenadas', () async {
     final service = OpenMeteoGeocodingService(
       MockClient(
         (_) async => jsonResponse({
@@ -36,7 +36,7 @@ void main() {
               'admin1': 'Île-de-France',
             },
             {
-              // нет admin1, а координаты целые числа
+              // sin admin1, y las coordenadas son números enteros
               'id': 4717560,
               'name': 'Paris',
               'latitude': 33,
@@ -52,7 +52,7 @@ void main() {
 
     expect(places, hasLength(2));
     expect(places[0].name, 'Paris');
-    expect(places[0].region, 'Île-de-France'); // UTF-8 не испорчен
+    expect(places[0].region, 'Île-de-France'); // UTF-8 no se estropea
     expect(places[0].country, 'France');
     expect(places[0].coordinates.latitude, 48.85341);
     expect(places[1].region, isNull);
@@ -60,7 +60,7 @@ void main() {
     expect(places[1].coordinates.latitude, 33.0);
   });
 
-  test('строит правильный запрос и экранирует название', () async {
+  test('construye la petición correcta y escapa el nombre', () async {
     late Uri url;
     final service = OpenMeteoGeocodingService(
       MockClient((http.Request request) async {
@@ -78,7 +78,7 @@ void main() {
     expect(url.queryParameters['language'], 'en');
   });
 
-  test('нет ключа results: пустой список', () async {
+  test('sin la clave results: lista vacía', () async {
     final service = OpenMeteoGeocodingService(
       MockClient((_) async => jsonResponse({'generationtime_ms': 0.5})),
     );
@@ -86,7 +86,7 @@ void main() {
     expect(await service.search('Atlantis'), isEmpty);
   });
 
-  test('400 (недопустимое название): тоже «ничего не найдено»', () async {
+  test('400 (nombre no válido): también «no se encontró nada»', () async {
     final service = OpenMeteoGeocodingService(
       MockClient(
         (_) async => jsonResponse({'error': true, 'reason': 'bad name'}, 400),
@@ -96,18 +96,18 @@ void main() {
     expect(await service.search('x' * 500), isEmpty);
   });
 
-  test('500: ServerFailure с кодом', () async {
+  test('500: ServerFailure con código', () async {
     final service = OpenMeteoGeocodingService(
       MockClient((_) async => jsonResponse({}, 500)),
     );
 
     await expectLater(
       service.search('Paris'),
-      throwsA(isA<ServerFailure>().having((f) => f.statusCode, 'код', 500)),
+      throwsA(isA<ServerFailure>().having((f) => f.statusCode, 'código', 500)),
     );
   });
 
-  test('нет сети (ClientException): ConnectionFailure', () async {
+  test('sin red (ClientException): ConnectionFailure', () async {
     final service = OpenMeteoGeocodingService(
       MockClient((_) async => throw http.ClientException('no network')),
     );
@@ -118,7 +118,7 @@ void main() {
     );
   });
 
-  test('таймаут: ConnectionFailure', () async {
+  test('tiempo de espera agotado: ConnectionFailure', () async {
     final service = OpenMeteoGeocodingService(
       MockClient((_) async => throw TimeoutException('too slow')),
     );
@@ -129,7 +129,7 @@ void main() {
     );
   });
 
-  test('не JSON: ServerFailure', () async {
+  test('no es JSON: ServerFailure', () async {
     final service = OpenMeteoGeocodingService(
       MockClient((_) async => http.Response('<html>oops</html>', 200)),
     );
@@ -137,7 +137,7 @@ void main() {
     await expectLater(service.search('Paris'), throwsA(isA<ServerFailure>()));
   });
 
-  test('JSON не той формы: ServerFailure', () async {
+  test('JSON con forma distinta: ServerFailure', () async {
     final service = OpenMeteoGeocodingService(
       MockClient(
         (_) async => jsonResponse({

@@ -4,7 +4,7 @@ import '../models/weather_report.dart';
 import 'formatters.dart';
 import 'location_header.dart';
 
-// Вкладка Today: место и список «час, температура, описание, ветер».
+// Pestaña Today: lugar y lista «hora, temperatura, descripción, viento».
 class TodayView extends StatelessWidget {
   const TodayView({super.key, required this.report});
 
@@ -14,8 +14,8 @@ class TodayView extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<HourlyWeather> hours = report.hourly;
 
-    // Заголовок это нулевой элемент ТОГО ЖЕ списка, а не отдельный виджет над ним:
-    // тогда всё вместе прокручивается и на низком экране нет overflow.
+    // El encabezado es el elemento cero de ESA MISMA lista, y no un widget aparte encima:
+    // así todo se desplaza junto y en una pantalla baja no hay overflow.
     return ListView.builder(
       itemCount: hours.length + 1,
       itemBuilder: (BuildContext context, int index) {

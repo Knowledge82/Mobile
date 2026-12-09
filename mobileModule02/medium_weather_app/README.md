@@ -1,30 +1,49 @@
 # medium_weather_app
 
-Погодное приложение с настоящими данными (Piscine Mobile, модуль 02: «API and Data Management»).
-Один проект на четыре упражнения: ex00 (геолокация по GPS), ex01 (поиск города и подсказки),
-ex02 (данные на вкладках), ex03 (ошибки). В репозитории лежит состояние после ex03.
+Aplicación del tiempo con datos reales (Piscine Mobile, módulo 02: «API and Data Management»).
+Un solo proyecto para los cuatro ejercicios: ex00 (geolocalización por GPS), ex01 (búsqueda de
+ciudades y sugerencias), ex02 (datos en las pestañas) y ex03 (gestión de errores). El repositorio
+contiene el estado final, después de ex03.
 
-Проект продолжает [weather_app](../../mobileModule01/weather_app) из модуля 01 (по сабжу его
-копируют в новый проект).
+El proyecto continúa `weather_app` del módulo 01 (el enunciado pide copiarlo en un proyecto nuevo):
+la barra superior, las tres pestañas (Currently, Today, Weekly) y la barra inferior son las mismas.
 
-- Разбор по слоям: [ex00](../../docs/02-ex00.md), [ex01](../../docs/02-ex01.md),
-  [ex02](../../docs/02-ex02.md), [ex03](../../docs/02-ex03.md).
-- Платформенные папки (`android/`), разрешения Android и скрипт для них: в разборе ex00, раздел 6.
+## Qué hace
 
-## Устройство
+- Al arrancar, y con el botón de geolocalización, obtiene la ubicación **por GPS del dispositivo**
+  (sin servicios externos de geolocalización) y pide el permiso al usuario. Si se deniega, la app
+  sigue funcionando e informa de que no hay acceso a la ubicación.
+- Búsqueda de ciudades con lista de sugerencias (ciudad, región, país) mediante la Geocoding API
+  de Open-Meteo. Para ir de coordenadas a nombre de ciudad se usa BigDataCloud, porque Open-Meteo
+  no ofrece geocodificación inversa.
+- El tiempo viene de la Weather Forecast API de Open-Meteo: ahora (temperatura en °C, descripción,
+  viento en km/h), por horas (hoy) y por días (semana).
+- Si buscamos, nos quedamos en la misma pestaña; al cambiar de pestaña se ve siempre el último
+  resultado.
+- Errores: ciudad inexistente y fallo de conexión. El mensaje se queda en pantalla hasta que se
+  escribe una ciudad válida o vuelve la conexión (en ese caso la app reintenta sola).
+
+## Estructura
 
     lib/
-      main.dart                 сборка: настоящие сервисы -> контроллер -> экран
-      failures.dart             все ошибки как sealed-класс (с текстами для пользователя)
-      models/                   Coordinates, Place, WeatherReport, коды погоды
-      services/                 GPS, геокодер, обратный геокодер, прогноз (интерфейс + реализация)
-      state/                    WeatherState (sealed) и WeatherController (ChangeNotifier)
-      ui/                       экраны и виджеты
-    test/                       сервисы на MockClient, контроллер на подделках, виджет-тесты
+      main.dart                 montaje: servicios reales -> controlador -> pantalla
+      failures.dart             todos los errores como clase sealed (con su texto para el usuario)
+      models/                   Coordinates, Place, WeatherReport, códigos de tiempo
+      services/                 GPS, geocodificador, geocodificador inverso, pronóstico (interfaz + implementación)
+      state/                    WeatherState (sealed) y WeatherController (ChangeNotifier)
+      ui/                       pantallas y widgets
+    test/                       servicios con MockClient, controlador con dobles de prueba, tests de widgets
 
-## Запуск
+## Permisos de Android
+
+`android/app/src/main/AndroidManifest.xml` declara `INTERNET`, `ACCESS_COARSE_LOCATION` y
+`ACCESS_FINE_LOCATION`. Sin esas líneas el sistema ni siquiera permite preguntar al usuario.
+
+## Ejecución
 
     flutter pub get
     flutter analyze
     flutter test
-    flutter run -d <устройство>
+    flutter run -d <dispositivo>
+
+Tras añadir o cambiar un plugin hace falta un reinicio completo de la app (no basta con hot reload).
