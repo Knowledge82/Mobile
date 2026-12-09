@@ -5,7 +5,7 @@ import 'search_request.dart';
 import 'tab_page.dart';
 import 'weather_tab.dart';
 
-// Página principal la que orquestra todo: 
+// Página principal la que orquestra todo:
 // 1. guarda el estado compartido (qué se buscó)
 // 2. monta el esqueleto «barra superior + pestañas + barra inferior».
 class HomePage extends StatefulWidget {

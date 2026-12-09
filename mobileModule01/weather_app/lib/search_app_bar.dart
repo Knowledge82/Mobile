@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'search_request.dart';
 
 // Barra superior: campo de búsqueda + botón de geolocalización.
