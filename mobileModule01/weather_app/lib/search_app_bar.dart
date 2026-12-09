@@ -1,12 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'search_request.dart';
 
 // Barra superior: campo de búsqueda + botón de geolocalización.
 //
-// Por qué StatefulWidget: el campo tiene un TextEditingController, y el
-// controlador hay que crearlo una sola vez y liberarlo al final (dispose).
-// Eso es trabajo del State.
+// StatefulWidget por que tiene un TextEditingController
 //
 // Por qué implements PreferredSizeWidget: Scaffold.appBar solo acepta
 // widgets que saben decir de antemano su altura (preferredSize), para que
@@ -18,6 +15,7 @@ class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
   // buscó. null = se vació el campo, no hay nada que buscar.
   final ValueChanged<SearchRequest?> onRequest;
 
+  // kToolbarHeight = 56
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
