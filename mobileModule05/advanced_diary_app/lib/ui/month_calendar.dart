@@ -4,16 +4,16 @@ import '../logic/calendar_math.dart';
 import '../logic/diary_stats.dart' show isSameDay;
 import 'formatters.dart';
 
-// Ключ ячейки дня: по нему тесты находят нужный день, не гадая по цифрам
-// (цифра «30» в сетке ноября встречается дважды: 30 октября и 30 ноября).
+// Clave de la celda de un día: con ella los tests encuentran el día que buscan sin adivinar por los números
+// (el número «30» aparece dos veces en la cuadrícula de noviembre: 30 de octubre y 30 de noviembre).
 ValueKey<String> dayCellKey(DateTime day) => ValueKey<String>(
   'day-${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}',
 );
 
-// Месячный календарь: заголовок со стрелками, подписи дней недели и сетка дней.
-// Виджет «глупый»: ничего не помнит. Какой месяц показан и какой день выбран,
-// решает тот, кто его построил (AgendaPage), а сюда присылает готовые значения и
-// принимает обратно нажатия через колбэки. Такой виджет легко проверять тестом.
+// Calendario mensual: cabecera con flechas, nombres de los días de la semana y cuadrícula de días.
+// Widget «tonto»: no recuerda nada. Qué mes se muestra y qué día está elegido
+// lo decide quien lo construyó (AgendaPage), que le envía los valores ya hechos y
+// recibe de vuelta las pulsaciones mediante callbacks. Un widget así es fácil de probar con un test.
 class MonthCalendar extends StatelessWidget {
   const MonthCalendar({
     super.key,
@@ -26,11 +26,11 @@ class MonthCalendar extends StatelessWidget {
     required this.onTodayPressed,
   });
 
-  final DateTime month; // любой день показываемого месяца
+  final DateTime month; // cualquier día del mes mostrado
   final DateTime selected;
   final DateTime today;
-  final Map<DateTime, int> entryCounts; // ключ: дата без времени
-  final ValueChanged<DateTime> onMonthChanged; // присылает первое число нового месяца
+  final Map<DateTime, int> entryCounts; // clave: fecha sin hora
+  final ValueChanged<DateTime> onMonthChanged; // envía el día 1 del nuevo mes
   final ValueChanged<DateTime> onDaySelected;
   final VoidCallback onTodayPressed;
 
@@ -125,8 +125,8 @@ class _DayCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
 
-    // Три признака дня, и ни один не держится на одном цвете: выбранный залит,
-    // сегодняшний в рамке, день с записями с точкой под числом.
+    // Tres señales del día, y ninguna depende solo del color: el elegido va relleno,
+    // el de hoy con borde, el día con entradas con un punto bajo el número.
     final Color textColor = isSelected
         ? colors.onPrimary
         : (inMonth ? colors.onSurface : colors.onSurfaceVariant);
@@ -146,7 +146,7 @@ class _DayCell extends StatelessWidget {
         onTap: onTap,
         radius: 24,
         child: SizedBox(
-          height: 48, // не меньше 48: так рекомендует Material для цели нажатия
+          height: 48, // no menos de 48: lo recomienda Material para un objetivo táctil
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -168,7 +168,7 @@ class _DayCell extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              // Точка занимает место и когда её нет: иначе числа «прыгали» бы по высоте.
+              // El punto ocupa sitio aunque no esté: si no, los números «saltarían» en altura.
               SizedBox(
                 height: 5,
                 child: entryCount > 0

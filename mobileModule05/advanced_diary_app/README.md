@@ -1,36 +1,33 @@
 # advanced_diary_app
 
-Дневник с профилем-статистикой и календарём (Piscine Mobile, модуль 05: «Manage Data and Display»).
-Один проект на два упражнения: ex00 (профиль: имя, выход, последние 2 записи, всего записей,
-проценты по самочувствиям, новая запись) и ex01 (ежедневник: календарь и записи выбранного дня).
+Diario con perfil estadístico y calendario (Piscine Mobile, módulo 05: «Manage Data and Display»).
+Un solo proyecto para los dos ejercicios: ex00 (perfil: nombre, salir, últimas 2 entradas, total
+de entradas, porcentajes por estado de ánimo, nueva entrada) y ex01 (agenda: calendario y entradas
+del día elegido).
 
-Проект продолжает [diary_app](../../mobileModule04/diary_app) из модуля 04 (по сабжу его копируют в новую
-папку). Вход через Google и GitHub, база Firestore и правила безопасности остались прежними
-(та же база, те же `firestore.rules`); изменились экраны.
+El proyecto continúa [diary_app](../../mobileModule04/diary_app) del módulo 04 (el enunciado pide
+copiarlo en una carpeta nueva). El inicio de sesión con Google y GitHub, la base Firestore y las
+reglas de seguridad siguen igual (la misma base, las mismas `firestore.rules`); han cambiado las pantallas.
 
-- Разбор по слоям: [ex00](../../docs/05-ex00.md) (профиль, статистика, оболочка с вкладками),
-  [ex01](../../docs/05-ex01.md) (календарь без сторонних пакетов, записи дня, сверка с сабжем).
-- Настройка Firebase, вход, Firestore: в разборах модуля 04 ([ex00](../../docs/04-ex00.md), [ex01](../../docs/04-ex01.md)).
-
-## Что нового по сравнению с модулем 04
+## Qué hay de nuevo respecto al módulo 04
 
     lib/
-      logic/                     чистая логика без Flutter и базы
-        diary_stats.dart           последние записи, проценты (метод наибольших остатков), записи за день
-        calendar_math.dart         сетка месяца, сдвиг месяцев, дни в месяце
+      logic/                     lógica pura, sin Flutter ni base de datos
+        diary_stats.dart           últimas entradas, porcentajes (método del mayor resto), entradas del día
+        calendar_math.dart         cuadrícula del mes, desplazamiento de meses, días del mes
       ui/
-        home_page.dart             оболочка: ОДНА подписка на записи, охранник, нижняя панель из двух вкладок
-        profile_page.dart          вкладка «Профиль» (раньше: список всех записей)
-        agenda_page.dart           вкладка «Ежедневник»
-        month_calendar.dart        свой месячный календарь (table_calendar не используем: см. разбор 05-ex01)
-        diary_actions.dart         создать / прочитать / удалить, общие для обеих вкладок
-        entry_tile.dart            строка записи, общая для обеих вкладок
+        home_page.dart             carcasa: UNA sola suscripción a las entradas, guardián, barra inferior con dos pestañas
+        profile_page.dart          pestaña «Perfil» (antes: lista de todas las entradas)
+        agenda_page.dart           pestaña «Agenda»
+        month_calendar.dart        calendario mensual propio (no usamos table_calendar)
+        diary_actions.dart         crear / leer / borrar, comunes a las dos pestañas
+        entry_tile.dart            fila de entrada, común a las dos pestañas
     test/                        + diary_stats_test, calendar_math_test, month_calendar_test, agenda_page_test;
-                                   profile_page_test переписан
+                                   profile_page_test reescrito
 
-Записи по-прежнему лежат по пути `users/{uid}/entries/{id}` (`email`, `date`, `title`, `feeling`, `content`).
+Las entradas siguen en la ruta `users/{uid}/entries/{id}` (`email`, `date`, `title`, `feeling`, `content`).
 
-## Первый запуск (коротко; подробно в разборах)
+## Primera ejecución (resumido)
 
     cd ~/Projects/Mobile/mobileModule05/advanced_diary_app
     flutter create --platforms=android --project-name advanced_diary_app .
@@ -38,12 +35,13 @@
     PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule05/advanced_diary_app/android/app/src/main/AndroidManifest.xml
     tools/set_android_min_sdk.sh mobileModule05/advanced_diary_app/android/app/build.gradle.kts
     cd mobileModule05/advanced_diary_app
-    flutterfire configure           # ТОТ ЖЕ проект Firebase; добавится НОВОЕ Android-приложение (другой applicationId)
-    # в консоли Firebase: SHA-1 для нового Android-приложения (04-ex00, раздел 6.5)
+    flutterfire configure           # EL MISMO proyecto de Firebase; se añade una app Android NUEVA (otro applicationId)
+    # en la consola de Firebase: SHA-1 para la nueva app Android
     flutter pub get && flutter analyze && flutter test
-    flutter run -d <устройство>
+    flutter run -d <dispositivo>
 
-**Не копируйте `lib/firebase_options.dart` из модуля 04:** в нём идентификатор Android-приложения
-`diary_app`, а у этого проекта другое имя пакета, и вход Google не заработает.
+**No copies `lib/firebase_options.dart` del módulo 04:** contiene el identificador de la app Android
+`diary_app`, y este proyecto tiene otro nombre de paquete, así que el inicio de sesión con Google no funcionaría.
 
-Всё написано **без запуска** (в среде подготовки нет Flutter, а pub.dev недоступен).
+Todo está escrito **sin haberlo ejecutado** (en el entorno de preparación no había Flutter y pub.dev
+no estaba accesible).

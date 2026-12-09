@@ -9,11 +9,11 @@ import 'entry_tile.dart';
 import 'feeling_icon.dart';
 import 'formatters.dart';
 
-// Вкладка «Профиль»: имя, выход, последние 2 записи, всего записей и проценты по
-// самочувствиям. Страница ничего не загружает сама: список записей приходит
-// готовым от HomePage, а всё остальное (последние, проценты) считается из него
-// чистыми функциями (logic/diary_stats.dart). Поэтому «в реальном времени» тут
-// получается само: пришёл новый список, страница перестроилась, цифры новые.
+// Pestaña «Perfil»: nombre, salir, las últimas 2 entradas, total de entradas y porcentajes por
+// estado de ánimo. La página no carga nada por sí misma: la lista de entradas llega
+// ya hecha desde HomePage, y todo lo demás (últimas, porcentajes) se calcula a partir de ella
+// con funciones puras (logic/diary_stats.dart). Por eso el «tiempo real» aquí
+// sale solo: llegó una lista nueva, la página se reconstruyó, las cifras son nuevas.
 class ProfilePage extends StatelessWidget {
   const ProfilePage({
     super.key,
@@ -34,7 +34,7 @@ class ProfilePage extends StatelessWidget {
     final List<FeelingShare> shares = feelingShares(entries);
 
     return ListView(
-      // Внизу запас под кнопку «New diary entry», иначе она закроет последнюю строку.
+      // Abajo un margen para el botón «New diary entry»; si no, taparía la última fila.
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
       children: [
         _Header(user: user, onLogout: onLogout),
@@ -81,8 +81,8 @@ class _Header extends StatelessWidget {
   final AppUser user;
   final VoidCallback onLogout;
 
-  // Первая буква имени для «аватарки». Картинку профиля из сети не берём:
-  // это ещё одна загрузка, ещё одна ошибка и ещё один пакет (см. разбор, решение 7).
+  // La primera letra del nombre para el «avatar». No cargamos la imagen de perfil de la red:
+  // es otra descarga, otro error y otro paquete (ver el análisis, decisión 7).
   String get _initial {
     final String name = user.label.trim();
     return name.isEmpty ? '?' : name.substring(0, 1).toUpperCase();
@@ -132,7 +132,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-// Карточка с заголовком, как «Your last diary entries» на картинке сабжа.
+// Tarjeta con título, como «Your last diary entries» en la imagen del enunciado.
 class _Section extends StatelessWidget {
   const _Section({required this.title, required this.child});
 
@@ -161,7 +161,7 @@ class _Section extends StatelessWidget {
   }
 }
 
-// Строка статистики: значок, подпись, полоска и процент.
+// Fila de estadística: icono, etiqueta, barra y porcentaje.
 class _ShareRow extends StatelessWidget {
   const _ShareRow({required this.share});
 
@@ -171,7 +171,7 @@ class _ShareRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
 
-    // MergeSemantics: скринридер читает строку одной фразой, а не по кускам.
+    // MergeSemantics: el lector de pantalla lee la fila como una sola frase, y no por trozos.
     return MergeSemantics(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),

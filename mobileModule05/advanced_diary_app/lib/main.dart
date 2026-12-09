@@ -8,16 +8,16 @@ import 'services/firebase_auth_service.dart';
 import 'services/firestore_diary_repository.dart';
 import 'ui/setup_error_page.dart';
 
-// «Сборочный цех»: здесь, и только здесь, поднимается Firebase и создаются
-// настоящие сервисы. Всё остальное получает их готовыми.
+// «Sala de montaje»: aquí, y solo aquí, se levanta Firebase y se crean
+// los servicios reales. Todo lo demás los recibe ya hechos.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   } catch (error) {
-    // Самая частая причина: ещё не запускали `flutterfire configure`. Вместо
-    // красного экрана или чёрного окна показываем понятную инструкцию.
+    // La causa más frecuente: todavía no se ejecutó `flutterfire configure`. En lugar de
+    // una pantalla roja o negra mostramos unas instrucciones claras.
     runApp(SetupErrorApp(error: error));
     return;
   }

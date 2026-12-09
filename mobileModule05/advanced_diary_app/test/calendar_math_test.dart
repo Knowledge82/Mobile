@@ -1,55 +1,55 @@
-// ex01 (ежедневник): арифметика календаря. Подробности: docs/05-ex01.md.
+// ex01 (agenda): aritmética del calendario. Detalles: docs/05-ex01.md.
 //
-// ВАЖНО: тесты не запускались (см. docs/05-ex00.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/05-ex00.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:advanced_diary_app/logic/calendar_math.dart';
 
 void main() {
   group('daysInMonth', () {
-    test('обычные месяцы', () {
+    test('meses normales', () {
       expect(daysInMonth(2026, 11), 30);
-      expect(daysInMonth(2026, 12), 31); // декабрь: «следующий месяц» это январь следующего года
+      expect(daysInMonth(2026, 12), 31); // diciembre: «el mes siguiente» es enero del año siguiente
       expect(daysInMonth(2026, 1), 31);
     });
 
-    test('февраль: високосный и обычный год', () {
+    test('febrero: año bisiesto y normal', () {
       expect(daysInMonth(2024, 2), 29);
       expect(daysInMonth(2026, 2), 28);
-      expect(daysInMonth(2100, 2), 28); // 2100 не високосный (делится на 100, но не на 400)
+      expect(daysInMonth(2100, 2), 28); // 2100 no es bisiesto (se divide entre 100, pero no entre 400)
       expect(daysInMonth(2000, 2), 29);
     });
   });
 
   group('addMonths', () {
-    test('вперёд и назад в пределах года', () {
+    test('hacia delante y hacia atrás dentro del año', () {
       expect(addMonths(DateTime(2026, 5, 17), 1), DateTime(2026, 6));
       expect(addMonths(DateTime(2026, 5, 17), -2), DateTime(2026, 3));
     });
 
-    test('через границу года', () {
+    test('cruzando el fin de año', () {
       expect(addMonths(DateTime(2026, 12, 31), 1), DateTime(2027, 1));
       expect(addMonths(DateTime(2026, 1, 15), -1), DateTime(2025, 12));
       expect(addMonths(DateTime(2026, 11), 14), DateTime(2028, 1));
     });
 
-    test('31 января плюс месяц не «перескакивает» в март', () {
-      // Если бы прибавляли к дню, 31 января + 1 месяц дало бы 3 марта. Мы всегда
-      // возвращаем ПЕРВОЕ число месяца, поэтому такой ошибки нет.
+    test('31 de enero más un mes no «salta» a marzo', () {
+      // Si sumáramos al día, 31 de enero + 1 mes daría el 3 de marzo. Siempre
+      // devolvemos el día 1 del mes, por eso ese error no existe.
       expect(addMonths(DateTime(2026, 1, 31), 1), DateTime(2026, 2));
     });
   });
 
   group('monthGrid', () {
-    test('ноябрь 2026: шесть недель с 26 октября по 6 декабря', () {
+    test('noviembre de 2026: seis semanas, del 26 de octubre al 6 de diciembre', () {
       final List<List<DateTime>> grid = monthGrid(DateTime(2026, 11, 15));
 
-      expect(grid, hasLength(6)); // 1 ноября 2026 воскресенье: 6 дней хвоста + 30 = 36 клеток -> 6 недель
-      expect(grid.first.first, DateTime(2026, 10, 26)); // понедельник
-      expect(grid.last.last, DateTime(2026, 12, 6)); // воскресенье
+      expect(grid, hasLength(6)); // el 1 de noviembre de 2026 es domingo: 6 días de cola + 30 = 36 celdas -> 6 semanas
+      expect(grid.first.first, DateTime(2026, 10, 26)); // lunes
+      expect(grid.last.last, DateTime(2026, 12, 6)); // domingo
     });
 
-    test('февраль 2027 начинается с понедельника и умещается в четыре недели', () {
+    test('febrero de 2027 empieza en lunes y cabe en cuatro semanas', () {
       final List<List<DateTime>> grid = monthGrid(DateTime(2027, 2));
 
       expect(grid, hasLength(4));
@@ -57,17 +57,17 @@ void main() {
       expect(grid.last.last, DateTime(2027, 2, 28));
     });
 
-    test('в каждой неделе семь дней, первая клетка понедельник', () {
+    test('cada semana tiene siete días, la primera celda es lunes', () {
       for (int m = 1; m <= 12; m++) {
         for (final List<DateTime> week in monthGrid(DateTime(2026, m))) {
-          expect(week, hasLength(7), reason: 'месяц $m');
-          expect(week.first.weekday, DateTime.monday, reason: 'месяц $m');
-          expect(week.last.weekday, DateTime.sunday, reason: 'месяц $m');
+          expect(week, hasLength(7), reason: 'mes $m');
+          expect(week.first.weekday, DateTime.monday, reason: 'mes $m');
+          expect(week.last.weekday, DateTime.sunday, reason: 'mes $m');
         }
       }
     });
 
-    test('все дни месяца присутствуют ровно по одному разу', () {
+    test('todos los días del mes aparecen exactamente una vez', () {
       for (int m = 1; m <= 12; m++) {
         final List<DateTime> inMonth = [
           for (final List<DateTime> week in monthGrid(DateTime(2026, m)))
@@ -75,14 +75,14 @@ void main() {
               if (d.month == m) d,
         ];
 
-        expect(inMonth, hasLength(daysInMonth(2026, m)), reason: 'месяц $m');
-        expect(inMonth.map((d) => d.day).toSet(), hasLength(daysInMonth(2026, m)), reason: 'месяц $m');
+        expect(inMonth, hasLength(daysInMonth(2026, m)), reason: 'mes $m');
+        expect(inMonth.map((d) => d.day).toSet(), hasLength(daysInMonth(2026, m)), reason: 'mes $m');
       }
     });
 
-    test('дни идут подряд без пропусков и повторов (в том числе вокруг перехода на летнее время)', () {
-      // Март 2026: в Европе переход на летнее время 29 марта. Если строить дни
-      // прибавлением 24 часов, день мог бы повториться или пропасть.
+    test('los días van seguidos sin saltos ni repeticiones (también alrededor del cambio al horario de verano)', () {
+      // Marzo de 2026: en Europa el cambio al horario de verano es el 29 de marzo. Si los días
+      // se construyeran sumando 24 horas, un día podría repetirse o perderse.
       for (final DateTime month in [DateTime(2026, 3), DateTime(2026, 10), DateTime(2026, 11)]) {
         final List<DateTime> days = [for (final List<DateTime> w in monthGrid(month)) ...w];
         for (int i = 1; i < days.length; i++) {
@@ -94,7 +94,7 @@ void main() {
       }
     });
 
-    test('декабрь: хвост уходит в январь следующего года', () {
+    test('diciembre: la cola pasa a enero del año siguiente', () {
       final List<List<DateTime>> grid = monthGrid(DateTime(2026, 12));
 
       expect(grid.last.last.year >= 2026, isTrue);
@@ -102,7 +102,7 @@ void main() {
     });
   });
 
-  test('dateOnly и firstOfMonth отбрасывают лишнее', () {
+  test('dateOnly y firstOfMonth descartan lo que sobra', () {
     expect(dateOnly(DateTime(2026, 11, 28, 23, 59, 59)), DateTime(2026, 11, 28));
     expect(firstOfMonth(DateTime(2026, 11, 28, 23)), DateTime(2026, 11));
   });

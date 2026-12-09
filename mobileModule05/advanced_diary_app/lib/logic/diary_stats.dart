@@ -1,17 +1,17 @@
 import '../models/diary_entry.dart';
 import '../models/feeling.dart';
 
-// Чистая логика профиля и ежедневника: никакого Flutter, никакой базы.
-// Именно поэтому её можно проверить обычными тестами за доли секунды.
+// Lógica pura del perfil y de la agenda: nada de Flutter, nada de base de datos.
+// Por eso se puede probar con tests normales en una fracción de segundo.
 //
-// Все функции получают ВЕСЬ список записей, пришедший из базы, и каждый раз
-// считают нужное заново. Список небольшой, а пересчёт при любом изменении даёт
-// требование сабжа «всё обновляется в реальном времени» бесплатно: нет
-// отдельных счётчиков, которые могли бы разойтись с настоящим списком.
+// Todas las funciones reciben la lista COMPLETA de entradas que llegó de la base y cada vez
+// calculan lo necesario de nuevo. La lista es pequeña, y recalcular con cada cambio da
+// gratis el requisito del enunciado «todo se actualiza en tiempo real»: no hay
+// contadores aparte que pudieran desincronizarse de la lista real.
 
-// Последние записи: самые новые по дате, не больше count штук.
-// Список из базы уже отсортирован, но на это не полагаемся: сортируем сами
-// (sort стабилен не всегда, поэтому при равных датах разводим по id).
+// Últimas entradas: las más nuevas por fecha, no más de count.
+// La lista de la base ya viene ordenada, pero no nos fiamos: ordenamos nosotros
+// (sort no siempre es estable, así que con fechas iguales desempatamos por id).
 List<DiaryEntry> lastEntries(List<DiaryEntry> entries, int count) {
   final List<DiaryEntry> sorted = [...entries]..sort(_newestFirst);
   return sorted.take(count).toList();
@@ -22,13 +22,13 @@ int _newestFirst(DiaryEntry a, DiaryEntry b) {
   return byDate != 0 ? byDate : a.id.compareTo(b.id);
 }
 
-// Доля одного самочувствия: сколько записей и сколько это в процентах.
+// Parte de un estado de ánimo: cuántas entradas y cuánto es en porcentaje.
 class FeelingShare {
   const FeelingShare({required this.feeling, required this.count, required this.percent});
 
   final Feeling feeling;
   final int count;
-  final int percent; // целое, 0..100
+  final int percent; // entero, 0..100
 
   @override
   bool operator ==(Object other) =>
@@ -44,13 +44,13 @@ class FeelingShare {
   String toString() => 'FeelingShare($feeling, $count, $percent%)';
 }
 
-// Проценты по самочувствиям, всегда по одной строке на КАЖДОЕ значение Feeling
-// (в порядке объявления), даже если записей с ним нет (тогда 0%).
+// Porcentajes por estado de ánimo, siempre una fila por CADA valor de Feeling
+// (en el orden de declaración), aunque no haya entradas con él (entonces 0%).
 //
-// Округление: «метод наибольших остатков». Обычное round() даёт сумму 99 или 101
-// (три равные трети: 33+33+33=99). Здесь сначала берём целую часть доли, потом
-// недостающие единицы раздаём тем, у кого остаток дробной части больше (при
-// равенстве тому, кто раньше в списке). Сумма всегда ровно 100, если записи есть.
+// Redondeo: «método del mayor resto». El round() normal da una suma de 99 o 101
+// (tres tercios iguales: 33+33+33=99). Aquí primero tomamos la parte entera de la cuota y luego
+// las unidades que faltan se reparten a quienes tienen el resto fraccionario mayor (si hay
+// empate, al que va antes en la lista). La suma es siempre exactamente 100 si hay entradas.
 List<FeelingShare> feelingShares(List<DiaryEntry> entries) {
   final List<Feeling> all = Feeling.values;
   final Map<Feeling, int> counts = {for (final Feeling f in all) f: 0};
@@ -63,8 +63,8 @@ List<FeelingShare> feelingShares(List<DiaryEntry> entries) {
     return [for (final Feeling f in all) FeelingShare(feeling: f, count: 0, percent: 0)];
   }
 
-  // Доля в «сотых процента» без дробей: count * 100 / total как целое деление
-  // и остаток (count * 100) % total. Так нет ошибок двоичной арифметики double.
+  // La cuota en «centésimas de por ciento» sin decimales: count * 100 / total como división entera
+  // y el resto (count * 100) % total. Así no hay errores de la aritmética binaria de double.
   final Map<Feeling, int> floors = {};
   final Map<Feeling, int> remainders = {};
   int assigned = 0;
@@ -75,7 +75,7 @@ List<FeelingShare> feelingShares(List<DiaryEntry> entries) {
     assigned += floors[f]!;
   }
 
-  int missing = 100 - assigned; // сколько единиц осталось раздать
+  int missing = 100 - assigned; // cuántas unidades quedan por repartir
   final List<Feeling> byRemainder = [...all]
     ..sort((Feeling a, Feeling b) {
       final int cmp = remainders[b]!.compareTo(remainders[a]!);
@@ -95,10 +95,10 @@ List<FeelingShare> feelingShares(List<DiaryEntry> entries) {
   ];
 }
 
-// Один и тот же календарный день (по местному времени, время суток не важно).
+// El mismo día del calendario (en hora local; la hora del día no importa).
 bool isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
 
-// Записи за выбранный день, самые поздние сверху.
+// Entradas del día elegido, las más tardías arriba.
 List<DiaryEntry> entriesOnDay(List<DiaryEntry> entries, DateTime day) {
   final List<DiaryEntry> found = [
     for (final DiaryEntry e in entries)
@@ -108,8 +108,8 @@ List<DiaryEntry> entriesOnDay(List<DiaryEntry> entries, DateTime day) {
   return found;
 }
 
-// Сколько записей в каждом календарном дне (ключ: дата без времени).
-// Календарь по нему рисует точки под днями, в которые что-то написано.
+// Cuántas entradas hay en cada día del calendario (clave: fecha sin hora).
+// El calendario dibuja con esto los puntos bajo los días en que se escribió algo.
 Map<DateTime, int> entryCountsByDay(List<DiaryEntry> entries) {
   final Map<DateTime, int> counts = {};
   for (final DiaryEntry e in entries) {

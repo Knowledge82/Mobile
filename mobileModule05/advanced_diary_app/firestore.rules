@@ -1,11 +1,11 @@
-// Правила доступа Cloud Firestore для diary_app и advanced_diary_app (модули 04 и 05: база и правила общие).
+// Reglas de acceso de Cloud Firestore para diary_app y advanced_diary_app (módulos 04 y 05: la base y las reglas son comunes).
 //
-// Куда вставить: консоль Firebase -> Firestore Database -> вкладка Rules ->
-// вставить файл целиком -> Publish. Или из командной строки (нужен Firebase CLI):
+// Dónde pegarlas: consola de Firebase -> Firestore Database -> pestaña Rules ->
+// pegar el archivo entero -> Publish. O desde la línea de comandos (hace falta Firebase CLI):
 // firebase deploy --only firestore:rules
 //
-// Идея: пользователь видит и меняет ТОЛЬКО свои записи, лежащие по пути
-// users/{его uid}/entries/{id}. Всё остальное запрещено по умолчанию.
+// Idea: el usuario ve y cambia SOLO sus propias entradas, que están en la ruta
+// users/{su uid}/entries/{id}. Todo lo demás está prohibido por defecto.
 rules_version = '2';
 
 service cloud.firestore {
@@ -13,16 +13,16 @@ service cloud.firestore {
 
     match /users/{userId}/entries/{entryId} {
 
-      // Читать (получить одну запись или список) и удалять: только владельцу.
+      // Leer (obtener una entrada o la lista) y borrar: solo el propietario.
       allow read, delete: if request.auth != null && request.auth.uid == userId;
 
-      // Создать: владельцу и только запись правильной формы.
+      // Crear: el propietario y solo una entrada con la forma correcta.
       allow create: if request.auth != null
         && request.auth.uid == userId
-        // ровно эти поля, без лишних и без пропущенных
+        // exactamente estos campos, sin sobrantes ni faltantes
         && request.resource.data.keys().hasOnly(['email', 'date', 'title', 'feeling', 'content'])
         && request.resource.data.keys().hasAll(['email', 'date', 'title', 'feeling', 'content'])
-        // типы и пределы (те же числа, что в lib/config.dart)
+        // tipos y límites (los mismos números que en lib/config.dart)
         && request.resource.data.email is string
         && request.resource.data.date is timestamp
         && request.resource.data.title is string
@@ -33,8 +33,8 @@ service cloud.firestore {
         && request.resource.data.content.size() > 0
         && request.resource.data.content.size() <= 5000;
 
-      // Править существующие записи сабж не требует: запрещаем (профиль модуля 05
-      // по сабжу тоже только читает и удаляет). Понадобится правка, правило меняют осознанно.
+      // Editar entradas existentes el enunciado no lo exige: lo prohibimos (el perfil del módulo 05
+      // según el enunciado también solo lee y borra). Si hace falta editar, la regla se cambia a conciencia.
       allow update: if false;
     }
   }

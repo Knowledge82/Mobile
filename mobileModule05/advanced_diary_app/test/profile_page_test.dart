@@ -1,7 +1,7 @@
-// ex00 (профиль): имя, выход, последние 2 записи, всего, проценты, новая запись.
-// Подробности: docs/05-ex00.md.
+// ex00 (perfil): nombre, salir, últimas 2 entradas, total, porcentajes, nueva entrada.
+// Detalles: docs/05-ex00.md.
 //
-// ВАЖНО: тесты не запускались (см. docs/05-ex00.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/05-ex00.md).
 
 import 'dart:async';
 
@@ -17,7 +17,7 @@ import 'package:advanced_diary_app/services/diary_repository.dart';
 import 'fakes.dart';
 import 'helpers.dart';
 
-// Профиль уже вошедшего пользователя; записи лежат в подделке базы.
+// Perfil de un usuario que ya ha entrado; las entradas están en el doble de la base.
 Future<Harness> openProfile(
   WidgetTester tester, {
   FakeDiaryRepository? diary,
@@ -35,30 +35,30 @@ Finder get titleField => find.widgetWithText(TextFormField, 'Title');
 Finder get contentField => find.widgetWithText(TextFormField, 'Dear diary...');
 
 void main() {
-  group('шапка', () {
-    testWidgets('имя и почта пользователя, кнопка выхода', (tester) async {
+  group('cabecera', () {
+    testWidgets('nombre y correo del usuario, botón de salir', (tester) async {
       await openProfile(tester);
 
       expect(find.text('Alice'), findsOneWidget);
       expect(find.text('alice@example.com'), findsOneWidget);
       expect(find.byTooltip('Log out'), findsOneWidget);
-      expect(find.text('A'), findsOneWidget); // «аватарка»: первая буква имени
+      expect(find.text('A'), findsOneWidget); // el «avatar»: la primera letra del nombre
     });
 
-    testWidgets('нет имени и почты: показываем uid, почту отдельно не дублируем', (tester) async {
+    testWidgets('sin nombre ni correo: mostramos el uid, el correo no se duplica aparte', (tester) async {
       await openProfile(tester, user: noMail, diary: FakeDiaryRepository(owner: 'u-gh'));
 
       expect(find.text('u-gh'), findsOneWidget);
     });
 
-    testWidgets('нет имени, есть почта: почта в роли имени и не показывается дважды', (tester) async {
+    testWidgets('sin nombre pero con correo: el correo hace de nombre y no se muestra dos veces', (tester) async {
       const AppUser onlyMail = AppUser(uid: 'u-m', email: 'm@x.org');
       await openProfile(tester, user: onlyMail, diary: FakeDiaryRepository(owner: 'u-m'));
 
       expect(find.text('m@x.org'), findsOneWidget);
     });
 
-    testWidgets('Log out выходит и возвращает на приветствие', (tester) async {
+    testWidgets('Log out sale y devuelve al saludo', (tester) async {
       final Harness h = await openProfile(tester);
 
       await tapAndSettle(tester, find.byTooltip('Log out'));
@@ -68,8 +68,8 @@ void main() {
     });
   });
 
-  group('последние записи и статистика', () {
-    testWidgets('пустой дневник: подсказка, всего 0, у всех самочувствий 0%', (tester) async {
+  group('últimas entradas y estadísticas', () {
+    testWidgets('diario vacío: pista, total 0, todos los estados de ánimo al 0%', (tester) async {
       await openProfile(tester);
 
       expect(find.textContaining('No entries yet'), findsOneWidget);
@@ -78,7 +78,7 @@ void main() {
       expect(newEntryButton, findsOneWidget);
     });
 
-    testWidgets('показывает только две последние записи, новые сверху', (tester) async {
+    testWidgets('muestra solo las dos últimas entradas, las nuevas arriba', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(
         entries: [
           sampleEntry(1, title: 'First'),
@@ -97,7 +97,7 @@ void main() {
       expect(tester.getTopLeft(find.text('Fourth')).dy, lessThan(tester.getTopLeft(find.text('Third')).dy));
     });
 
-    testWidgets('у записи: дата, значок самочувствия, заголовок', (tester) async {
+    testWidgets('de la entrada: fecha, icono de estado de ánimo, título', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(
         entries: [sampleEntry(5, title: 'Fifth', feeling: Feeling.veryDissatisfied)],
       );
@@ -108,7 +108,7 @@ void main() {
       expect(find.text('Fifth'), findsOneWidget);
     });
 
-    testWidgets('всего записей считает ВСЕ, а не только показанные', (tester) async {
+    testWidgets('el total cuenta TODAS las entradas, no solo las mostradas', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(
         entries: [for (int i = 1; i <= 7; i++) sampleEntry(i)],
       );
@@ -117,7 +117,7 @@ void main() {
       expect(find.text('Total entries: 7'), findsOneWidget);
     });
 
-    testWidgets('проценты: 2 из 3 это 67%, 1 из 3 это 33%, остальные 0%', (tester) async {
+    testWidgets('porcentajes: 2 de 3 es 67%, 1 de 3 es 33%, los demás 0%', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(
         entries: [
           sampleEntry(1, feeling: Feeling.satisfied),
@@ -132,7 +132,7 @@ void main() {
       expect(find.text('0%'), findsNWidgets(3));
     });
 
-    testWidgets('в списке самочувствий все пять подписей', (tester) async {
+    testWidgets('en la lista de estados de ánimo están las cinco etiquetas', (tester) async {
       await openProfile(tester);
 
       for (final Feeling f in Feeling.values) {
@@ -140,7 +140,7 @@ void main() {
       }
     });
 
-    testWidgets('в реальном времени: запись пришла со стороны, цифры и список обновились', (tester) async {
+    testWidgets('en tiempo real: llegó una entrada de fuera, las cifras y la lista se actualizaron', (tester) async {
       final Harness h = await openProfile(tester);
       expect(find.text('Total entries: 0'), findsOneWidget);
 
@@ -162,7 +162,7 @@ void main() {
       expect(find.textContaining('No entries yet'), findsNothing);
     });
 
-    testWidgets('в реальном времени: после удаления цифры пересчитались, из «старых» всплыла запись', (tester) async {
+    testWidgets('en tiempo real: tras borrar se recalcularon las cifras, de las «viejas» subió una entrada', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(
         entries: [
           sampleEntry(1, title: 'Old', feeling: Feeling.neutral),
@@ -179,13 +179,13 @@ void main() {
 
       expect(find.text('Total entries: 2'), findsOneWidget);
       expect(find.text('Newest'), findsNothing);
-      expect(find.text('Old'), findsOneWidget); // стала одной из двух последних
-      expect(find.text('100%'), findsOneWidget); // теперь обе записи нейтральные
+      expect(find.text('Old'), findsOneWidget); // pasó a ser una de las dos últimas
+      expect(find.text('100%'), findsOneWidget); // ahora las dos entradas son neutrales
     });
   });
 
-  group('оболочка', () {
-    testWidgets('подписка на записи одна на оба экрана и не пересоздаётся при смене вкладки', (tester) async {
+  group('carcasa', () {
+    testWidgets('una sola suscripción a las entradas para las dos pantallas, y no se recrea al cambiar de pestaña', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository();
       await openProfile(tester, diary: diary);
 
@@ -195,7 +195,7 @@ void main() {
       expect(diary.watchCalls, ['u-alice']);
     });
 
-    testWidgets('пока список не пришёл: индикатор загрузки', (tester) async {
+    testWidgets('mientras no llega la lista: indicador de carga', (tester) async {
       usePhoneScreen(tester);
       final FakeDiaryRepository diary = FakeDiaryRepository()..silent = true;
       final Harness h = Harness(auth: FakeAuthService(signedIn: alice), diary: diary);
@@ -208,7 +208,7 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
-    testWidgets('ошибка базы: сообщение и «Try again» подписывается заново', (tester) async {
+    testWidgets('error de la base: mensaje y «Try again» se suscribe de nuevo', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository()..watchFailure = const DiaryUnavailable();
       await openProfile(tester, diary: diary);
 
@@ -221,7 +221,7 @@ void main() {
       expect(find.text('Total entries: 0'), findsOneWidget);
     });
 
-    testWidgets('чужие записи не показываются', (tester) async {
+    testWidgets('las entradas ajenas no se muestran', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(
         entries: [sampleEntry(1, title: 'Mine')],
         owner: 'someone-else',
@@ -232,7 +232,7 @@ void main() {
       expect(find.text('Total entries: 0'), findsOneWidget);
     });
 
-    testWidgets('вход пропал сам: возврат на приветствие', (tester) async {
+    testWidgets('la sesión desapareció sola: vuelta al saludo', (tester) async {
       final Harness h = await openProfile(tester);
 
       h.auth.expireSession();
@@ -242,8 +242,8 @@ void main() {
     });
   });
 
-  group('создание записи', () {
-    testWidgets('пустая форма не сохраняется: подсказки «Required»', (tester) async {
+  group('creación de entradas', () {
+    testWidgets('el formulario vacío no se guarda: pistas «Required»', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository();
       await openProfile(tester, diary: diary);
       await tapAndSettle(tester, newEntryButton);
@@ -254,7 +254,7 @@ void main() {
       expect(diary.added, isEmpty);
     });
 
-    testWidgets('заполнили и сохранили: запись в базе с почтой и датой, профиль обновился', (tester) async {
+    testWidgets('rellenado y guardado: entrada en la base con correo y fecha, el perfil se actualizó', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository();
       await openProfile(tester, diary: diary);
       await tapAndSettle(tester, newEntryButton);
@@ -276,7 +276,7 @@ void main() {
       expect(find.text('100%'), findsOneWidget);
     });
 
-    testWidgets('новая запись сразу видна и на вкладке «Ежедневник» (на сегодняшнем дне)', (tester) async {
+    testWidgets('la entrada nueva se ve enseguida también en la pestaña «Agenda» (en el día de hoy)', (tester) async {
       await openProfile(tester);
       await tapAndSettle(tester, newEntryButton);
       await tester.enterText(titleField, 'Fresh');
@@ -289,7 +289,7 @@ void main() {
       expect(find.text('09:30'), findsOneWidget); // fixedNow
     });
 
-    testWidgets('Cancel: ничего не сохраняется', (tester) async {
+    testWidgets('Cancel: no se guarda nada', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository();
       await openProfile(tester, diary: diary);
       await tapAndSettle(tester, newEntryButton);
@@ -300,7 +300,7 @@ void main() {
       expect(diary.added, isEmpty);
     });
 
-    testWidgets('у аккаунта без почты запись сохраняется с пустой почтой', (tester) async {
+    testWidgets('con una cuenta sin correo la entrada se guarda con el correo vacío', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(owner: 'u-gh');
       await openProfile(tester, diary: diary, user: noMail);
       await tapAndSettle(tester, newEntryButton);
@@ -311,7 +311,7 @@ void main() {
       expect(diary.added.single.email, '');
     });
 
-    testWidgets('база отказала: сообщение, записи в списке нет', (tester) async {
+    testWidgets('la base la rechazó: mensaje, la entrada no está en la lista', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository()..writeFailure = const DiaryPermissionDenied();
       await openProfile(tester, diary: diary);
       await tapAndSettle(tester, newEntryButton);
@@ -323,7 +323,7 @@ void main() {
       expect(find.text('Total entries: 0'), findsOneWidget);
     });
 
-    testWidgets('без сети: запись видна сразу, через 8 секунд честное сообщение', (tester) async {
+    testWidgets('sin red: la entrada se ve enseguida, a los 8 segundos un mensaje sincero', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository()..writeGate = Completer<void>();
       await openProfile(tester, diary: diary);
       await tapAndSettle(tester, newEntryButton);
@@ -344,8 +344,8 @@ void main() {
     });
   });
 
-  group('чтение и удаление', () {
-    testWidgets('нажатие на запись открывает её целиком', (tester) async {
+  group('lectura y borrado', () {
+    testWidgets('pulsar una entrada la abre completa', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(
         entries: [
           sampleEntry(
@@ -366,7 +366,7 @@ void main() {
       expect(find.text('Close'), findsOneWidget);
     });
 
-    testWidgets('удаление из окна чтения: один вопрос, запись исчезает, подсказка возвращается', (tester) async {
+    testWidgets('borrado desde la ventana de lectura: una pregunta, la entrada desaparece, vuelve la pista', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(entries: [sampleEntry(1, title: 'Gone soon')]);
       await openProfile(tester, diary: diary);
       await tapAndSettle(tester, find.text('Gone soon'));
@@ -380,7 +380,7 @@ void main() {
       expect(find.textContaining('No entries yet'), findsOneWidget);
     });
 
-    testWidgets('Cancel в вопросе: запись на месте', (tester) async {
+    testWidgets('Cancel en la pregunta: la entrada sigue en su sitio', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(entries: [sampleEntry(1, title: 'Stay')]);
       await openProfile(tester, diary: diary);
       await tapAndSettle(tester, find.byTooltip('Delete entry'));
@@ -391,7 +391,7 @@ void main() {
       expect(find.text('Stay'), findsOneWidget);
     });
 
-    testWidgets('база отказала при удалении: сообщение, запись остаётся', (tester) async {
+    testWidgets('la base lo rechazó al borrar: mensaje, la entrada se queda', (tester) async {
       final FakeDiaryRepository diary = FakeDiaryRepository(entries: [sampleEntry(1, title: 'Protected')])
         ..writeFailure = const DiaryPermissionDenied();
       await openProfile(tester, diary: diary);

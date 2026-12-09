@@ -10,20 +10,20 @@ import '../services/diary_repository.dart';
 import 'entry_dialog.dart';
 import 'new_entry_dialog.dart';
 
-// Три действия над записями: создать, прочитать, удалить. Раньше они жили внутри
-// страницы профиля (модуль 04). Теперь ими пользуются профиль И ежедневник,
-// поэтому вынесены в один общий объект: диалоги, вопрос «удалить?» и честное
-// поведение без сети написаны в одном месте и ведут себя везде одинаково.
+// Tres acciones sobre las entradas: crear, leer, borrar. Antes vivían dentro de la
+// página del perfil (módulo 04). Ahora las usan el perfil Y la agenda,
+// por eso se sacaron a un objeto común: las ventanas, la pregunta «¿borrar?» y el
+// comportamiento honesto sin red están escritos en un solo sitio y se comportan igual en todas partes.
 //
-// Объект неизменяемый и не хранит состояния экрана: контекст передаётся в каждый
-// метод. Так он не может «пережить» экран и держать ссылку на мёртвый виджет.
+// El objeto es inmutable y no guarda estado de pantalla: el contexto se pasa a cada
+// método. Así no puede «sobrevivir» a la pantalla ni retener una referencia a un widget muerto.
 class DiaryActions {
   const DiaryActions({required this.services, required this.user});
 
   final AppServices services;
   final AppUser user;
 
-  // Запись в базу с понятным поведением без сети (подробно: docs/04-ex01.md, 2.4).
+  // Escritura en la base con un comportamiento claro sin red (detalles: docs/04-ex01.md, 2.4).
   Future<void> _runWrite(
     BuildContext context,
     Future<void> Function() action,
@@ -44,8 +44,8 @@ class DiaryActions {
       context: context,
       builder: (BuildContext context) => const NewEntryDialog(),
     );
-    // context.mounted: «страница, из которой открыли окно, ещё жива?» (вместо
-    // State.mounted: у нас нет State, объект действий общий для нескольких экранов).
+    // context.mounted: «¿la página desde la que se abrió la ventana sigue viva?» (en vez de
+    // State.mounted: no tenemos State, el objeto de acciones es común a varias pantallas).
     if (data == null || !context.mounted) return;
 
     final EntryDraft draft = EntryDraft(

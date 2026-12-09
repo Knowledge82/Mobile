@@ -8,11 +8,11 @@ import 'entry_tile.dart';
 import 'formatters.dart';
 import 'month_calendar.dart';
 
-// Вкладка «Ежедневник»: календарь и записи выбранного дня.
+// Pestaña «Agenda»: calendario y entradas del día elegido.
 //
-// Открывается на сегодняшней дате (сабж: «календарь показывает текущую дату»).
-// Помнит два значения: какой день выбран и какой месяц показан. Записи приходят
-// готовыми от HomePage, поэтому удаление записи обновляет список само.
+// Se abre en la fecha de hoy (enunciado: «el calendario muestra la fecha actual»).
+// Recuerda dos valores: qué día está elegido y qué mes se muestra. Las entradas llegan
+// ya hechas desde HomePage, por eso borrar una entrada actualiza la lista sola.
 class AgendaPage extends StatefulWidget {
   const AgendaPage({
     super.key,
@@ -24,7 +24,7 @@ class AgendaPage extends StatefulWidget {
   final List<DiaryEntry> entries;
   final DiaryActions actions;
 
-  // «Сегодня»: приходит из AppServices (в тесте подставляется известная дата).
+  // «Hoy»: llega desde AppServices (en el test se pone una fecha conocida).
   final DateTime Function() now;
 
   @override
@@ -32,8 +32,8 @@ class AgendaPage extends StatefulWidget {
 }
 
 class _AgendaPageState extends State<AgendaPage> {
-  late DateTime _selected; // выбранный день (полночь)
-  late DateTime _month; // показанный месяц (первое число)
+  late DateTime _selected; // día elegido (medianoche)
+  late DateTime _month; // mes mostrado (día 1)
 
   @override
   void initState() {
@@ -45,7 +45,7 @@ class _AgendaPageState extends State<AgendaPage> {
   void _select(DateTime day) {
     setState(() {
       _selected = dateOnly(day);
-      // Нажали серый «хвост» соседнего месяца: переходим в этот месяц.
+      // Se pulsó una «cola» gris del mes vecino: pasamos a ese mes.
       if (day.month != _month.month || day.year != _month.year) _month = firstOfMonth(day);
     });
   }
@@ -60,9 +60,9 @@ class _AgendaPageState extends State<AgendaPage> {
     final List<DiaryEntry> dayEntries = entriesOnDay(widget.entries, _selected);
     final ThemeData theme = Theme.of(context);
 
-    // CustomScrollView: календарь и список прокручиваются ВМЕСТЕ. На низком экране
-    // (ландшафт, клавиатура) календарь уезжает вверх, и список остаётся доступным;
-    // «Column + Expanded» дал бы там переполнение (жёлто-чёрные полосы).
+    // CustomScrollView: el calendario y la lista se desplazan JUNTOS. En una pantalla baja
+    // (horizontal, teclado) el calendario sube y la lista sigue accesible;
+    // «Column + Expanded» daría ahí un desbordamiento (franjas amarillas y negras).
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(

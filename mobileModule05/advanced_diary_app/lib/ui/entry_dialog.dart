@@ -4,8 +4,8 @@ import '../models/diary_entry.dart';
 import 'feeling_icon.dart';
 import 'formatters.dart';
 
-// Окно чтения записи. Возвращает true, если нажали «Delete» (само удаление и
-// вопрос «точно?» делает профиль), и null, если просто закрыли.
+// Ventana de lectura de una entrada. Devuelve true si se pulsó «Delete» (el borrado en sí y la
+// pregunta «¿seguro?» los hace el perfil), y null si simplemente se cerró.
 class EntryDialog extends StatelessWidget {
   const EntryDialog({super.key, required this.entry});
 
@@ -16,7 +16,7 @@ class EntryDialog extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
 
     return AlertDialog(
-      scrollable: true, // длинный текст прокручивается внутри окна
+      scrollable: true, // el texto largo se desplaza dentro de la ventana
       title: Text(entry.title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -32,7 +32,7 @@ class EntryDialog extends StatelessWidget {
           const SizedBox(height: 4),
           Text(formatDateTime(entry.date), style: theme.textTheme.bodySmall),
           const Divider(height: 24),
-          // SelectableText: текст можно выделить и скопировать.
+          // SelectableText: el texto se puede seleccionar y copiar.
           SelectableText(entry.content),
         ],
       ),

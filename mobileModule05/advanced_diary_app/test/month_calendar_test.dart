@@ -1,7 +1,7 @@
-// ex01 (ежедневник): сам виджет календаря, отдельно от базы и страниц.
-// Подробности: docs/05-ex01.md.
+// ex01 (agenda): el propio widget del calendario, aparte de la base y de las páginas.
+// Detalles: docs/05-ex01.md.
 //
-// ВАЖНО: тесты не запускались (см. docs/05-ex00.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/05-ex00.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,8 +10,8 @@ import 'package:advanced_diary_app/ui/month_calendar.dart';
 import 'helpers.dart';
 
 void main() {
-  // Календарь «глупый»: всё, что он показывает, ему присылают. Здесь мы
-  // записываем, что он нам прислал обратно.
+  // El calendario es «tonto»: todo lo que muestra se lo envían. Aquí
+  // anotamos lo que nos envió de vuelta.
   late List<DateTime> selectedDays;
   late List<DateTime> monthChanges;
   late int todayTaps;
@@ -45,7 +45,7 @@ void main() {
     );
   }
 
-  testWidgets('заголовок: месяц и год; подписи дней недели с понедельника', (tester) async {
+  testWidgets('cabecera: mes y año; nombres de los días de la semana desde el lunes', (tester) async {
     await pumpCalendar(tester);
 
     expect(find.text('November 2026'), findsOneWidget);
@@ -54,7 +54,7 @@ void main() {
     }
   });
 
-  testWidgets('в сетке ноября 2026 ровно 42 клетки: 26 октября ... 6 декабря', (tester) async {
+  testWidgets('la cuadrícula de noviembre de 2026 tiene exactamente 42 celdas: del 26 de octubre al 6 de diciembre', (tester) async {
     await pumpCalendar(tester);
 
     expect(find.byKey(dayCellKey(DateTime(2026, 10, 26))), findsOneWidget);
@@ -63,7 +63,7 @@ void main() {
     expect(find.byKey(dayCellKey(DateTime(2026, 12, 7))), findsNothing);
   });
 
-  testWidgets('нажатие на день присылает именно этот день', (tester) async {
+  testWidgets('pulsar un día envía justo ese día', (tester) async {
     await pumpCalendar(tester);
 
     await tester.tap(find.byKey(dayCellKey(DateTime(2026, 11, 12))));
@@ -71,7 +71,7 @@ void main() {
     expect(selectedDays, [DateTime(2026, 11, 12)]);
   });
 
-  testWidgets('серые дни соседних месяцев тоже нажимаются', (tester) async {
+  testWidgets('los días grises de los meses vecinos también se pulsan', (tester) async {
     await pumpCalendar(tester);
 
     await tester.tap(find.byKey(dayCellKey(DateTime(2026, 12, 2))));
@@ -79,7 +79,7 @@ void main() {
     expect(selectedDays, [DateTime(2026, 12, 2)]);
   });
 
-  testWidgets('стрелки просят предыдущий и следующий месяц (первое число)', (tester) async {
+  testWidgets('las flechas piden el mes anterior y el siguiente (día 1)', (tester) async {
     await pumpCalendar(tester);
 
     await tester.tap(find.byTooltip('Previous month'));
@@ -88,7 +88,7 @@ void main() {
     expect(monthChanges, [DateTime(2026, 10), DateTime(2026, 12)]);
   });
 
-  testWidgets('в январе стрелка «назад» уходит в декабрь прошлого года', (tester) async {
+  testWidgets('en enero la flecha «atrás» va a diciembre del año pasado', (tester) async {
     await pumpCalendar(tester, month: DateTime(2026, 1), selected: DateTime(2026, 1, 5));
 
     await tester.tap(find.byTooltip('Previous month'));
@@ -96,7 +96,7 @@ void main() {
     expect(monthChanges, [DateTime(2025, 12)]);
   });
 
-  testWidgets('кнопка Today вызывает колбэк', (tester) async {
+  testWidgets('el botón Today llama al callback', (tester) async {
     await pumpCalendar(tester);
 
     await tester.tap(find.text('Today'));
@@ -104,7 +104,7 @@ void main() {
     expect(todayTaps, 1);
   });
 
-  testWidgets('смысл дня озвучивается словами: дата, «сегодня», число записей', (tester) async {
+  testWidgets('el significado del día se locuta con palabras: fecha, «hoy», número de entradas', (tester) async {
     final SemanticsHandle handle = tester.ensureSemantics();
     addTearDown(handle.dispose);
     await pumpCalendar(
@@ -119,7 +119,7 @@ void main() {
     expect(label(DateTime(2026, 11, 12)), '12 November 2026');
   });
 
-  testWidgets('в узком окне (320 px) ничего не переполняется', (tester) async {
+  testWidgets('en una ventana estrecha (320 px) nada se desborda', (tester) async {
     tester.view.physicalSize = const Size(640, 1200);
     tester.view.devicePixelRatio = 2.0; // 320 x 600
     addTearDown(tester.view.reset);
@@ -129,7 +129,7 @@ void main() {
         home: Scaffold(
           body: SingleChildScrollView(
             child: MonthCalendar(
-              month: DateTime(2026, 9), // «September 2026»: длинное название
+              month: DateTime(2026, 9), // «September 2026»: nombre largo
               selected: DateTime(2026, 9, 1),
               today: DateTime(2026, 11, 28),
               entryCounts: const {},

@@ -1,9 +1,9 @@
 import 'services/auth_service.dart';
 import 'services/diary_repository.dart';
 
-// Всё, что экранам нужно от внешнего мира, одним пакетом. Настоящие сервисы
-// создаются в main.dart, а в тестах подставляются подделки (внедрение
-// зависимостей через конструкторы, без дополнительных пакетов).
+// Todo lo que las pantallas necesitan del mundo exterior, en un solo paquete. Los servicios reales
+// se crean en main.dart, y en los tests se ponen dobles (inyección de
+// dependencias por constructores, sin paquetes adicionales).
 class AppServices {
   const AppServices({
     required this.auth,
@@ -14,6 +14,6 @@ class AppServices {
   final AuthService auth;
   final DiaryRepository diary;
 
-  // «Который час» подставляется тестом, чтобы даты записей были известны заранее.
+  // «Qué hora es» lo pone el test, para que las fechas de las entradas se conozcan de antemano.
   final DateTime Function() now;
 }

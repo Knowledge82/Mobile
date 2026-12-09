@@ -10,17 +10,17 @@ import 'agenda_page.dart';
 import 'diary_actions.dart';
 import 'profile_page.dart';
 
-// Оболочка вошедшего пользователя: две вкладки (профиль и ежедневник) под
-// нижней панелью. Здесь, и только здесь:
-//   1. ОДНА подписка на записи пользователя (обе вкладки получают один и тот же
-//      список; две подписки были бы двойными чтениями и могли бы на миг показать
-//      разные данные);
-//   2. охранник: если вход пропал, возвращаем на приветствие;
-//   3. состояния «загрузка» и «ошибка» для обеих вкладок сразу.
+// Carcasa del usuario que ha iniciado sesión: dos pestañas (perfil y agenda) bajo la
+// barra inferior. Aquí, y solo aquí:
+//   1. UNA sola suscripción a las entradas del usuario (las dos pestañas reciben la misma
+//      lista; dos suscripciones serían lecturas dobles y podrían mostrar por un instante
+//      datos distintos);
+//   2. el guardián: si desaparece la sesión, volvemos al saludo;
+//   3. los estados «carga» y «error» para las dos pestañas a la vez.
 //
-// Доступ только для вошедших держится, как в модуле 04: конструктор требует
-// НЕ-null AppUser, плюс подписка на authStateChanges, а настоящая защита данных
-// это firestore.rules.
+// El acceso solo para quien ha entrado se sostiene como en el módulo 04: el constructor exige un
+// AppUser NO null, más la suscripción a authStateChanges, y la protección real de los datos
+// son las firestore.rules.
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.services, required this.user});
 
@@ -34,7 +34,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   late Stream<List<DiaryEntry>> _entries;
   StreamSubscription<AppUser?>? _authSubscription;
-  int _tab = 0; // 0: профиль, 1: ежедневник
+  int _tab = 0; // 0: perfil, 1: agenda
 
   late final DiaryActions _actions = DiaryActions(services: widget.services, user: widget.user);
 
@@ -53,20 +53,20 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  // Поток создаём один раз, а не в build (иначе подписка пересоздавалась бы
-  // при каждой перерисовке). «Try again» вызывает этот же метод.
+  // El flujo se crea una sola vez, y no en build (si no, la suscripción se recrearía
+  // en cada redibujado). «Try again» llama a este mismo método.
   void _subscribeToEntries() {
     _entries = widget.services.diary.watchEntries(widget.user.uid);
   }
 
   void _backToLogin() {
     if (!mounted) return;
-    // До первой страницы (приветствия); заодно закрываются открытые окна.
+    // Hasta la primera página (el saludo); de paso se cierran las ventanas abiertas.
     Navigator.of(context).popUntil((Route<dynamic> route) => route.isFirst);
   }
 
   Future<void> _signOut() async {
-    // Переход сделает охранник, когда придёт «вошедших нет».
+    // La navegación la hará el guardián cuando llegue «ya no hay nadie».
     await widget.services.auth.signOut();
   }
 
@@ -88,8 +88,8 @@ class _HomePageState extends State<HomePage> {
           if (entries == null) {
             return const Center(child: CircularProgressIndicator());
           }
-          // IndexedStack строит обе вкладки сразу и прячет неактивную: так ежедневник
-          // не забывает выбранный день и месяц, пока вы смотрите профиль.
+          // IndexedStack construye las dos pestañas a la vez y esconde la inactiva: así la agenda
+          // no olvida el día y el mes elegidos mientras miras el perfil.
           return IndexedStack(
             index: _tab,
             sizing: StackFit.expand,

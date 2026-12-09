@@ -1,31 +1,31 @@
-// Арифметика месячного календаря. Чистые функции без Flutter.
+// Aritmética del calendario mensual. Funciones puras, sin Flutter.
 //
-// Почему своя, а не пакет table_calendar: раздел «Решения» в docs/05-ex01.md.
+// Por qué propia y no el paquete table_calendar: sección «Decisiones» de docs/05-ex01.md.
 
-// Начало дня (00:00 по местному времени).
+// Inicio del día (00:00 en hora local).
 DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
-// Первое число месяца.
+// Día 1 del mes.
 DateTime firstOfMonth(DateTime d) => DateTime(d.year, d.month);
 
-// Сдвиг на n месяцев вперёд (или назад при отрицательном n); возвращает первое число
-// нового месяца. DateTime(год, месяц + n) сам «переливает» месяцы через границу года
-// (месяц 13 это январь следующего года), поэтому ручной арифметики не нужно.
+// Desplazamiento de n meses hacia delante (o hacia atrás si n es negativo); devuelve el día 1
+// del nuevo mes. DateTime(año, mes + n) «desborda» solo los meses al cruzar el fin de año
+// (el mes 13 es enero del año siguiente), así que no hace falta aritmética manual.
 DateTime addMonths(DateTime d, int n) => DateTime(d.year, d.month + n);
 
-// Количество дней в месяце: нулевой день следующего месяца это последний день этого.
+// Número de días del mes: el día cero del mes siguiente es el último día de este.
 int daysInMonth(int year, int month) => DateTime(year, month + 1, 0).day;
 
-// Сетка месяца: список недель по 7 дней, начиная с понедельника.
+// Cuadrícula del mes: lista de semanas de 7 días, empezando por el lunes.
 //
-// В неё входят и «хвосты» соседних месяцев (чтобы первая и последняя недели были
-// полными), поэтому в сетке от 4 до 6 недель. Дни возвращаются как «полночь по
-// местному времени». Строим через DateTime(год, месяц, день + i), а не прибавлением
-// Duration(days: 1): при переходе на летнее время в сутках бывает 23 или 25 часов,
-// и прибавление 24 часов давало бы «сдвиг на час» и повторяющийся день.
+// Incluye también las «colas» de los meses vecinos (para que la primera y la última semana
+// estén completas), por eso la cuadrícula tiene de 4 a 6 semanas. Los días se devuelven como
+// «medianoche en hora local». Se construyen con DateTime(año, mes, día + i), y no sumando
+// Duration(days: 1): con el cambio al horario de verano hay días de 23 o 25 horas,
+// y sumar 24 horas daría un «desfase de una hora» y un día repetido.
 List<List<DateTime>> monthGrid(DateTime month) {
   final DateTime first = firstOfMonth(month);
-  final int leading = first.weekday - DateTime.monday; // сколько дней до понедельника (0..6)
+  final int leading = first.weekday - DateTime.monday; // cuántos días hasta el lunes (0..6)
   final DateTime start = DateTime(first.year, first.month, 1 - leading);
 
   final int total = leading + daysInMonth(first.year, first.month);

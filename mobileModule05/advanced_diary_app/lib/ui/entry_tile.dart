@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../models/diary_entry.dart';
 import 'feeling_icon.dart';
 
-// Строка записи: значок самочувствия, заголовок, подпись (дата или время),
-// мусорка. Одна и та же в профиле («последние записи») и в ежедневнике.
+// Fila de entrada: icono de estado de ánimo, título, subtítulo (fecha u hora),
+// papelera. La misma en el perfil («últimas entradas») y en la agenda.
 class EntryTile extends StatelessWidget {
   const EntryTile({
     super.key,
@@ -16,8 +16,8 @@ class EntryTile extends StatelessWidget {
 
   final DiaryEntry entry;
 
-  // Что написать под заголовком: профиль показывает дату, ежедневник время
-  // (дата и так выбрана в календаре).
+  // Qué escribir bajo el título: el perfil muestra la fecha, la agenda la hora
+  // (la fecha ya está elegida en el calendario).
   final String subtitle;
   final VoidCallback onTap;
   final VoidCallback onDelete;

@@ -1,7 +1,7 @@
-// ex01 (ежедневник): страница с календарём в приложении целиком.
-// Подробности: docs/05-ex01.md.
+// ex01 (agenda): la página con el calendario dentro de la aplicación completa.
+// Detalles: docs/05-ex01.md.
 //
-// ВАЖНО: тесты не запускались (см. docs/05-ex00.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/05-ex00.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +12,7 @@ import 'package:advanced_diary_app/ui/month_calendar.dart';
 import 'fakes.dart';
 import 'helpers.dart';
 
-// «Сегодня» в тестах: 28 ноября 2026 (суббота), см. helpers.dart.
+// «Hoy» en los tests: 28 de noviembre de 2026 (sábado), ver helpers.dart.
 List<DiaryEntry> sampleDiary() => [
   sampleEntry(1, title: 'Morning', date: DateTime(2026, 11, 28, 8, 5)),
   sampleEntry(2, title: 'Evening', date: DateTime(2026, 11, 28, 21, 15), feeling: Feeling.dissatisfied),
@@ -34,19 +34,19 @@ Future<Harness> openAgenda(WidgetTester tester, {List<DiaryEntry>? entries}) asy
 Finder day(int y, int m, int d) => find.byKey(dayCellKey(DateTime(y, m, d)));
 
 void main() {
-  group('открытие страницы', () {
-    testWidgets('показывает текущую дату: месяц, выбранный сегодняшний день и его записи', (tester) async {
+  group('apertura de la página', () {
+    testWidgets('muestra la fecha actual: mes, día de hoy elegido y sus entradas', (tester) async {
       await openAgenda(tester);
 
       expect(find.text('Diary agenda'), findsOneWidget);
       expect(find.text('November 2026'), findsOneWidget);
-      expect(find.text('28 November 2026'), findsOneWidget); // заголовок списка
+      expect(find.text('28 November 2026'), findsOneWidget); // cabecera de la lista
       expect(find.text('Morning'), findsOneWidget);
       expect(find.text('Evening'), findsOneWidget);
-      expect(find.text('Yesterday'), findsNothing); // это вчера
+      expect(find.text('Yesterday'), findsNothing); // eso es de ayer
     });
 
-    testWidgets('записи дня идут от поздних к ранним, под заголовком время', (tester) async {
+    testWidgets('las entradas del día van de las tardías a las tempranas, bajo el título la hora', (tester) async {
       await openAgenda(tester);
 
       expect(find.text('21:15'), findsOneWidget);
@@ -57,13 +57,13 @@ void main() {
       );
     });
 
-    testWidgets('на вкладке «Ежедневник» нет кнопки новой записи (она только в профиле)', (tester) async {
+    testWidgets('en la pestaña «Agenda» no hay botón de nueva entrada (solo está en el perfil)', (tester) async {
       await openAgenda(tester);
 
       expect(newEntryButton, findsNothing);
     });
 
-    testWidgets('дневник пуст: календарь есть, в списке подсказка', (tester) async {
+    testWidgets('diario vacío: hay calendario, y en la lista una pista', (tester) async {
       await openAgenda(tester, entries: []);
 
       expect(find.text('November 2026'), findsOneWidget);
@@ -71,8 +71,8 @@ void main() {
     });
   });
 
-  group('выбор даты', () {
-    testWidgets('выбрали вчера: заголовок и список сменились', (tester) async {
+  group('elegir una fecha', () {
+    testWidgets('elegimos ayer: cambian la cabecera y la lista', (tester) async {
       await openAgenda(tester);
 
       await tapAndSettle(tester, day(2026, 11, 27));
@@ -82,7 +82,7 @@ void main() {
       expect(find.text('Morning'), findsNothing);
     });
 
-    testWidgets('день без записей: «No entries on this day.»', (tester) async {
+    testWidgets('día sin entradas: «No entries on this day.»', (tester) async {
       await openAgenda(tester);
 
       await tapAndSettle(tester, day(2026, 11, 20));
@@ -91,26 +91,26 @@ void main() {
       expect(find.text('No entries on this day.'), findsOneWidget);
     });
 
-    testWidgets('нажали серый день следующего месяца: календарь перелистнулся', (tester) async {
+    testWidgets('pulsamos un día gris del mes siguiente: el calendario pasa de página', (tester) async {
       await openAgenda(tester);
 
-      await tapAndSettle(tester, day(2026, 12, 2)); // виден «хвостом» в сетке ноября
+      await tapAndSettle(tester, day(2026, 12, 2)); // se ve como «cola» en la cuadrícula de noviembre
 
       expect(find.text('December 2026'), findsOneWidget);
       expect(find.text('Next month'), findsOneWidget);
     });
 
-    testWidgets('стрелки листают месяцы; выбранный день при этом не меняется', (tester) async {
+    testWidgets('las flechas pasan los meses; el día elegido no cambia', (tester) async {
       await openAgenda(tester);
 
       await tapAndSettle(tester, find.byTooltip('Next month'));
 
       expect(find.text('December 2026'), findsOneWidget);
-      expect(find.text('28 November 2026'), findsOneWidget); // выбор остался
+      expect(find.text('28 November 2026'), findsOneWidget); // la selección se mantuvo
       expect(find.text('Morning'), findsOneWidget);
     });
 
-    testWidgets('Today возвращает на сегодня из другого месяца', (tester) async {
+    testWidgets('Today vuelve a hoy desde otro mes', (tester) async {
       await openAgenda(tester);
       await tapAndSettle(tester, find.byTooltip('Previous month'));
       await tapAndSettle(tester, day(2026, 10, 10));
@@ -123,7 +123,7 @@ void main() {
       expect(find.text('Evening'), findsOneWidget);
     });
 
-    testWidgets('переключение на профиль и обратно не сбрасывает выбранный день', (tester) async {
+    testWidgets('cambiar al perfil y volver no restablece el día elegido', (tester) async {
       await openAgenda(tester);
       await tapAndSettle(tester, day(2026, 11, 27));
 
@@ -136,8 +136,8 @@ void main() {
     });
   });
 
-  group('чтение и удаление', () {
-    testWidgets('нажатие на запись открывает её', (tester) async {
+  group('lectura y borrado', () {
+    testWidgets('pulsar una entrada la abre', (tester) async {
       await openAgenda(tester);
 
       await tapAndSettle(tester, find.text('Evening'));
@@ -147,7 +147,7 @@ void main() {
       expect(find.text('2026-11-28 21:15'), findsOneWidget);
     });
 
-    testWidgets('мусорка: вопрос, подтверждение, запись исчезла из списка дня', (tester) async {
+    testWidgets('papelera: pregunta, confirmación, la entrada desaparece de la lista del día', (tester) async {
       final Harness h = await openAgenda(tester);
 
       final Finder row = find.widgetWithText(ListTile, 'Morning');
@@ -157,10 +157,10 @@ void main() {
 
       expect(h.diary.deleted, ['seed1']);
       expect(find.text('Morning'), findsNothing);
-      expect(find.text('Evening'), findsOneWidget); // вторая запись дня на месте
+      expect(find.text('Evening'), findsOneWidget); // la segunda entrada del día sigue en su sitio
     });
 
-    testWidgets('удалили последнюю запись дня: появляется «No entries on this day.»', (tester) async {
+    testWidgets('se borró la última entrada del día: aparece «No entries on this day.»', (tester) async {
       final Harness h = await openAgenda(tester);
       await tapAndSettle(tester, day(2026, 11, 27));
 
@@ -171,7 +171,7 @@ void main() {
       expect(find.text('No entries on this day.'), findsOneWidget);
     });
 
-    testWidgets('Cancel в вопросе: запись на месте', (tester) async {
+    testWidgets('Cancel en la pregunta: la entrada sigue en su sitio', (tester) async {
       final Harness h = await openAgenda(tester);
       await tapAndSettle(tester, find.byTooltip('Delete entry').first);
 
@@ -181,7 +181,7 @@ void main() {
       expect(find.text('Morning'), findsOneWidget);
     });
 
-    testWidgets('удаление из окна чтения', (tester) async {
+    testWidgets('borrado desde la ventana de lectura', (tester) async {
       final Harness h = await openAgenda(tester);
       await tapAndSettle(tester, find.text('Morning'));
 
@@ -193,8 +193,8 @@ void main() {
     });
   });
 
-  group('в реальном времени', () {
-    testWidgets('запись, пришедшая с другого устройства, появляется в списке дня сама', (tester) async {
+  group('en tiempo real', () {
+    testWidgets('una entrada llegada desde otro dispositivo aparece sola en la lista del día', (tester) async {
       final Harness h = await openAgenda(tester);
       expect(find.text('Surprise'), findsNothing);
 
@@ -213,7 +213,7 @@ void main() {
       expect(find.text('Surprise'), findsOneWidget);
     });
 
-    testWidgets('под днями с записями видны отметки (по озвучке: «N entries»)', (tester) async {
+    testWidgets('bajo los días con entradas se ven marcas (para el lector de pantalla: «N entries»)', (tester) async {
       final SemanticsHandle handle = tester.ensureSemantics();
       addTearDown(handle.dispose);
       await openAgenda(tester);
@@ -226,8 +226,8 @@ void main() {
     });
   });
 
-  group('экран', () {
-    testWidgets('телефон в ландшафте: ничего не переполняется, список достижим прокруткой', (tester) async {
+  group('pantalla', () {
+    testWidgets('teléfono en horizontal: nada se desborda, la lista se alcanza desplazando', (tester) async {
       useLandscapeScreen(tester);
       final Harness h = Harness(
         auth: FakeAuthService(signedIn: alice),

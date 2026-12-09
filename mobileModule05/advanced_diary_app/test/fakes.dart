@@ -1,6 +1,6 @@
-// Подделки сервисов для тестов: никакого Firebase, интернета и проекта в облаке.
-// Экраны знают только интерфейсы AuthService и DiaryRepository, поэтому
-// подменить их тут просто.
+// Dobles de los servicios para los tests: sin Firebase, sin internet y sin proyecto en la nube.
+// Las pantallas solo conocen las interfaces AuthService y DiaryRepository, por eso
+// sustituirlas aquí es fácil.
 
 import 'dart:async';
 
@@ -19,13 +19,13 @@ class FakeAuthService implements AuthService {
   AppUser? _user;
   final StreamController<AppUser?> _changes = StreamController<AppUser?>.broadcast();
 
-  // Кого «пустит» signIn.
+  // A quién «deja entrar» signIn.
   AppUser userToSignIn = alice;
 
-  // Если задана, signIn бросит её (проверка сообщений об ошибках).
+  // Si se indica, signIn la lanzará (para probar los mensajes de error).
   AuthFailure? failure;
 
-  // Если задан, signIn ждёт его завершения (проверка «идёт вход»).
+  // Si se indica, signIn espera a que termine (para probar «se está iniciando sesión»).
   Completer<void>? gate;
 
   final List<SignInProvider> signInCalls = [];
@@ -34,7 +34,7 @@ class FakeAuthService implements AuthService {
   @override
   AppUser? get currentUser => _user;
 
-  // Как у Firebase: сразу текущее состояние, потом каждое изменение.
+  // Como en Firebase: enseguida el estado actual, luego cada cambio.
   @override
   Stream<AppUser?> authStateChanges() async* {
     yield _user;
@@ -60,7 +60,7 @@ class FakeAuthService implements AuthService {
     _changes.add(null);
   }
 
-  // «Вход пропал сам» (токен отозван, выход с другого устройства).
+  // «El inicio de sesión desapareció solo» (token revocado, cierre desde otro dispositivo).
   void expireSession() {
     _user = null;
     _changes.add(null);
@@ -74,24 +74,24 @@ class FakeDiaryRepository implements DiaryRepository {
     _entries.addAll(entries);
   }
 
-  // Чьи записи лежат в подделке (остальные пользователи получат пустой список).
+  // De quién son las entradas del doble (los demás usuarios recibirán una lista vacía).
   final String owner;
 
   final List<DiaryEntry> _entries = [];
   final StreamController<void> _changes = StreamController<void>.broadcast();
   int _nextId = 1;
 
-  // Если задана, watchEntries выдаст эту ошибку вместо списка.
+  // Si se indica, watchEntries emitirá este error en lugar de la lista.
   DiaryFailure? watchFailure;
 
-  // true: список не присылается совсем (экран «загрузка»).
+  // true: la lista no se envía en absoluto (pantalla de «carga»).
   bool silent = false;
 
-  // Если задан, add/delete применяются локально (список обновился), но Future
-  // не завершается, пока его не завершат: так ведёт себя Firestore без сети.
+  // Si se indica, add/delete se aplican en local (la lista se actualizó), pero el Future
+  // no termina hasta que se complete a mano: así se comporta Firestore sin red.
   Completer<void>? writeGate;
 
-  // Если задана, add/delete бросают её (правила базы не пустили).
+  // Si se indica, add/delete la lanzan (las reglas de la base no lo permitieron).
   DiaryFailure? writeFailure;
 
   final List<String> watchCalls = [];
@@ -102,7 +102,7 @@ class FakeDiaryRepository implements DiaryRepository {
 
   List<DiaryEntry> _sorted() {
     final List<DiaryEntry> copy = [..._entries];
-    copy.sort((DiaryEntry a, DiaryEntry b) => b.date.compareTo(a.date)); // новые сверху
+    copy.sort((DiaryEntry a, DiaryEntry b) => b.date.compareTo(a.date)); // las nuevas arriba
     return copy;
   }
 
@@ -153,13 +153,13 @@ class FakeDiaryRepository implements DiaryRepository {
     if (gate != null) await gate.future;
   }
 
-  // Принудительно прислать список заново (после ручной правки подделки).
+  // Forzar el envío de la lista otra vez (tras cambiar el doble a mano).
   void notifyChanged() => _changes.add(null);
 
   Future<void> dispose() => _changes.close();
 }
 
-// Несколько готовых записей для тестов списка.
+// Algunas entradas preparadas para los tests de la lista.
 DiaryEntry sampleEntry(
   int n, {
   Feeling feeling = Feeling.satisfied,

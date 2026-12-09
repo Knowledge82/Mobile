@@ -4,12 +4,12 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import '../models/app_user.dart';
 import 'auth_service.dart';
 
-// Настоящий вход через Firebase Authentication.
+// Inicio de sesión real con Firebase Authentication.
 //
-// И Google, и GitHub идут ОДНИМ способом: Firebase открывает страницу входа
-// провайдера (на Android во вкладке Chrome Custom Tab), пользователь входит, и
-// Firebase возвращает вошедшего пользователя. Отдельный пакет google_sign_in
-// не нужен: так входят в официальном примере FlutterFire.
+// Tanto Google como GitHub van por el MISMO camino: Firebase abre la página de inicio de sesión
+// del proveedor (en Android en una pestaña Chrome Custom Tab), el usuario entra y
+// Firebase devuelve al usuario que ha entrado. No hace falta el paquete google_sign_in:
+// así se entra en el ejemplo oficial de FlutterFire.
 class FirebaseAuthService implements AuthService {
   FirebaseAuthService([FirebaseAuth? auth]) : _auth = auth ?? FirebaseAuth.instance;
 
@@ -25,14 +25,14 @@ class FirebaseAuthService implements AuthService {
   Future<AppUser> signIn(SignInProvider provider) async {
     final AuthProvider authProvider = switch (provider) {
       SignInProvider.google => GoogleAuthProvider(),
-      // Без этой области GitHub не отдаёт приватную почту, а сабж требует
-      // хранить почту пользователя в записи.
+      // Sin este alcance GitHub no entrega el correo privado, y el enunciado exige
+      // guardar el correo del usuario en la entrada.
       SignInProvider.github => GithubAuthProvider()..addScope('user:email'),
     };
 
     try {
-      // В вебе окно входа это всплывающее окно браузера, на телефоне это
-      // «нативный» поток Firebase (вкладка Chrome).
+      // En la web la ventana de inicio de sesión es una ventana emergente del navegador; en el teléfono es
+      // el flujo «nativo» de Firebase (pestaña de Chrome).
       final UserCredential credential = kIsWeb
           ? await _auth.signInWithPopup(authProvider)
           : await _auth.signInWithProvider(authProvider);
@@ -48,8 +48,8 @@ class FirebaseAuthService implements AuthService {
   @override
   Future<void> signOut() => _auth.signOut();
 
-  // Firebase-пользователь -> наш AppUser. Почта бывает не в user.email, а только
-  // в данных провайдера (так у GitHub), поэтому ищем и там.
+  // Usuario de Firebase -> nuestro AppUser. El correo a veces no está en user.email, sino solo
+  // en los datos del proveedor (así en GitHub), por eso buscamos también allí.
   static AppUser? _toAppUser(User? user) {
     if (user == null) return null;
     final String email =
@@ -64,13 +64,13 @@ class FirebaseAuthService implements AuthService {
   }
 }
 
-// Код ошибки Firebase -> наша ошибка. Вынесено отдельной функцией, чтобы
-// проверять тестом, не создавая FirebaseAuthException.
+// Código de error de Firebase -> nuestro error. Sacado a una función aparte para
+// comprobarlo con un test sin crear FirebaseAuthException.
 //
-// Коды сверены со справкой FlutterFire («Error Handling»):
-//   web-context-canceled / web-context-cancelled  закрыли окно входа (Android / iOS)
-//   popup-closed-by-user, cancelled-popup-request, redirect-cancelled-by-user  (веб)
-//   user-cancelled                                 не выдали запрошенные права
+// Códigos contrastados con la ayuda de FlutterFire («Error Handling»):
+//   web-context-canceled / web-context-cancelled  cerraron la ventana de inicio (Android / iOS)
+//   popup-closed-by-user, cancelled-popup-request, redirect-cancelled-by-user  (web)
+//   user-cancelled                                no concedieron los permisos pedidos
 AuthFailure translateAuthError(String code) {
   switch (code) {
     case 'web-context-canceled':

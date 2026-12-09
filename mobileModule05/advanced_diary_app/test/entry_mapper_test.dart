@@ -1,6 +1,6 @@
-// Перевод запись <-> документ Firestore. Подробности: docs/04-ex01.md.
+// Traducción entrada <-> documento de Firestore. Detalles: docs/04-ex01.md.
 //
-// ВАЖНО: тесты не запускались (см. docs/04-ex00.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/04-ex00.md).
 
 import 'package:cloud_firestore/cloud_firestore.dart' show Timestamp;
 import 'package:flutter_test/flutter_test.dart';
@@ -19,12 +19,12 @@ void main() {
   );
 
   group('draftToMap', () {
-    test('ровно пять полей с именами из сабжа', () {
+    test('exactamente cinco campos con los nombres del enunciado', () {
       final Map<String, Object?> map = draftToMap(draft);
       expect(map.keys.toSet(), {'email', 'date', 'title', 'feeling', 'content'});
     });
 
-    test('значения: дата Timestamp, самочувствие строкой-именем', () {
+    test('valores: fecha Timestamp, estado de ánimo como cadena con el nombre', () {
       final Map<String, Object?> map = draftToMap(draft);
       expect(map['email'], 'alice@example.com');
       expect(map['date'], isA<Timestamp>());
@@ -36,7 +36,7 @@ void main() {
   });
 
   group('entryFromMap', () {
-    test('туда и обратно получаем то же самое', () {
+    test('ida y vuelta da lo mismo', () {
       final DiaryEntry entry = entryFromMap('abc', draftToMap(draft));
       expect(entry.id, 'abc');
       expect(entry.email, draft.email);
@@ -46,7 +46,7 @@ void main() {
       expect(entry.content, draft.content);
     });
 
-    test('пустой документ не роняет, а даёт безопасные значения', () {
+    test('un documento vacío no tumba, da valores seguros', () {
       final DiaryEntry entry = entryFromMap('x', <String, Object?>{});
       expect(entry.email, '');
       expect(entry.title, '');
@@ -55,10 +55,10 @@ void main() {
       expect(entry.date, DateTime.fromMillisecondsSinceEpoch(0));
     });
 
-    test('поля неправильных типов тоже не роняют', () {
+    test('los campos de tipos incorrectos tampoco tumban', () {
       final DiaryEntry entry = entryFromMap('x', <String, Object?>{
         'email': 5,
-        'date': 'вчера',
+        'date': 'ayer',
         'title': null,
         'feeling': 123,
         'content': ['a'],
@@ -70,7 +70,7 @@ void main() {
       expect(entry.content, '');
     });
 
-    test('самочувствие из примера сабжа («satisfied») читается', () {
+    test('el estado de ánimo del ejemplo del enunciado («satisfied») se lee', () {
       final DiaryEntry entry = entryFromMap('x', <String, Object?>{'feeling': 'satisfied'});
       expect(entry.feeling, Feeling.satisfied);
     });
