@@ -12,7 +12,8 @@ sealed class WeatherFailure implements Exception {
   String get message;
 }
 
-// --- geolocalización ---
+// 2 grupos de fallos:
+// 1) --- geolocalización ---
 
 // El usuario pulsó «Denegar» (se puede preguntar otra vez).
 final class LocationDeniedFailure extends WeatherFailure {
@@ -54,7 +55,7 @@ final class LocationUnavailableFailure extends WeatherFailure {
       'Try the geolocation button again or enter a city name.';
 }
 
-// --- búsqueda y red ---
+// 2) --- red ---
 
 // Esa ciudad no existe (el servicio devolvió una lista vacía).
 final class CityNotFoundFailure extends WeatherFailure {
