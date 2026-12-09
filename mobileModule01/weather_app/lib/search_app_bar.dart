@@ -43,7 +43,7 @@ class _SearchAppBarState extends State<SearchAppBar> {
 
   void _handleGeolocation() {
     // Vaciamos el campo para que lo que hay en el campo y lo que se ve en las
-    // pestañas no se desincronicen. El vaciado por código NO llama a
+    // pestañas no se desincronicen. clear() NO llama a
     // onChanged, así que avisamos nosotros a continuación.
     _controller.clear();
     // Quitamos el foco: en el móvil se cierra el teclado.
