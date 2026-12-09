@@ -1,6 +1,6 @@
 name: diary_app
 description: "Diary with login (Google / GitHub) and Firestore storage (Piscine Mobile, module 04)."
-# Не публикуем на pub.dev случайно.
+# No publicar en pub.dev por accidente.
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -13,8 +13,8 @@ dependencies:
     sdk: flutter
   material_ui: ^1.1.0
 
-  # Firebase: ядро (инициализация), вход (Google и GitHub), база (Firestore).
-  # firebase_options.dart создаёт `flutterfire configure` (см. docs/04-ex00.md).
+  # Firebase: núcleo (inicialización), inicio de sesión (Google y GitHub), base de datos (Firestore).
+  # firebase_options.dart lo crea `flutterfire configure` (ver docs/04-ex00.md).
   firebase_core: ^5.1.0
   firebase_auth: ^7.0.1
   cloud_firestore: ^7.1.0

@@ -6,15 +6,15 @@ import '../models/diary_entry.dart';
 import 'diary_repository.dart';
 import 'entry_mapper.dart';
 
-// Настоящее хранилище на Cloud Firestore.
+// Almacén real sobre Cloud Firestore.
 //
-// Где лежат записи:  users/{uid}/entries/{id}
-//   users            коллекция пользователей (документов-«папок», самих данных в них нет)
-//   {uid}            идентификатор пользователя из Firebase Auth
-//   entries          его записи; у каждой автоматический id
+// Dónde están las entradas:  users/{uid}/entries/{id}
+//   users            colección de usuarios (documentos-«carpeta», sin datos propios)
+//   {uid}            identificador del usuario de Firebase Auth
+//   entries          sus entradas; cada una con id automático
 //
-// Так «чужие» записи недоступны по самому ПУТИ (правила в firestore.rules
-// сверяют uid из пути с uid вошедшего), и не нужен составной индекс.
+// Así las entradas «ajenas» son inaccesibles por la propia RUTA (las reglas de firestore.rules
+// comparan el uid de la ruta con el uid del usuario que ha entrado), y no hace falta un índice compuesto.
 class FirestoreDiaryRepository implements DiaryRepository {
   FirestoreDiaryRepository([FirebaseFirestore? firestore])
     : _db = firestore ?? FirebaseFirestore.instance;
@@ -27,7 +27,7 @@ class FirestoreDiaryRepository implements DiaryRepository {
   @override
   Stream<List<DiaryEntry>> watchEntries(String userId) {
     return _entries(userId)
-        .orderBy(fieldDate, descending: true) // новые сверху
+        .orderBy(fieldDate, descending: true) // las nuevas arriba
         .snapshots()
         .map(
           (QuerySnapshot<Map<String, dynamic>> snapshot) => [
@@ -62,8 +62,8 @@ class FirestoreDiaryRepository implements DiaryRepository {
     }
   }
 
-  // Ошибка Firestore -> наша. Коды: permission-denied (правила не пустили),
-  // unavailable (нет связи).
+  // Error de Firestore -> nuestro error. Códigos: permission-denied (las reglas no lo permitieron),
+  // unavailable (sin conexión).
   static DiaryFailure _translate(Object error) {
     if (error is DiaryFailure) return error;
     if (error is FirebaseException) {

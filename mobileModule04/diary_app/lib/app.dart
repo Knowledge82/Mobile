@@ -17,8 +17,8 @@ class DiaryApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E7D32)),
         useMaterial3: true,
       ),
-      // Первая страница всегда страница входа. Если сессия уже есть, она сама
-      // перебросит на профиль (см. LoginPage).
+      // La primera página es siempre la de inicio de sesión. Si ya hay sesión, ella misma
+      // redirige al perfil (ver LoginPage).
       home: LoginPage(services: services),
     );
   }

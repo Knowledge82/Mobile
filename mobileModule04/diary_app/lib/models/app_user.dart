@@ -1,18 +1,18 @@
-// Вошедший пользователь, как его видит приложение. Это НАШ класс, а не
-// firebase_auth.User: экраны ничего не знают о Firebase, поэтому их можно
-// проверять на подделках без интернета и без проекта Firebase.
+// Usuario que ha iniciado sesión, tal como lo ve la app. Es una clase NUESTRA, no
+// firebase_auth.User: las pantallas no saben nada de Firebase, por eso se pueden
+// probar con dobles, sin internet y sin proyecto de Firebase.
 class AppUser {
   const AppUser({required this.uid, required this.email, this.displayName});
 
-  // Постоянный идентификатор пользователя (по нему лежат его записи в базе).
+  // Identificador permanente del usuario (por él están sus entradas en la base).
   final String uid;
 
-  // Почта. У GitHub-аккаунта она бывает скрыта, тогда здесь пустая строка.
+  // Correo. En una cuenta de GitHub puede estar oculto; entonces aquí hay una cadena vacía.
   final String email;
 
   final String? displayName;
 
-  // Как подписать человека на экране: имя, иначе почта, иначе uid.
+  // Cómo mostrar a la persona en pantalla: nombre, si no correo, si no uid.
   String get label {
     final String? name = displayName;
     if (name != null && name.isNotEmpty) return name;

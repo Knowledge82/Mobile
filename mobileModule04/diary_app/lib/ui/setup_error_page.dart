@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-// Экран «Firebase не настроен». Показывается вместо приложения, если
-// Firebase.initializeApp не удался (обычно: firebase_options.dart ещё заглушка).
+// Pantalla «Firebase no está configurado». Se muestra en lugar de la app si
+// Firebase.initializeApp falló (normalmente: firebase_options.dart todavía es un marcador).
 class SetupErrorApp extends StatelessWidget {
   const SetupErrorApp({super.key, required this.error});
 

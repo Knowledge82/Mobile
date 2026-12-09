@@ -4,8 +4,8 @@ import '../app_services.dart';
 import '../services/auth_service.dart';
 import 'profile_page.dart';
 
-// «Страница аутентификации»: выбор способа входа, Google или GitHub.
-// Сам вход делает AuthService (Firebase откроет страницу провайдера).
+// «Página de autenticación»: elegir el método de inicio de sesión, Google o GitHub.
+// El inicio de sesión lo hace AuthService (Firebase abrirá la página del proveedor).
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key, required this.services});
 
@@ -16,26 +16,26 @@ class SignInPage extends StatefulWidget {
 }
 
 class _SignInPageState extends State<SignInPage> {
-  // Каким способом входим сейчас (null: ничего не происходит).
+  // Con qué método entramos ahora (null: no pasa nada).
   SignInProvider? _busy;
 
   Future<void> _signIn(SignInProvider provider) async {
-    if (_busy != null) return; // второй тап, пока идёт первый, игнорируем
+    if (_busy != null) return; // un segundo toque mientras va el primero se ignora
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = provider);
 
     try {
       final user = await widget.services.auth.signIn(provider);
       if (!mounted) return;
-      // pushReplacement: страница входа заменяется профилем, поэтому «назад» с
-      // профиля ведёт на приветствие, а не на уже ненужную страницу входа.
+      // pushReplacement: la página de inicio de sesión se sustituye por el perfil, por eso «atrás» desde
+      // el perfil lleva al saludo, y no a la página de inicio de sesión que ya no hace falta.
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
           builder: (BuildContext context) => ProfilePage(services: widget.services, user: user),
         ),
       );
     } on SignInCancelled {
-      // Закрыл окно входа: не ошибка, ничего не показываем.
+      // Cerró la ventana de inicio de sesión: no es un error, no mostramos nada.
     } on AuthFailure catch (failure) {
       messenger.showSnackBar(SnackBar(content: Text(failure.message)));
     } finally {
@@ -103,8 +103,8 @@ class _ProviderButton extends StatelessWidget {
 
   final String label;
   final IconData icon;
-  final bool loading; // на ЭТОЙ кнопке крутится индикатор
-  final VoidCallback? onPressed; // null: кнопка серая и не нажимается
+  final bool loading; // en ESTE botón gira el indicador
+  final VoidCallback? onPressed; // null: el botón está gris y no se puede pulsar
 
   @override
   Widget build(BuildContext context) {

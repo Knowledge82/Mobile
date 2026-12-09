@@ -12,15 +12,15 @@ import 'feeling_icon.dart';
 import 'formatters.dart';
 import 'new_entry_dialog.dart';
 
-// Профиль: список записей, кнопка «New diary entry», чтение и удаление.
+// Perfil: lista de entradas, botón «New diary entry», lectura y borrado.
 //
-// ДОСТУП ТОЛЬКО ДЛЯ ВОШЕДШИХ держится на двух вещах:
-//   1. конструктор требует НЕ-null AppUser: профиль нельзя построить без
-//      пользователя (компилятор не даст), поэтому к нему ведут только из мест,
-//      где вход уже случился;
-//   2. страница следит за authStateChanges и, если вход пропал (выход, отзыв
-//      доступа), сама возвращает на приветствие.
-// Настоящая защита данных всё равно в правилах Firestore (firestore.rules).
+// EL ACCESO SOLO PARA QUIEN HA ENTRADO se sostiene en dos cosas:
+//   1. el constructor exige un AppUser NO null: no se puede construir el perfil sin
+//      usuario (el compilador no lo permite), por eso solo se llega a él desde sitios
+//      donde el inicio de sesión ya ocurrió;
+//   2. la página vigila authStateChanges y, si el inicio de sesión desaparece (cierre,
+//      revocación de acceso), ella misma vuelve al saludo.
+// La protección real de los datos está, de todos modos, en las reglas de Firestore (firestore.rules).
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key, required this.services, required this.user});
 
@@ -39,7 +39,7 @@ class _ProfilePageState extends State<ProfilePage> {
   void initState() {
     super.initState();
     _subscribeToEntries();
-    // Охранник: вход пропал, значит уходим на приветствие.
+    // Guardián: la sesión desapareció, así que volvemos al saludo.
     _authSubscription = widget.services.auth.authStateChanges().listen((AppUser? user) {
       if (user == null) _backToLogin();
     });
@@ -51,29 +51,29 @@ class _ProfilePageState extends State<ProfilePage> {
     super.dispose();
   }
 
-  // Поток создаём ОДИН раз (а не в build): иначе каждая перерисовка
-  // переподписывалась бы на базу заново.
+  // El flujo se crea UNA sola vez (y no en build): si no, cada redibujado
+  // se volvería a suscribir a la base.
   void _subscribeToEntries() {
     _entries = widget.services.diary.watchEntries(widget.user.uid);
   }
 
   void _backToLogin() {
     if (!mounted) return;
-    // До первой страницы (приветствия); заодно закрываются открытые окна.
+    // Hasta la primera página (el saludo); de paso se cierran las ventanas abiertas.
     Navigator.of(context).popUntil((Route<dynamic> route) => route.isFirst);
   }
 
   Future<void> _signOut() async {
-    // Сам переход сделает охранник, когда придёт «вошедших нет».
+    // La navegación en sí la hará el guardián cuando llegue «ya no hay nadie».
     await widget.services.auth.signOut();
   }
 
-  // --- запись в базу с понятным поведением без сети --------------------------
+  // --- escritura en la base con un comportamiento claro sin red --------------------------
   //
-  // Без связи Firestore принимает запись в локальный кэш (список уже обновился),
-  // а Future из add()/delete() завершится только когда ответит сервер, то есть,
-  // возможно, через часы. Ждать вечно нельзя: через writeConfirmationTimeout
-  // говорим, что записано на устройстве и отправится позже.
+  // Sin conexión Firestore acepta la escritura en la caché local (la lista ya se actualizó),
+  // y el Future de add()/delete() terminará solo cuando responda el servidor, es decir,
+  // quizá dentro de horas. No se puede esperar eternamente: pasado writeConfirmationTimeout
+  // decimos que está guardado en el dispositivo y se enviará más tarde.
   Future<void> _runWrite(Future<void> Function() action, String pendingMessage) async {
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     try {
@@ -183,7 +183,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   return const _EmptyView();
                 }
                 return ListView.builder(
-                  // Внизу запас под кнопку, иначе она закроет последнюю запись.
+                  // Abajo un margen para el botón, si no tapará la última entrada.
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
                   itemCount: entries.length,
                   itemBuilder: (BuildContext context, int index) {

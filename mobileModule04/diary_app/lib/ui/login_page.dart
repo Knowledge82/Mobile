@@ -5,15 +5,15 @@ import '../models/app_user.dart';
 import 'profile_page.dart';
 import 'sign_in_page.dart';
 
-// Путь к картинке с листвой (объявлена в pubspec.yaml, раздел assets).
+// Ruta de la imagen con follaje (declarada en pubspec.yaml, sección assets).
 const String leavesAsset = 'assets/images/leaves.jpg';
 
-// Страница входа: приветствие и кнопка «Login».
+// Página de inicio: saludo y botón «Login».
 //
-//   * кнопка Login: если пользователь уже вошёл, сразу ведёт на профиль,
-//     иначе открывает страницу входа (Google или GitHub);
-//   * при запуске: если сессия уже есть (прошлый вход сохранился), страница
-//     сама переходит на профиль, не заставляя нажимать кнопку.
+//   * botón Login: si el usuario ya ha entrado, lleva directamente al perfil,
+//     si no, abre la página de inicio de sesión (Google o GitHub);
+//   * al arrancar: si ya hay sesión (se conservó el inicio anterior), la página
+//     pasa sola al perfil, sin obligar a pulsar el botón.
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key, required this.services});
 
@@ -30,8 +30,8 @@ class _LoginPageState extends State<LoginPage> {
     _redirectIfSignedIn();
   }
 
-  // Поток authStateChanges сразу присылает текущее состояние. Берём только
-  // первое значение: дальше за состоянием следят другие экраны.
+  // El flujo authStateChanges envía enseguida el estado actual. Tomamos solo
+  // el primer valor: después del estado se encargan otras pantallas.
   Future<void> _redirectIfSignedIn() async {
     final AppUser? user = await widget.services.auth.authStateChanges().first;
     if (!mounted || user == null) return;
@@ -49,7 +49,7 @@ class _LoginPageState extends State<LoginPage> {
   void _onLoginPressed() {
     final AppUser? user = widget.services.auth.currentUser;
     if (user != null) {
-      _openProfile(user); // уже вошёл: сразу в дневник
+      _openProfile(user); // ya ha entrado: directo al diario
     } else {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -68,7 +68,7 @@ class _LoginPageState extends State<LoginPage> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Листва сверху. Если картинка потерялась, остаётся сплошной светлый фон.
+          // Follaje arriba. Si la imagen se pierde, queda un fondo claro liso.
           Image.asset(
             leavesAsset,
             fit: BoxFit.cover,
@@ -81,8 +81,8 @@ class _LoginPageState extends State<LoginPage> {
             child: Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                // Светлая плашка (92% непрозрачности) под текстом: листва не мешает
-                // читать ни на высоком экране, ни в ландшафте, где она занимает больше места.
+                // Placa clara (92% de opacidad) bajo el texto: el follaje no impide
+                // leer ni en una pantalla alta ni en horizontal, donde ocupa más espacio.
                 child: Container(
                   padding: const EdgeInsets.all(28),
                   decoration: BoxDecoration(

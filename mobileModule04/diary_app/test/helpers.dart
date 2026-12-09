@@ -1,4 +1,4 @@
-// Общие помощники виджет-тестов: запуск приложения на подделках.
+// Ayudantes comunes de los tests de widgets: arrancar la app con dobles.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +7,7 @@ import 'package:diary_app/app_services.dart';
 
 import 'fakes.dart';
 
-// «Сейчас» в тестах: суббота, 28 ноября 2026, 09:30.
+// «Ahora» en los tests: sábado, 28 de noviembre de 2026, 09:30.
 final DateTime fixedNow = DateTime(2026, 11, 28, 9, 30);
 
 class Harness {
@@ -21,8 +21,8 @@ class Harness {
   AppServices get services => AppServices(auth: auth, diary: diary, now: () => fixedNow);
 }
 
-// Запускает приложение и ждёт, пока всё устоится (в том числе авто-переход
-// на профиль, если вход уже выполнен).
+// Arranca la app y espera a que todo se asiente (incluida la transición automática
+// al perfil, si el inicio de sesión ya se hizo).
 Future<Harness> pumpApp(WidgetTester tester, {Harness? harness}) async {
   final Harness h = harness ?? Harness();
   addTearDown(h.auth.dispose);
@@ -32,7 +32,7 @@ Future<Harness> pumpApp(WidgetTester tester, {Harness? harness}) async {
   return h;
 }
 
-// Нажать кнопку/иконку и дождаться конца анимаций.
+// Pulsar un botón/icono y esperar a que acaben las animaciones.
 Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
   await tester.pumpAndSettle();

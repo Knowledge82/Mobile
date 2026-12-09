@@ -4,7 +4,7 @@ import '../config.dart';
 import '../models/feeling.dart';
 import 'feeling_icon.dart';
 
-// То, что пользователь ввёл в окне новой записи (почту и дату дописывает приложение).
+// Lo que el usuario escribió en la ventana de nueva entrada (el correo y la fecha los añade la app).
 class NewEntryData {
   const NewEntryData({required this.title, required this.feeling, required this.content});
 
@@ -13,8 +13,8 @@ class NewEntryData {
   final String content;
 }
 
-// Окно «Новая запись»: заголовок, самочувствие, текст. Возвращает
-// NewEntryData при «Save» и null при «Cancel».
+// Ventana «Nueva entrada»: título, estado de ánimo, texto. Devuelve
+// NewEntryData con «Save» y null con «Cancel».
 class NewEntryDialog extends StatefulWidget {
   const NewEntryDialog({super.key});
 
@@ -35,12 +35,12 @@ class _NewEntryDialogState extends State<NewEntryDialog> {
     super.dispose();
   }
 
-  // Пустые поля из одних пробелов тоже считаем пустыми.
+  // Los campos con solo espacios también cuentan como vacíos.
   static String? _required(String? value) =>
       (value == null || value.trim().isEmpty) ? 'Required' : null;
 
   void _save() {
-    // validate() запускает validator у всех полей формы и рисует их ошибки.
+    // validate() ejecuta el validator de todos los campos del formulario y dibuja sus errores.
     if (!_formKey.currentState!.validate()) return;
     Navigator.of(context).pop(
       NewEntryData(
@@ -55,7 +55,7 @@ class _NewEntryDialogState extends State<NewEntryDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text('New diary entry'),
-      scrollable: true, // на низком экране или с клавиатурой окно прокручивается
+      scrollable: true, // en una pantalla baja o con teclado la ventana se desplaza
       content: Form(
         key: _formKey,
         child: Column(

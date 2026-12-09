@@ -1,6 +1,6 @@
 import '../models/app_user.dart';
 
-// Чем входим. Сабж требует Google или GitHub.
+// Con qué se inicia sesión. El enunciado exige Google o GitHub.
 enum SignInProvider {
   google('Google'),
   github('GitHub');
@@ -10,27 +10,27 @@ enum SignInProvider {
   final String label;
 }
 
-// Что может пойти не так при входе. sealed: компилятор заставит учесть ВСЕ виды
-// в switch (так же, как WeatherFailure в модуле 02).
+// Qué puede salir mal al iniciar sesión. sealed: el compilador obliga a tener en cuenta TODOS los tipos
+// en el switch (igual que WeatherFailure en el módulo 02).
 sealed class AuthFailure implements Exception {
   const AuthFailure(this.message);
 
-  // Фраза для пользователя (на английском: язык интерфейса приложения).
+  // Frase para el usuario (en inglés: es el idioma de la interfaz de la app).
   final String message;
 
   @override
   String toString() => message;
 }
 
-// Пользователь закрыл окно входа или нажал «назад». Это НЕ ошибка:
-// никакого сообщения показывать не надо.
+// El usuario cerró la ventana de inicio de sesión o pulsó «atrás». Esto NO es un error:
+// no hay que mostrar ningún mensaje.
 class SignInCancelled extends AuthFailure {
   const SignInCancelled() : super('Sign-in was cancelled.');
 }
 
-// Такая почта уже зарегистрирована у ДРУГОГО способа входа (например, вы входили
-// через Google, а теперь нажали GitHub с той же почтой). Firebase по умолчанию
-// разрешает один аккаунт на почту.
+// Ese correo ya está registrado con OTRO método de inicio de sesión (por ejemplo, entraste
+// con Google y ahora pulsaste GitHub con el mismo correo). Firebase por defecto
+// permite una cuenta por correo.
 class AccountExistsWithOtherProvider extends AuthFailure {
   const AccountExistsWithOtherProvider()
     : super(
@@ -49,17 +49,17 @@ class AuthUnknownFailure extends AuthFailure {
     : super(details == '' ? 'Sign-in failed. Please try again.' : 'Sign-in failed: $details');
 }
 
-// Вход и выход. Интерфейс описывает ЧТО нужно экранам, а не КАК это делает Firebase.
+// Entrar y salir. La interfaz describe QUÉ necesitan las pantallas, y no CÓMO lo hace Firebase.
 abstract interface class AuthService {
-  // Кто вошёл прямо сейчас (null: никто). Firebase восстанавливает сессию сам,
-  // поэтому после перезапуска приложения здесь сразу будет прошлый пользователь.
+  // Quién ha iniciado sesión ahora mismo (null: nadie). Firebase restaura la sesión solo,
+  // por eso tras reiniciar la app aquí ya estará el usuario anterior.
   AppUser? get currentUser;
 
-  // Поток «кто вошёл»: сразу присылает текущее состояние, затем каждое изменение
-  // (вход, выход, отзыв доступа).
+  // Flujo «quién ha entrado»: envía enseguida el estado actual y luego cada cambio
+  // (inicio de sesión, cierre, revocación de acceso).
   Stream<AppUser?> authStateChanges();
 
-  // Вход выбранным способом. Бросает AuthFailure (включая SignInCancelled).
+  // Iniciar sesión con el método elegido. Lanza AuthFailure (incluido SignInCancelled).
   Future<AppUser> signIn(SignInProvider provider);
 
   Future<void> signOut();

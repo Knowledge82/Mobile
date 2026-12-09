@@ -1,4 +1,4 @@
-// Форматирование дат без пакета intl (он понадобится для локализации позже).
+// Formato de fechas sin el paquete intl (hará falta para la localización más adelante).
 
 String _two(int n) => n.toString().padLeft(2, '0');
 

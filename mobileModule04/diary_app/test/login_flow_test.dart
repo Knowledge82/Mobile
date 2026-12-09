@@ -1,6 +1,6 @@
-// ex00: страница входа и путь до профиля. Подробности: docs/04-ex00.md.
+// ex00: página de inicio de sesión y camino hasta el perfil. Detalles: docs/04-ex00.md.
 //
-// ВАЖНО: тесты не запускались (см. docs/04-ex00.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/04-ex00.md).
 
 import 'dart:async';
 
@@ -12,47 +12,47 @@ import 'fakes.dart';
 import 'helpers.dart';
 
 void main() {
-  group('страница входа', () {
-    testWidgets('приветствие и кнопка Login', (tester) async {
+  group('página de inicio de sesión', () {
+    testWidgets('saludo y botón Login', (tester) async {
       await pumpApp(tester);
 
       expect(welcomeText, findsOneWidget);
       expect(loginButton, findsOneWidget);
     });
 
-    testWidgets('не вошёл: Login открывает страницу входа с Google и GitHub', (tester) async {
+    testWidgets('sin sesión: Login abre la página de inicio con Google y GitHub', (tester) async {
       await pumpApp(tester);
 
       await tapAndSettle(tester, loginButton);
 
       expect(googleButton, findsOneWidget);
       expect(githubButton, findsOneWidget);
-      expect(find.text('My diary'), findsNothing); // профиль без входа не открывается
+      expect(find.text('My diary'), findsNothing); // el perfil no se abre sin iniciar sesión
     });
 
-    testWidgets('уже вошёл при запуске: сразу профиль, без нажатия на Login', (tester) async {
+    testWidgets('ya con sesión al arrancar: directo al perfil, sin pulsar Login', (tester) async {
       await pumpApp(tester, harness: Harness(auth: FakeAuthService(signedIn: alice)));
 
       expect(find.text('My diary'), findsOneWidget);
       expect(find.text('Signed in as Alice'), findsOneWidget);
     });
 
-    testWidgets('уже вошёл и вернулся назад: Login ведёт прямо в профиль', (tester) async {
+    testWidgets('con sesión y vuelve atrás: Login lleva directamente al perfil', (tester) async {
       await pumpApp(tester, harness: Harness(auth: FakeAuthService(signedIn: alice)));
 
-      await tester.pageBack(); // с профиля обратно на приветствие
+      await tester.pageBack(); // del perfil de vuelta al saludo
       await tester.pumpAndSettle();
       expect(welcomeText, findsOneWidget);
 
       await tapAndSettle(tester, loginButton);
 
       expect(find.text('My diary'), findsOneWidget);
-      expect(googleButton, findsNothing); // страницу входа пропустили
+      expect(googleButton, findsNothing); // la página de inicio de sesión se saltó
     });
   });
 
-  group('вход Google и GitHub', () {
-    testWidgets('Google: вошли и попали в профиль', (tester) async {
+  group('inicio de sesión con Google y GitHub', () {
+    testWidgets('Google: entramos y llegamos al perfil', (tester) async {
       final Harness h = await pumpApp(tester);
       await tapAndSettle(tester, loginButton);
 
@@ -63,29 +63,29 @@ void main() {
       expect(find.text('Signed in as Alice'), findsOneWidget);
     });
 
-    testWidgets('GitHub: вошли и попали в профиль', (tester) async {
+    testWidgets('GitHub: entramos y llegamos al perfil', (tester) async {
       final Harness h = await pumpApp(tester);
-      h.auth.userToSignIn = noMail; // у GitHub-аккаунта почта может быть скрыта
+      h.auth.userToSignIn = noMail; // en una cuenta de GitHub el correo puede estar oculto
       await tapAndSettle(tester, loginButton);
 
       await tapAndSettle(tester, githubButton);
 
       expect(h.auth.signInCalls, [SignInProvider.github]);
       expect(find.text('My diary'), findsOneWidget);
-      expect(find.text('Signed in as u-gh'), findsOneWidget); // нет имени и почты: показываем uid
+      expect(find.text('Signed in as u-gh'), findsOneWidget); // sin nombre ni correo: mostramos el uid
     });
 
-    testWidgets('пока идёт вход: обе кнопки отключены, на нажатой крутится индикатор', (tester) async {
+    testWidgets('mientras se inicia sesión: los dos botones están desactivados, y en el pulsado gira el indicador', (tester) async {
       final Harness h = await pumpApp(tester);
       h.auth.gate = Completer<void>();
       await tapAndSettle(tester, loginButton);
 
       await tester.tap(googleButton);
-      await tester.pump(); // кадр без settle: индикатор крутится бесконечно
+      await tester.pump(); // un fotograma sin settle: el indicador gira indefinidamente
 
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      // OutlinedButton.icon создаёт ПОДКЛАСС OutlinedButton, а byType подклассы не
-      // находит (сравнивает точный тип): поэтому bySubtype.
+      // OutlinedButton.icon crea una SUBCLASE de OutlinedButton, y byType no encuentra
+      // subclases (compara el tipo exacto): por eso bySubtype.
       final OutlinedButton google = tester.widget(
         find.ancestor(of: googleButton, matching: find.bySubtype<OutlinedButton>()),
       );
@@ -95,13 +95,13 @@ void main() {
       expect(google.onPressed, isNull);
       expect(github.onPressed, isNull);
 
-      h.auth.gate!.complete(); // «вход завершился»
+      h.auth.gate!.complete(); // «el inicio de sesión terminó»
       await tester.pumpAndSettle();
       expect(find.text('My diary'), findsOneWidget);
-      expect(h.auth.signInCalls, hasLength(1)); // второго входа не запускали
+      expect(h.auth.signInCalls, hasLength(1)); // no se lanzó un segundo inicio
     });
 
-    testWidgets('отмена входа: тихо остаёмся на странице входа, без сообщения', (tester) async {
+    testWidgets('cancelación: nos quedamos en silencio en la página de inicio, sin mensaje', (tester) async {
       final Harness h = await pumpApp(tester);
       h.auth.failure = const SignInCancelled();
       await tapAndSettle(tester, loginButton);
@@ -113,7 +113,7 @@ void main() {
       expect(find.text('My diary'), findsNothing);
     });
 
-    testWidgets('«почта занята другим способом»: понятное сообщение', (tester) async {
+    testWidgets('«correo ocupado por otro método»: mensaje comprensible', (tester) async {
       final Harness h = await pumpApp(tester);
       h.auth.failure = const AccountExistsWithOtherProvider();
       await tapAndSettle(tester, loginButton);
@@ -124,7 +124,7 @@ void main() {
       expect(find.text('My diary'), findsNothing);
     });
 
-    testWidgets('нет сети: сообщение, кнопки снова работают', (tester) async {
+    testWidgets('sin red: mensaje, los botones vuelven a funcionar', (tester) async {
       final Harness h = await pumpApp(tester);
       h.auth.failure = const AuthNetworkFailure();
       await tapAndSettle(tester, loginButton);
@@ -132,15 +132,15 @@ void main() {
       await tapAndSettle(tester, googleButton);
       expect(find.textContaining('No internet connection'), findsOneWidget);
 
-      h.auth.failure = null; // сеть появилась
-      await tester.pump(const Duration(seconds: 5)); // snackbar уходит
+      h.auth.failure = null; // volvió la red
+      await tester.pump(const Duration(seconds: 5)); // el snackbar se va
       await tapAndSettle(tester, googleButton);
       expect(find.text('My diary'), findsOneWidget);
     });
   });
 
-  group('выход и охрана профиля', () {
-    testWidgets('Log out возвращает на приветствие', (tester) async {
+  group('cierre de sesión y protección del perfil', () {
+    testWidgets('Log out devuelve al saludo', (tester) async {
       final Harness h = await pumpApp(tester, harness: Harness(auth: FakeAuthService(signedIn: alice)));
 
       await tapAndSettle(tester, find.byTooltip('Log out'));
@@ -150,7 +150,7 @@ void main() {
       expect(find.text('My diary'), findsNothing);
     });
 
-    testWidgets('после выхода Login снова открывает страницу входа', (tester) async {
+    testWidgets('tras cerrar sesión, Login vuelve a abrir la página de inicio', (tester) async {
       await pumpApp(tester, harness: Harness(auth: FakeAuthService(signedIn: alice)));
       await tapAndSettle(tester, find.byTooltip('Log out'));
 
@@ -159,9 +159,9 @@ void main() {
       expect(googleButton, findsOneWidget);
     });
 
-    testWidgets('вход пропал сам (токен отозван): профиль закрывается, окна тоже', (tester) async {
+    testWidgets('el inicio de sesión desapareció solo (token revocado): el perfil se cierra, las ventanas también', (tester) async {
       final Harness h = await pumpApp(tester, harness: Harness(auth: FakeAuthService(signedIn: alice)));
-      await tapAndSettle(tester, newEntryButton); // открыто окно «New diary entry»
+      await tapAndSettle(tester, newEntryButton); // ventana «New diary entry» abierta
       expect(find.text('Dear diary...'), findsOneWidget);
 
       h.auth.expireSession();

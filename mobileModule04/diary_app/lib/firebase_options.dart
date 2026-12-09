@@ -1,14 +1,14 @@
-// ЗАГЛУШКА. Этот файл заменяет команда `flutterfire configure`: она создаёт
-// настоящий firebase_options.dart с идентификаторами ВАШЕГО проекта Firebase
-// (они не секретные: защита данных держится на правилах базы, см. firestore.rules).
+// MARCADOR DE POSICIÓN. Este archivo lo sustituye el comando `flutterfire configure`: crea
+// el firebase_options.dart de verdad con los identificadores de TU proyecto de Firebase
+// (no son secretos: la protección de los datos descansa en las reglas de la base, ver firestore.rules).
 //
-// Пока файл не заменён, приложение показывает экран с инструкцией, а не падает.
-// Пошагово: docs/04-ex00.md, раздел «Настройка Firebase».
+// Mientras no se sustituya, la app muestra una pantalla con instrucciones en vez de caerse.
+// Paso a paso: docs/04-ex00.md, sección «Configuración de Firebase».
 
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 
-// Имя класса и свойства совпадают с тем, что генерирует flutterfire configure,
-// поэтому после замены остальной код менять не нужно.
+// El nombre de la clase y las propiedades coinciden con lo que genera flutterfire configure,
+// por eso tras la sustitución no hace falta cambiar el resto del código.
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     throw UnsupportedError(

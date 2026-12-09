@@ -1,31 +1,28 @@
 # diary_app
 
-Дневник с входом через Google или GitHub и хранением записей в Cloud Firestore
-(Piscine Mobile, модуль 04: «Auth and Database»). Один проект на два упражнения:
-ex00 (страница входа) и ex01 (профиль: список, создание, чтение, удаление).
-Проект продолжится в модуле 05.
+Diario con inicio de sesión mediante Google o GitHub y almacenamiento de las entradas en Cloud
+Firestore (Piscine Mobile, módulo 04: «Auth and Database»). Un solo proyecto para los dos
+ejercicios: ex00 (página de inicio de sesión) y ex01 (perfil: lista, creación, lectura y borrado
+de entradas). El proyecto continúa en el módulo 05.
 
-- Разбор по слоям: [ex00](../../docs/04-ex00.md) (вход, Firebase Auth, настройка облака),
-  [ex01](../../docs/04-ex01.md) (Firestore, правила безопасности, работа без сети, аккаунт проверяющего).
-
-## Как устроен код
+## Cómo está organizado el código
 
     lib/
-      main.dart                  единственное место, где создаются настоящие сервисы; нет Firebase -> экран-инструкция
-      app.dart, app_services.dart   MaterialApp и пакет зависимостей (auth, diary, now)
-      config.dart                пределы длины и срок ожидания сервера
-      firebase_options.dart      ЗАГЛУШКА: заменяется командой flutterfire configure (не секретный, коммитится)
-      models/                    AppUser, DiaryEntry/EntryDraft, Feeling (хранится именем)
-      services/                  интерфейсы AuthService и DiaryRepository, их реализации на Firebase, entry_mapper
+      main.dart                  único sitio donde se crean los servicios reales; sin Firebase -> pantalla con instrucciones
+      app.dart, app_services.dart   MaterialApp y el paquete de dependencias (auth, diary, now)
+      config.dart                límites de longitud y tiempo de espera del servidor
+      firebase_options.dart      MARCADOR: lo sustituye el comando flutterfire configure (no es secreto, se sube al repositorio)
+      models/                    AppUser, DiaryEntry/EntryDraft, Feeling (se guarda por su nombre)
+      services/                  interfaces AuthService y DiaryRepository, sus implementaciones con Firebase, entry_mapper
       ui/                        login_page, sign_in_page, profile_page, new_entry_dialog, entry_dialog, setup_error_page ...
-    firestore.rules             правила безопасности (публикуются в консоли Firebase)
-    assets/images/leaves.jpg    листва для первого экрана (рисует tools/make_leaves.py)
-    test/                       подделки сервисов + тесты экранов, ошибок входа, переводчика записей
+    firestore.rules             reglas de seguridad (se publican en la consola de Firebase)
+    assets/images/leaves.jpg    follaje para la primera pantalla (lo dibuja tools/make_leaves.py)
+    test/                       dobles de los servicios + tests de pantallas, errores de inicio de sesión y del traductor de entradas
 
-Записи лежат по пути `users/{uid}/entries/{id}` с полями `email`, `date` (timestamp), `title`,
-`feeling` (имя значения: `satisfied`...), `content`.
+Las entradas están en la ruta `users/{uid}/entries/{id}` con los campos `email`, `date` (timestamp),
+`title`, `feeling` (nombre del valor: `satisfied`...) y `content`.
 
-## Первый запуск (коротко; подробно в разборах)
+## Primera ejecución (resumido)
 
     cd ~/Projects/Mobile/mobileModule04/diary_app
     flutter create --platforms=android --project-name diary_app .
@@ -33,13 +30,14 @@ ex00 (страница входа) и ex01 (профиль: список, соз
     PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule04/diary_app/android/app/src/main/AndroidManifest.xml
     tools/set_android_min_sdk.sh mobileModule04/diary_app/android/app/build.gradle.kts
     cd mobileModule04/diary_app
-    # облако: проект Firebase, вход Google и GitHub, база Firestore, правила, SHA-1 (04-ex00 раздел 6, 04-ex01 раздел 6)
+    # nube: proyecto de Firebase, inicio de sesión con Google y GitHub, base Firestore, reglas, SHA-1
     flutterfire configure
     flutter pub get && flutter analyze && flutter test
-    flutter run -d <устройство>
+    flutter run -d <dispositivo>
 
-Без `flutterfire configure` приложение запустится и покажет экран «Firebase is not configured».
-Тесты от облака не зависят: они идут на подделках сервисов.
+Sin `flutterfire configure` la aplicación arranca y muestra la pantalla «Firebase is not configured».
+Los tests no dependen de la nube: se ejecutan con dobles de los servicios.
 
-Всё написано **без запуска** (в среде подготовки нет Flutter, а pub.dev недоступен): настройку облака,
-вход и работу без сети нужно проверить на телефоне.
+Todo está escrito **sin haberlo ejecutado** (en el entorno de preparación no había Flutter y pub.dev
+no estaba accesible): la configuración de la nube, el inicio de sesión y el funcionamiento sin red
+hay que comprobarlos en un teléfono.
