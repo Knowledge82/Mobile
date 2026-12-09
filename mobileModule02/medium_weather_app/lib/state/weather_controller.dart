@@ -1,3 +1,7 @@
+// Los campos privados se inicializan en la lista de inicializadores (y no con `this._x`)
+// a propósito: los parámetros con nombre públicos (location, geocoding...) son los que usan los tests.
+// ignore_for_file: prefer_initializing_formals
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';

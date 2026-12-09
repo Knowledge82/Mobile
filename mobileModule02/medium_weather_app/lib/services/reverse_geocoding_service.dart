@@ -1,6 +1,5 @@
 import 'package:http/http.dart' as http;
 
-import '../failures.dart';
 import '../models/coordinates.dart';
 import '../models/place.dart';
 import 'http_json.dart';
