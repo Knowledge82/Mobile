@@ -152,7 +152,10 @@ void main() {
 
   test('null en lugar de la temperatura: ServerFailure', () async {
     final json = forecastJson();
-    (json['hourly'] as Map<String, dynamic>)['temperature_2m'] = List<Object?>.filled(48, null);
+    // Copia con tipo amplio: el literal original es Map<String, Object> y no admite nulls dentro.
+    final Map<String, dynamic> hourly = Map<String, dynamic>.from(json['hourly'] as Map);
+    hourly['temperature_2m'] = List<Object?>.filled(48, null);
+    json['hourly'] = hourly;
     final service = OpenMeteoWeatherService(
       MockClient((_) async => jsonResponse(json)),
     );
