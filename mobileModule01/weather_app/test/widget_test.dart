@@ -24,13 +24,13 @@ int selectedIndex(WidgetTester tester) =>
     DefaultTabController.of(tester.element(find.byType(TabBarView))).index;
 
 void main() {
-  group('модель', () {
-    test('label у SearchRequest', () {
+  group('modelo', () {
+    test('label de SearchRequest', () {
       expect(const TextSearch('Paris').label, 'Paris');
       expect(const GeolocationSearch().label, 'Geolocation');
     });
 
-    test('вкладки: три штуки, в нужном порядке и с нужными именами', () {
+    test('pestañas: son tres, en el orden correcto y con los nombres correctos', () {
       expect(WeatherTab.values.map((WeatherTab t) => t.title), [
         'Currently',
         'Today',
@@ -39,15 +39,15 @@ void main() {
     });
   });
 
-  group('ex00: нижняя панель', () {
-    testWidgets('на старте выбрана первая вкладка Currently', (tester) async {
+  group('ex00: barra inferior', () {
+    testWidgets('al empezar está seleccionada la primera pestaña, Currently', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
       expect(selectedIndex(tester), 0);
       expect(pageText('Currently'), findsOneWidget);
     });
 
-    testWidgets('в панели три вкладки с названиями и иконками', (tester) async {
+    testWidgets('en la barra hay tres pestañas con nombres e iconos', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
       expect(find.byType(Tab), findsNWidgets(3));
@@ -57,7 +57,7 @@ void main() {
       }
     });
 
-    testWidgets('нажатие на вкладку меняет страницу', (tester) async {
+    testWidgets('pulsar una pestaña cambia la página', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
       await tester.tap(barTab('Today'));
@@ -71,7 +71,7 @@ void main() {
       expect(pageText('Weekly'), findsOneWidget);
     });
 
-    testWidgets('свайп влево и вправо тоже меняет страницу', (tester) async {
+    testWidgets('deslizar a izquierda y derecha también cambia la página', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
       await tester.fling(find.byType(TabBarView), const Offset(-400, 0), 1000);
@@ -86,8 +86,8 @@ void main() {
     });
   });
 
-  group('ex01: верхняя панель', () {
-    testWidgets('введённый текст виден на всех вкладках', (tester) async {
+  group('ex01: barra superior', () {
+    testWidgets('el texto introducido se ve en todas las pestañas', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
       await tester.enterText(find.byType(TextField), 'Paris');
@@ -106,7 +106,7 @@ void main() {
       expect(pageText('Paris'), findsOneWidget);
     });
 
-    testWidgets('кнопка геолокации показывает Geolocation', (tester) async {
+    testWidgets('el botón de geolocalización muestra Geolocation', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
       await tester.tap(find.byIcon(Icons.my_location));
@@ -120,7 +120,7 @@ void main() {
       expect(pageText('Geolocation'), findsOneWidget);
     });
 
-    testWidgets('геолокация очищает поле, новый текст её заменяет', (
+    testWidgets('la geolocalización vacía el campo, un texto nuevo la sustituye', (
       tester,
     ) async {
       await tester.pumpWidget(const WeatherApp());
@@ -141,7 +141,7 @@ void main() {
       expect(pageText('Geolocation'), findsNothing);
     });
 
-    testWidgets('пустое и пробельное поле = ничего не искали', (tester) async {
+    testWidgets('un campo vacío o con solo espacios = no se buscó nada', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
       await tester.enterText(find.byType(TextField), 'Paris');
@@ -154,7 +154,7 @@ void main() {
       expect(pageText('Currently'), findsOneWidget);
     });
 
-    testWidgets('текст обрезается по краям', (tester) async {
+    testWidgets('el texto se recorta por los bordes', (tester) async {
       await tester.pumpWidget(const WeatherApp());
 
       await tester.enterText(find.byType(TextField), '  Paris  ');
@@ -163,14 +163,14 @@ void main() {
     });
   });
 
-  group('адаптивность: ни одного overflow', () {
+  group('adaptabilidad: ni un solo overflow', () {
     const Map<String, Size> sizes = {
-      'узкий телефон': Size(320, 480),
-      'телефон': Size(390, 844),
-      'телефон в ландшафте': Size(844, 390),
-      'низкий ландшафт': Size(640, 280),
-      'планшет': Size(1024, 768),
-      'широкий веб': Size(1600, 900),
+      'teléfono estrecho': Size(320, 480),
+      'teléfono': Size(390, 844),
+      'teléfono en horizontal': Size(844, 390),
+      'horizontal bajo': Size(640, 280),
+      'tableta': Size(1024, 768),
+      'web ancha': Size(1600, 900),
     };
 
     sizes.forEach((String name, Size size) {
@@ -188,7 +188,7 @@ void main() {
       });
     });
 
-    testWidgets('крупный шрифт и очень длинный текст', (tester) async {
+    testWidgets('fuente grande y un texto larguísimo', (tester) async {
       tester.view.physicalSize = const Size(360, 640);
       tester.view.devicePixelRatio = 1.0;
       tester.platformDispatcher.textScaleFactorTestValue = 2.0;

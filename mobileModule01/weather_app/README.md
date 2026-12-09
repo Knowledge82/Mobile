@@ -1,25 +1,24 @@
 # weather_app
 
-Погодное приложение (Piscine Mobile, модуль 01: «Structure and Logic»).
-Это один проект на два упражнения: ex00 (нижняя панель вкладок) и ex01
-(верхняя панель: поиск и геолокация). В репозитории лежит состояние после ex01.
+Aplicación del tiempo (Piscine Mobile, módulo 01: «Structure and Logic»).
+Es un solo proyecto para los dos ejercicios: ex00 (barra inferior de pestañas) y ex01
+(barra superior: búsqueda y geolocalización). El repositorio contiene el estado tras ex01.
 
-- Разбор по слоям: [docs/01-ex00.md](../../docs/01-ex00.md) и [docs/01-ex01.md](../../docs/01-ex01.md).
-- Платформенные папки (`android/` и т. д.) создаёт `flutter create`, подробности в разборе ex00, раздел 6.
+Las carpetas de plataforma (`android/`, etc.) las crea `flutter create`.
 
-## Файлы
+## Archivos
 
-| Файл | Что внутри |
+| Archivo | Qué contiene |
 |---|---|
-| `lib/main.dart` | `main`, `WeatherApp` (MaterialApp, тема) |
-| `lib/home_page.dart` | `HomePage`: состояние «что искали», каркас Scaffold, вкладки |
-| `lib/search_app_bar.dart` | `SearchAppBar`: поле поиска + кнопка геолокации |
-| `lib/tab_page.dart` | `TabPage`: содержимое вкладки |
-| `lib/weather_tab.dart` | `WeatherTab`: enum вкладок (название, иконка) |
-| `lib/search_request.dart` | `SearchRequest`: sealed-класс «текст или геолокация» |
-| `test/widget_test.dart` | виджет-тесты |
+| `lib/main.dart` | `main`, `WeatherApp` (MaterialApp, tema) |
+| `lib/home_page.dart` | `HomePage`: estado «qué se buscó», esqueleto Scaffold, pestañas |
+| `lib/search_app_bar.dart` | `SearchAppBar`: campo de búsqueda + botón de geolocalización |
+| `lib/tab_page.dart` | `TabPage`: contenido de una pestaña |
+| `lib/weather_tab.dart` | `WeatherTab`: enum de pestañas (nombre, icono) |
+| `lib/search_request.dart` | `SearchRequest`: clase sealed «texto o geolocalización» |
+| `test/widget_test.dart` | tests de widgets |
 
-## Запуск
+## Ejecución
 
     flutter pub get
     flutter analyze

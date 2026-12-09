@@ -1,39 +1,38 @@
 # calculator_app
 
-Калькулятор (Piscine Mobile, модуль 00, упражнение ex03 «It's Alive!»). Это интерфейс из
-[ex02](../ex02) с живой логикой: четыре операции, приоритеты (`1+2*3-5/2 = 4.5`), отрицательные и
-десятичные числа, `C` (удалить последний символ), `AC` (всё стереть). **Приложение не падает**:
-деление на ноль, оборванное выражение, огромные числа дают в поле результата `Error`, а не краш.
+Calculadora (Piscine Mobile, módulo 00, ejercicio ex03 «It's Alive!»). Es la interfaz de
+[ex02](../ex02) con lógica viva: cuatro operaciones, prioridades (`1+2*3-5/2 = 4.5`), números
+negativos y decimales, `C` (borrar el último carácter), `AC` (borrarlo todo). **La aplicación no se
+cae**: la división por cero, una expresión cortada o números enormes dan `Error` en el campo del
+resultado, y no un fallo.
 
-Разбор по шагам, теория, решения, симуляции и проверки: [docs/00-ex03.md](../../docs/00-ex03.md).
-
-## Как это устроено
+## Cómo está organizado
 
     lib/
-      main.dart                      интерфейс (почти как в ex02) + один обработчик нажатий
-      logic/                         чистый Dart, без Flutter: тестируется без экрана
-        expression_evaluator.dart      строка "1+2*3-5/2" -> число (свой разбор, приоритеты)
-        calculator_input.dart          что делает КАЖДАЯ кнопка с выражением (правила ввода)
+      main.dart                      interfaz (casi como en ex02) + un único manejador de pulsaciones
+      logic/                         Dart puro, sin Flutter: se prueba sin pantalla
+        expression_evaluator.dart      cadena "1+2*3-5/2" -> número (análisis propio, prioridades)
+        calculator_input.dart          qué hace CADA botón con la expresión (reglas de entrada)
     test/
-      expression_evaluator_test.dart   вычислитель: примеры, ошибки, огромные числа
-      calculator_input_test.dart       правила ввода + случайные 20 000 нажатий (инварианты)
-      widget_test.dart                 экран: состав, вывод в консоль, сценарии, размеры экрана
+      expression_evaluator_test.dart   evaluador: ejemplos, errores, números enormes
+      calculator_input_test.dart       reglas de entrada + 20 000 pulsaciones aleatorias (invariantes)
+      widget_test.dart                 pantalla: composición, salida por consola, escenarios, tamaños de pantalla
 
-Внешних пакетов нет (сабж разрешает `math_expressions` «или аналогичную», мы считаем сами:
-причины в разборе, решение 1).
+No hay paquetes externos (el enunciado permite `math_expressions` «o similar», pero calculamos nosotros).
 
-## Первый запуск
+## Primera ejecución
 
     cd ~/Projects/Mobile/mobileModule00/calculator_app
     flutter create --platforms=android,web --project-name calculator_app .
     flutter pub get
     flutter analyze
     flutter test
-    flutter run -d <устройство>
+    flutter run -d <dispositivo>
 
-`flutter create .` в непустой папке достраивает только отсутствующее (`android/`, `web/`, `.metadata`),
-код и `pubspec.yaml` не трогает. Проект в этой папке **ни разу не запускался** (в среде подготовки нет
-Flutter): логику я сверила на копии на Python, остальное проверит первый `flutter test`.
+`flutter create .` en una carpeta no vacía solo completa lo que falta (`android/`, `web/`, `.metadata`)
+y no toca el código ni `pubspec.yaml`. El proyecto de esta carpeta **no se ha ejecutado nunca** (en el
+entorno de preparación no había Flutter): la lógica se contrastó con una copia en Python, y el resto
+lo comprobará el primer `flutter test`.
 
-Место на диске кончается быстро (сборка Android около 1 ГБ на проект): после работы
-`tools/clean_builds.sh` из корня репозитория.
+El espacio en disco se acaba rápido (una compilación de Android ocupa cerca de 1 GB por proyecto):
+tras trabajar, ejecuta `tools/clean_builds.sh` desde la raíz del repositorio.

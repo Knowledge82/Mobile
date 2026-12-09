@@ -30,7 +30,7 @@ void _setScreen(WidgetTester tester, Size size) {
   addTearDown(tester.view.resetDevicePixelRatio);
 }
 
-// Нажимает кнопки по очереди. Ключ 'AC' это одна кнопка, остальные по символу.
+// Pulsa los botones uno a uno. La clave 'AC' es un solo botón, las demás van por carácter.
 Future<void> _tapKeys(WidgetTester tester, String keys) async {
   for (final Match m in RegExp('AC|.').allMatches(keys)) {
     await tester.tap(find.widgetWithText(FilledButton, m.group(0)!));
@@ -38,7 +38,7 @@ Future<void> _tapKeys(WidgetTester tester, String keys) async {
   }
 }
 
-// Текст поля: 0 это выражение (верхнее), 1 это результат (нижнее).
+// Texto del campo: 0 es la expresión (la de arriba), 1 es el resultado (el de abajo).
 String _text(WidgetTester tester, int index) {
   final List<TextField> fields = tester
       .widgetList<TextField>(find.byType(TextField))
@@ -91,7 +91,7 @@ void main() {
 
       await _tapKeys(tester, '59-89+-20/6');
       expect(_text(tester, 0), '59-89+-20/6');
-      expect(_text(tester, 1), '0'); // результат считается только по "="
+      expect(_text(tester, 1), '0'); // el resultado se calcula solo con "="
 
       await _tapKeys(tester, '=');
       expect(_text(tester, 1), '-33.333333333333336');
@@ -119,7 +119,7 @@ void main() {
 
       await _tapKeys(tester, 'C');
       expect(_text(tester, 0), '12*');
-      expect(_text(tester, 1), '36'); // C результат не трогает
+      expect(_text(tester, 1), '36'); // C no toca el resultado
 
       await _tapKeys(tester, 'AC');
       expect(_text(tester, 0), '0');
@@ -168,10 +168,10 @@ void main() {
   });
 
   for (final Size size in const <Size>[
-    Size(320, 480), // маленький телефон, портрет
-    Size(400, 800), // обычный телефон, портрет
-    Size(800, 360), // телефон, ландшафт
-    Size(1280, 800), // планшет или окно браузера
+    Size(320, 480), // teléfono pequeño, vertical
+    Size(400, 800), // teléfono normal, vertical
+    Size(800, 360), // teléfono, horizontal
+    Size(1280, 800), // tableta o ventana del navegador
   ]) {
     testWidgets('no layout errors at ${size.width}x${size.height}', (
       WidgetTester tester,

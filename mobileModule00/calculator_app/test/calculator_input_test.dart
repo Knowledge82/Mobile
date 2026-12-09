@@ -3,11 +3,11 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:calculator_app/logic/calculator_input.dart';
 
-// "59-89" -> ['5', '9', '-', '8', '9']; "AC" считается одной кнопкой
+// "59-89" -> ['5', '9', '-', '8', '9']; "AC" cuenta como un solo botón
 List<String> _keys(String text) =>
     RegExp('AC|.').allMatches(text).map((Match m) => m.group(0)!).toList();
 
-// Нажимает кнопки по очереди, начиная с чистого состояния (или с [from])
+// Pulsa los botones uno a uno, partiendo del estado limpio (o de [from])
 CalcState run(String keys, {CalcState from = const CalcState()}) {
   CalcState state = from;
   for (final String key in _keys(keys)) {
@@ -17,240 +17,240 @@ CalcState run(String keys, {CalcState from = const CalcState()}) {
 }
 
 void main() {
-  group('начальное состояние', () {
-    test('в обоих полях 0', () {
+  group('estado inicial', () {
+    test('en los dos campos hay 0', () {
       const CalcState s = CalcState();
       expect(s.expression, '0');
       expect(s.result, '0');
     });
   });
 
-  group('ввод цифр', () {
-    test('первая цифра заменяет начальный 0', () {
+  group('entrada de dígitos', () {
+    test('el primer dígito sustituye el 0 inicial', () {
       expect(run('7').expression, '7');
     });
-    test('цифры дописываются', () {
+    test('los dígitos se van añadiendo', () {
       expect(run('123').expression, '123');
     });
-    test('0 на начальном 0 остаётся одним 0', () {
+    test('0 sobre el 0 inicial sigue siendo un solo 0', () {
       expect(run('0').expression, '0');
       expect(run('000').expression, '0');
     });
-    test('ведущие нули не копятся', () {
+    test('los ceros a la izquierda no se acumulan', () {
       expect(run('000123').expression, '123');
       expect(run('5+007').expression, '5+7');
     });
-    test('нули после точки сохраняются', () {
+    test('los ceros tras el punto se conservan', () {
       expect(run('0.05').expression, '0.05');
       expect(run('5+0.07').expression, '5+0.07');
     });
-    test('ноль внутри числа не трогаем', () {
+    test('un cero dentro del número no se toca', () {
       expect(run('105').expression, '105');
     });
   });
 
-  group('десятичная точка', () {
-    test('после начального 0 даёт "0."', () {
+  group('punto decimal', () {
+    test('tras el 0 inicial da "0."', () {
       expect(run('.').expression, '0.');
     });
-    test('одна точка в числе, лишние игнорируются', () {
+    test('un solo punto por número, los sobrantes se ignoran', () {
       expect(run('1..2').expression, '1.2');
       expect(run('1.2.3').expression, '1.23');
       expect(run('0.0.0').expression, '0.00');
     });
-    test('после оператора вставляется "0."', () {
+    test('tras un operador se inserta "0."', () {
       expect(run('5+.5').expression, '5+0.5');
       expect(run('5-.').expression, '5-0.');
     });
-    test('в новом числе точка снова разрешена', () {
+    test('en un número nuevo el punto vuelve a estar permitido', () {
       expect(run('1.5+2.5').expression, '1.5+2.5');
     });
-    test('точка в конце считается как целое', () {
+    test('un punto al final cuenta como entero', () {
       final CalcState s = run('5.=');
       expect(s.expression, '5.');
       expect(s.result, '5');
     });
   });
 
-  group('операторы', () {
-    test('оператор после числа дописывается', () {
+  group('operadores', () {
+    test('un operador tras un número se añade', () {
       expect(run('5+').expression, '5+');
       expect(run('5*3').expression, '5*3');
     });
-    test('на начальном 0 плюс, умножение и деление работают с нулём', () {
+    test('sobre el 0 inicial, más, multiplicación y división funcionan con el cero', () {
       expect(run('+5').expression, '0+5');
       expect(run('*5').expression, '0*5');
       expect(run('/5').expression, '0/5');
     });
-    test('минус в начале начинает отрицательное число', () {
+    test('un menos al principio empieza un número negativo', () {
       expect(run('-5').expression, '-5');
     });
-    test('второй минус в начале игнорируется', () {
+    test('un segundo menos al principio se ignora', () {
       expect(run('--5').expression, '-5');
     });
-    test('минус после оператора это знак числа', () {
+    test('un menos tras un operador es el signo del número', () {
       expect(run('5*-3').expression, '5*-3');
       expect(run('5+-3').expression, '5+-3');
       expect(run('5/-3').expression, '5/-3');
       expect(run('5--3').expression, '5--3');
     });
-    test('третий минус подряд игнорируется', () {
+    test('un tercer menos seguido se ignora', () {
       expect(run('5---').expression, '5--');
     });
-    test('после знака числа оператор игнорируется', () {
+    test('tras el signo del número un operador se ignora', () {
       expect(run('5*-+').expression, '5*-');
       expect(run('5*-*').expression, '5*-');
     });
-    test('оператор заменяет предыдущий', () {
+    test('un operador sustituye al anterior', () {
       expect(run('5+*').expression, '5*');
       expect(run('5*/').expression, '5/');
       expect(run('5-+').expression, '5+');
     });
   });
 
-  group('C: удалить последний символ', () {
-    test('удаляет по одному символу', () {
+  group('C: borrar el último carácter', () {
+    test('borra de carácter en carácter', () {
       expect(run('123C').expression, '12');
       expect(run('12*3C').expression, '12*');
     });
-    test('последний символ превращается в 0', () {
+    test('el último carácter se convierte en 0', () {
       expect(run('1C').expression, '0');
       expect(run('-C').expression, '0');
     });
-    test('на пустом (начальном) выражении ничего не ломает', () {
+    test('sobre una expresión vacía (inicial) no rompe nada', () {
       expect(run('C').expression, '0');
       expect(run('CCC').expression, '0');
     });
-    test('результат C не трогает', () {
+    test('C no toca el resultado', () {
       final CalcState s = run('12*3=C');
       expect(s.expression, '12*');
       expect(s.result, '36');
     });
   });
 
-  group('AC: сбросить всё', () {
-    test('очищает выражение и результат', () {
+  group('AC: restablecerlo todo', () {
+    test('limpia la expresión y el resultado', () {
       expect(run('12*3=AC'), const CalcState());
     });
-    test('на пустом выражении ничего не ломает', () {
+    test('sobre una expresión vacía no rompe nada', () {
       expect(run('AC'), const CalcState());
       expect(run('ACAC'), const CalcState());
     });
-    test('после ошибки возвращает в рабочее состояние', () {
+    test('tras un error devuelve al estado de trabajo', () {
       expect(run('1/0=AC'), const CalcState());
     });
   });
 
-  group('= : результат', () {
-    test('пример из сабжа: приоритеты', () {
+  group('= : resultado', () {
+    test('ejemplo del enunciado: prioridades', () {
       final CalcState s = run('1+2*3-5/2=');
       expect(s.expression, '1+2*3-5/2');
       expect(s.result, '4.5');
     });
-    test('пример с картинки сабжа', () {
+    test('ejemplo de la imagen del enunciado', () {
       final CalcState s = run('59-89+-20/6=');
       expect(s.expression, '59-89+-20/6');
       expect(s.result, '-33.333333333333336');
     });
-    test('целый результат без ".0"', () {
+    test('un resultado entero sin ".0"', () {
       expect(run('6/3=').result, '2');
       expect(run('1.5*2=').result, '3');
       expect(run('0*5=').result, '0');
     });
-    test('дробный результат', () {
+    test('un resultado fraccionario', () {
       expect(run('7/2=').result, '3.5');
     });
-    test('отрицательные числа', () {
+    test('números negativos', () {
       expect(run('-5=').result, '-5');
       expect(run('5--3=').result, '8');
       expect(run('5*-3=').result, '-15');
       expect(run('3-5=').result, '-2');
     });
-    test('= два раза подряд даёт тот же результат', () {
+    test('= dos veces seguidas da el mismo resultado', () {
       final CalcState once = run('2+3=');
       expect(run('=', from: once), once);
     });
-    test('= на начальном выражении', () {
+    test('= sobre la expresión inicial', () {
       expect(run('='), const CalcState());
       expect(run('=='), const CalcState());
     });
-    test('после = можно продолжать вводить выражение', () {
+    test('tras = se puede seguir escribiendo la expresión', () {
       final CalcState s = run('2+3=*4=');
       expect(s.expression, '2+3*4');
       expect(s.result, '14');
     });
   });
 
-  group('матрица «никогда не падает» (из docs/00-ex03.md, раздел 6)', () {
-    test('деление на ноль, 0/0, бесконечность: Error', () {
+  group('matriz «nunca se cae» (de docs/00-ex03.md, sección 6)', () {
+    test('división por cero, 0/0, infinito: Error', () {
       expect(run('1/0=').result, errorText);
       expect(run('0/0=').result, errorText);
       expect(run('5/0*3=').result, errorText);
     });
-    test('Error не ломает дальнейшую работу', () {
+    test('Error no estropea el trabajo posterior', () {
       final CalcState s = run('1/0=');
       expect(run('AC2+2=', from: s).result, '4');
-      // и без AC: поле результата просто перезаписывается следующим "="
+      // y sin AC: el campo del resultado simplemente se sobrescribe con el siguiente "="
       expect(run('C=', from: s).result, '1');
     });
-    test('оборванное выражение считается без хвостового оператора', () {
+    test('una expresión cortada se calcula sin el operador final', () {
       expect(run('5+=').result, '5');
       expect(run('5*=').result, '5');
       expect(run('5-=').result, '5');
       expect(run('5*-=').result, '5');
       expect(run('-=').result, '0');
     });
-    test('выражение, начатое с оператора', () {
+    test('una expresión que empieza por un operador', () {
       expect(run('*5=').result, '0');
       expect(run('/5=').result, '0');
       expect(run('+5=').result, '5');
       expect(run('-5=').result, '-5');
     });
-    test('ввод мусора ограничен правилами', () {
+    test('la entrada de basura está limitada por las reglas', () {
       expect(run('..').expression, '0.');
       expect(run('1..2').expression, '1.2');
     });
-    test('точка в конце и =', () {
+    test('punto al final y =', () {
       expect(run('5.=').result, '5');
     });
-    test('C и AC на пустом выражении', () {
+    test('C y AC sobre una expresión vacía', () {
       expect(run('C').expression, '0');
       expect(run('AC'), const CalcState());
     });
-    test('очень большие числа не ломают приложение', () {
+    test('los números muy grandes no rompen la aplicación', () {
       final CalcState s = run('9999999999999999999*9999999999999=');
       expect(s.result, isNot(errorText));
       expect(double.tryParse(s.result), isNotNull);
     });
-    test('длинное выражение в пределах предела считается', () {
-      // 20 девяток * 20 девяток: около 1e40, конечное число
+    test('una expresión larga dentro del límite se calcula', () {
+      // 20 nueves * 20 nueves: unos 1e40, un número finito
       final CalcState s = run('${'9' * 20}*${'9' * 20}=');
       expect(s.result, isNot(errorText));
       expect(double.tryParse(s.result), isNotNull);
     });
-    test('очень длинный ввод ограничен', () {
+    test('una entrada muy larga está limitada', () {
       final CalcState digits = run('1' * 500);
       expect(digits.expression.length, maxExpressionLength);
       final CalcState mixed = run('1+' * 500);
       expect(mixed.expression.length, lessThanOrEqualTo(maxExpressionLength));
     });
-    test('после предела C снова разрешает ввод', () {
+    test('tras el límite, C vuelve a permitir la entrada', () {
       final CalcState full = run('1' * 500);
       expect(run('C', from: full).expression.length, maxExpressionLength - 1);
       expect(run('C2', from: full).expression.endsWith('2'), isTrue);
     });
-    test('ведущие нули', () {
+    test('ceros a la izquierda', () {
       expect(run('000123').expression, '123');
       expect(run('0.0.0').expression, '0.00');
     });
-    test('неизвестная кнопка ничего не меняет', () {
+    test('un botón desconocido no cambia nada', () {
       const CalcState s = CalcState(expression: '5+', result: '7');
       expect(pressKey(s, 'x'), s);
       expect(pressKey(s, ''), s);
       expect(pressKey(s, '12'), s);
     });
 
-    test('пустое выражение (не должно возникать) не роняет ввод', () {
+    test('una expresión vacía (no debería darse) no tumba la entrada', () {
       const CalcState empty = CalcState(expression: '', result: '0');
       for (final String key in const <String>[
         '0',
@@ -271,8 +271,8 @@ void main() {
     });
   });
 
-  group('calculate и formatNumber', () {
-    test('calculate не бросает исключений', () {
+  group('calculate y formatNumber', () {
+    test('calculate no lanza excepciones', () {
       for (final String e in [
         '',
         '+',
@@ -286,7 +286,7 @@ void main() {
         expect(() => calculate(e), returnsNormally);
       }
     });
-    test('calculate: пустое после очистки хвоста даёт 0', () {
+    test('calculate: lo que queda vacío tras limpiar la cola da 0', () {
       expect(calculate(''), '0');
       expect(calculate('-'), '0');
       expect(calculate('+*'), '0');
@@ -302,7 +302,7 @@ void main() {
   });
 
   group('CalcState', () {
-    test('равенство по значению', () {
+    test('igualdad por valor', () {
       expect(
         const CalcState(expression: '1', result: '2'),
         const CalcState(expression: '1', result: '2'),
@@ -316,7 +316,7 @@ void main() {
         const CalcState(expression: '1', result: '2').hashCode,
       );
     });
-    test('toString читается', () {
+    test('toString se lee bien', () {
       expect(
         const CalcState().toString(),
         'CalcState(expression: 0, result: 0)',
@@ -324,9 +324,9 @@ void main() {
     });
   });
 
-  group('случайные нажатия (fuzz): инварианты всегда верны', () {
-    // Одно и то же зерно: тест воспроизводим. 20 000 нажатий случайных кнопок.
-    test('ни исключений, ни нарушения правил ввода', () {
+  group('pulsaciones aleatorias (fuzz): los invariantes siempre se cumplen', () {
+    // La misma semilla: el test es reproducible. 20 000 pulsaciones de botones aleatorios.
+    test('ni excepciones, ni violación de las reglas de entrada', () {
       final Random random = Random(42);
       const List<String> keys = [
         '0',
@@ -352,23 +352,23 @@ void main() {
 
       for (int i = 0; i < 20000; i++) {
         final String key = keys[random.nextInt(keys.length)];
-        state = pressKey(state, key); // не должно бросать
+        state = pressKey(state, key); // no debe lanzar
 
         final String e = state.expression;
-        final String why = 'после $i нажатий, последняя кнопка "$key": $state';
+        final String why = 'tras $i pulsaciones, último botón "$key": $state';
 
         expect(e, isNotEmpty, reason: why);
         expect(e.length, lessThanOrEqualTo(maxExpressionLength), reason: why);
         expect(RegExp(r'^[0-9+\-*/.]+$').hasMatch(e), isTrue, reason: why);
-        // не больше одной точки в числе
+        // no más de un punto por número
         expect(RegExp(r'\.[0-9]*\.').hasMatch(e), isFalse, reason: why);
-        // число не начинается с точки
+        // el número no empieza por punto
         expect(RegExp(r'(^|[+\-*/])\.').hasMatch(e), isFalse, reason: why);
-        // нет ведущих нулей вида 007
+        // no hay ceros a la izquierda del tipo 007
         expect(RegExp(r'(^|[+\-*/])0[0-9]').hasMatch(e), isFalse, reason: why);
-        // после оператора нельзя + * / (только минус как знак числа)
+        // tras un operador no puede ir + * / (solo el menos como signo del número)
         expect(RegExp(r'[+\-*/][+*/]').hasMatch(e), isFalse, reason: why);
-        // не больше двух минусов подряд и не "--" в самом начале
+        // no más de dos menos seguidos y no "--" al principio
         expect(e.contains('---'), isFalse, reason: why);
         expect(e.startsWith('--'), isFalse, reason: why);
 
