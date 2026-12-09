@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-// «Стекло»: полупрозрачная тёмная плашка. Через неё виден фон (мы его видим и
-// понимаем, где находимся), а текст на ней читается на любой картинке:
-// темнее фон под текстом = выше контраст.
+// «Cristal»: placa oscura semitransparente. A través de ella se ve el fondo (lo vemos y
+// entendemos dónde estamos), y el texto sobre ella se lee sobre cualquier imagen:
+// fondo más oscuro bajo el texto = más contraste.
 //
-// Цвет 0x66 = 40% непрозрачности чёрного (0x66 / 0xFF).
+// Color 0x66 = 40% de opacidad del negro (0x66 / 0xFF).
 const Color glassColor = Color(0x66000000);
 
 class GlassCard extends StatelessWidget {
@@ -29,7 +29,7 @@ class GlassCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: glassColor,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: const Color(0x33FFFFFF)), // тонкая светлая кромка
+        border: Border.all(color: const Color(0x33FFFFFF)), // borde fino y claro
       ),
       child: child,
     );

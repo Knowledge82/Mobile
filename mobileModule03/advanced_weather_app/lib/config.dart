@@ -1,7 +1,7 @@
-// Числа, которые определяют поведение приложения и которые удобно менять в одном месте.
+// Números que determinan el comportamiento de la app y que conviene cambiar en un solo sitio.
 
-// Сколько подсказок показываем одновременно (требование сабжа: не больше 5).
-// Ограничение стоит в двух местах: контроллер просит у геокодера не больше
-// этого числа и обрезает ответ, а виджет списка ещё раз берёт take() как
-// последний рубеж.
+// Cuántas sugerencias mostramos a la vez (requisito del enunciado: no más de 5).
+// La limitación está en dos sitios: el controlador pide al geocodificador no más de
+// ese número y recorta la respuesta, y el widget de la lista aplica otra vez take() como
+// última barrera.
 const int maxSuggestions = 5;

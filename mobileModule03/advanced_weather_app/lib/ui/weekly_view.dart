@@ -8,23 +8,23 @@ import 'line_chart.dart';
 import 'location_header.dart';
 import 'weather_icon.dart';
 
-// Вкладка Weekly: место, график из двух кривых (минимум и максимум по дням)
-// и список по дням недели.
+// Pestaña Weekly: lugar, gráfico de dos curvas (mínimo y máximo por días)
+// y lista por días de la semana.
 class WeeklyView extends StatelessWidget {
   const WeeklyView({super.key, required this.report});
 
   final WeatherReport report;
 
-  static const Color _maxColor = Color(0xFFFF9F5A); // тёплая: максимум
-  static const Color _minColor = Color(0xFF7CC4FF); // холодная: минимум
+  static const Color _maxColor = Color(0xFFFF9F5A); // cálida: máximo
+  static const Color _minColor = Color(0xFF7CC4FF); // fría: mínimo
 
   @override
   Widget build(BuildContext context) {
     final List<DailyWeather> days = report.daily;
 
     return ChartListPage(
-      // Шапка тоже на «стекле»: без него светлый текст на ярком участке фона
-      // (у горизонта) читается плохо (контраст около 3:1 вместо 7:1).
+      // La cabecera también va sobre «cristal»: sin él, el texto claro en una zona brillante del fondo
+      // (junto al horizonte) se lee mal (contraste de unos 3:1 en lugar de 7:1).
       header: GlassCard(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         radius: 16,

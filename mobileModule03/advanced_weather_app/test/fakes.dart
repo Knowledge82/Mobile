@@ -1,4 +1,4 @@
-// Подделки сервисов для тестов: без сети, без GPS, мгновенные и управляемые.
+// Dobles de prueba (fakes) de los servicios: sin red, sin GPS, instantáneos y controlables.
 
 import 'package:advanced_weather_app/failures.dart';
 import 'package:advanced_weather_app/models/coordinates.dart';
@@ -33,7 +33,7 @@ const Place barcelona = Place(
 
 const Coordinates deviceCoordinates = Coordinates(41.3874, 2.1686);
 
-// result: либо Coordinates, либо WeatherFailure (его подделка выбросит).
+// result: o bien Coordinates, o bien WeatherFailure (el doble lo lanzará).
 class FakeLocationService implements LocationService {
   FakeLocationService([this.result = deviceCoordinates]);
 
@@ -72,7 +72,7 @@ class FakeGeocodingService implements GeocodingService {
 class FakeReverseGeocodingService implements ReverseGeocodingService {
   FakeReverseGeocodingService([this.result = barcelona]);
 
-  // Place или WeatherFailure.
+  // Place o WeatherFailure.
   Object result;
 
   @override
@@ -87,8 +87,8 @@ class FakeWeatherService implements WeatherService {
   WeatherFailure? failure;
   final List<Place> requested = [];
 
-  // Если задан, подделка отдаёт ЭТОТ отчёт вместо sampleReport (для особых случаев:
-  // ночь, пустой список часов и т. п.).
+  // Si se indica, el doble devuelve ESTE informe en lugar de sampleReport (para casos especiales:
+  // noche, lista de horas vacía, etc.).
   WeatherReport Function(Place place)? reportBuilder;
 
   @override
@@ -100,8 +100,8 @@ class FakeWeatherService implements WeatherService {
   }
 }
 
-// Правдоподобный отчёт: 24 часа, 7 дней, температура зависит от номера часа/дня,
-// чтобы строки в списках отличались друг от друга.
+// Informe verosímil: 24 horas, 7 días, la temperatura depende del número de hora/día,
+// para que las filas de las listas se distingan entre sí.
 WeatherReport sampleReport(Place place) => WeatherReport(
   place: place,
   current: const CurrentWeather(temperature: 12.3, weatherCode: 2, windSpeed: 10.5),
@@ -126,7 +126,7 @@ WeatherReport sampleReport(Place place) => WeatherReport(
   ],
 );
 
-// Набор подделок и контроллер на них, одной строкой.
+// Conjunto de dobles y un controlador sobre ellos, en una sola línea.
 class Rig {
   Rig({
     Duration debounce = const Duration(milliseconds: 300),
@@ -150,8 +150,8 @@ class Rig {
   late final WeatherController controller;
 }
 
-// Геокодер, который игнорирует count и всегда возвращает ВСЁ, что есть:
-// проверяет, что приложение само не покажет больше пяти подсказок.
+// Geocodificador que ignora count y siempre devuelve TODO lo que hay:
+// comprueba que la propia app no muestra más de cinco sugerencias.
 class GreedyGeocodingService implements GeocodingService {
   GreedyGeocodingService(this.database);
 
@@ -161,7 +161,7 @@ class GreedyGeocodingService implements GeocodingService {
   Future<List<Place>> search(String query, {int count = 5}) async => database;
 }
 
-// Много городов для проверки «не больше пяти подсказок».
+// Muchas ciudades para comprobar «no más de cinco sugerencias».
 final List<Place> springfields = [
   for (int i = 1; i <= 8; i++)
     Place(

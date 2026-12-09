@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
-// Верхняя панель: поле поиска + кнопка геолокации.
+// Barra superior: campo de búsqueda + botón de geolocalización.
 //
-// Поле поиска белое и яркое: на любом фоне это самый заметный элемент экрана.
-// Подсказка внутри («Search for a city...») прямо говорит, ЧТО здесь ищут,
-// а кнопка геолокации залита цветом и подписана в подсказке (tooltip).
+// El campo de búsqueda es blanco y vivo: sobre cualquier fondo es el elemento más visible de la pantalla.
+// La pista dentro («Search for a city...») dice directamente QUÉ se busca aquí,
+// y el botón de geolocalización está relleno de color y tiene su descripción (tooltip).
 //
-// Состояния у панели нет: контроллер поля принадлежит HomePage (чтобы выбор
-// подсказки мог вписать город в поле), всё остальное приходит параметрами.
+// La barra no tiene estado: el controlador del campo pertenece a HomePage (para que elegir
+// una sugerencia pueda escribir la ciudad en el campo); todo lo demás llega por parámetros.
 class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   const SearchAppBar({
     super.key,
@@ -18,8 +18,8 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   final TextEditingController controller;
-  final ValueChanged<String> onTextChanged; // каждый символ: для подсказок
-  final ValueChanged<String> onSubmitted; // «ввод»/«поиск» на клавиатуре
+  final ValueChanged<String> onTextChanged; // cada carácter: para las sugerencias
+  final ValueChanged<String> onSubmitted; // «intro»/«buscar» del teclado
   final VoidCallback onGeolocation;
 
   static const double _height = 68;
@@ -27,19 +27,19 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(_height);
 
-  // Поле не растягиваем на всю ширину в широком окне.
+  // No estiramos el campo a todo el ancho en una ventana ancha.
   static const double _maxFieldWidth = 760;
 
   void _clear() {
-    controller.clear(); // программная очистка onChanged не вызывает...
-    onTextChanged(''); // ...поэтому сообщаем сами: подсказки должны исчезнуть
+    controller.clear(); // borrar desde código no llama a onChanged...
+    onTextChanged(''); // ...así que avisamos nosotros: las sugerencias deben desaparecer
   }
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
       toolbarHeight: _height,
-      backgroundColor: Colors.transparent, // фон приложения виден сквозь панель
+      backgroundColor: Colors.transparent, // el fondo de la app se ve a través de la barra
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
       titleSpacing: 16,
@@ -52,14 +52,14 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
             onChanged: onTextChanged,
             onSubmitted: onSubmitted,
             textInputAction: TextInputAction.search,
-            style: const TextStyle(color: Color(0xDE000000)), // чёрный 87% на белом
+            style: const TextStyle(color: Color(0xDE000000)), // negro al 87% sobre blanco
             cursorColor: const Color(0xFF1565C0),
             decoration: InputDecoration(
               hintText: 'Search for a city...',
               hintStyle: const TextStyle(color: Color(0x99000000)),
               prefixIcon: const Icon(Icons.search, color: Color(0x99000000)),
-              // Крестик показываем только когда есть что стирать. Подписываемся
-              // на сам контроллер: ему не нужен setState и целая перерисовка.
+              // La cruz solo se muestra cuando hay algo que borrar. Nos suscribimos
+              // al propio controlador: no necesita setState ni un redibujado completo.
               suffixIcon: ValueListenableBuilder<TextEditingValue>(
                 valueListenable: controller,
                 builder: (BuildContext context, TextEditingValue value, Widget? child) {
@@ -72,7 +72,7 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
                 },
               ),
               filled: true,
-              fillColor: const Color(0xF2FFFFFF), // белый 95%
+              fillColor: const Color(0xF2FFFFFF), // blanco al 95%
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(28),

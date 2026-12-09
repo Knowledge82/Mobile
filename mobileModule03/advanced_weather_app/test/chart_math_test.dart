@@ -1,40 +1,40 @@
-// Арифметика графика: чистые функции, проверяются без экрана.
+// Aritmética del gráfico: funciones puras, se comprueban sin pantalla.
 //
-// ВАЖНО: тесты не запускались (см. docs/03-ex03.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/03-ex03.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:advanced_weather_app/ui/chart_math.dart';
 
 void main() {
   group('niceTicks', () {
-    test('шаг 2 для диапазона 3..11', () {
+    test('paso 2 para el rango 3..11', () {
       expect(niceTicks(3, 11), [2, 4, 6, 8, 10, 12]);
     });
 
-    test('границы округляются наружу, нули в середине', () {
+    test('los límites se redondean hacia fuera, ceros en medio', () {
       expect(niceTicks(-3.2, 14.8), [-5, 0, 5, 10, 15]);
     });
 
-    test('большой диапазон: шаг 20', () {
+    test('rango grande: paso 20', () {
       expect(niceTicks(0, 100), [0, 20, 40, 60, 80, 100]);
     });
 
-    test('все значения равны: окно ±1, без деления на ноль', () {
+    test('todos los valores iguales: ventana ±1, sin dividir entre cero', () {
       expect(niceTicks(5, 5), [4, 4.5, 5, 5.5, 6]);
     });
 
-    test('перепутанные границы работают как обычные', () {
+    test('límites al revés funcionan como los normales', () {
       expect(niceTicks(11, 3), niceTicks(3, 11));
     });
 
-    test('мелкие дробные значения: без «хвостов» вида 0.30000000000000004', () {
+    test('valores fraccionarios pequeños: sin «colas» como 0.30000000000000004', () {
       final List<double> ticks = niceTicks(0.0, 0.7);
       for (final double t in ticks) {
         expect(t.toString().length, lessThan(8), reason: '$t');
       }
     });
 
-    test('свойство: ось всегда накрывает данные и шаг везде одинаковый', () {
+    test('propiedad: el eje siempre cubre los datos y el paso es igual en todas partes', () {
       const List<(double, double)> ranges = [
         (-12.4, -3.1),
         (0, 0.4),
@@ -56,39 +56,39 @@ void main() {
   });
 
   group('labelIndices', () {
-    test('24 часа на 6 мест: каждая четвёртая', () {
+    test('24 horas en 6 huecos: una de cada cuatro', () {
       expect(labelIndices(24, 6), [0, 4, 8, 12, 16, 20]);
     });
 
-    test('всё помещается: все подписи', () {
+    test('todo cabe: todas las etiquetas', () {
       expect(labelIndices(7, 7), [0, 1, 2, 3, 4, 5, 6]);
       expect(labelIndices(7, 20), [0, 1, 2, 3, 4, 5, 6]);
     });
 
-    test('не помещается: через одну/две', () {
+    test('no cabe: saltando una o dos', () {
       expect(labelIndices(7, 4), [0, 2, 4, 6]);
       expect(labelIndices(7, 3), [0, 3, 6]);
     });
 
-    test('граничные случаи: пусто и нет места', () {
+    test('casos límite: vacío y sin espacio', () {
       expect(labelIndices(0, 5), isEmpty);
       expect(labelIndices(5, 0), [0]);
     });
   });
 
-  group('координаты', () {
-    test('xAt: крайние точки на краях, одна точка посередине', () {
+  group('coordenadas', () {
+    test('xAt: los puntos extremos en los bordes, un solo punto en el centro', () {
       expect(xAt(0, 5, 40, 200), 40);
       expect(xAt(4, 5, 40, 200), 240);
       expect(xAt(2, 5, 40, 200), 140);
       expect(xAt(0, 1, 40, 200), 140);
     });
 
-    test('yAt: большее значение выше (меньше Y), экран растёт вниз', () {
-      expect(yAt(10, 0, 10, 10, 100), 10); // максимум на верхней границе
-      expect(yAt(0, 0, 10, 10, 100), 110); // минимум на нижней
+    test('yAt: un valor mayor queda más arriba (menor Y), la pantalla crece hacia abajo', () {
+      expect(yAt(10, 0, 10, 10, 100), 10); // máximo en el límite superior
+      expect(yAt(0, 0, 10, 10, 100), 110); // mínimo en el inferior
       expect(yAt(5, 0, 10, 10, 100), 60);
-      expect(yAt(7, 7, 7, 10, 100), 60); // нулевой диапазон: посередине
+      expect(yAt(7, 7, 7, 10, 100), 60); // rango cero: en el medio
     });
   });
 }

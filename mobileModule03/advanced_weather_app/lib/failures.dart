@@ -1,20 +1,20 @@
-// Всё, что может пойти не так, как ТИПЫ (а не как «строка с ошибкой»).
+// Todo lo que puede salir mal, como TIPOS (y no como una «cadena de error»).
 //
-// sealed: список вариантов закрыт, поэтому любой switch по WeatherFailure
-// компилятор заставит довести до конца. Забыть показать новую ошибку нельзя.
+// sealed: la lista de variantes está cerrada, por eso el compilador obliga a
+// completar cualquier switch sobre WeatherFailure. No se puede olvidar un error nuevo.
 //
-// `implements Exception`: это именно исключения, их бросают (throw) сервисы,
-// а ловит контроллер. До интерфейса они доходят уже как данные (WeatherFailed).
+// `implements Exception`: son excepciones de verdad; las lanzan (throw) los servicios
+// y las captura el controlador. Llegan a la interfaz ya como datos (WeatherFailed).
 sealed class WeatherFailure implements Exception {
   const WeatherFailure();
 
-  // Текст для пользователя (английский: язык интерфейса приложения).
+  // Texto para el usuario (en inglés: es el idioma de la interfaz de la app).
   String get message;
 }
 
-// --- геолокация ---
+// --- geolocalización ---
 
-// Пользователь нажал «Запретить» (можно спросить ещё раз).
+// El usuario pulsó «Denegar» (se puede preguntar otra vez).
 final class LocationDeniedFailure extends WeatherFailure {
   const LocationDeniedFailure();
 
@@ -24,7 +24,7 @@ final class LocationDeniedFailure extends WeatherFailure {
       'Enter a city name in the search bar to get the weather.';
 }
 
-// «Больше не спрашивать» (или запрет через настройки): системный диалог уже не появится.
+// «No volver a preguntar» (o bloqueo desde los ajustes): el diálogo del sistema ya no aparecerá.
 final class LocationDeniedForeverFailure extends WeatherFailure {
   const LocationDeniedForeverFailure();
 
@@ -34,7 +34,7 @@ final class LocationDeniedForeverFailure extends WeatherFailure {
       'Allow it in the app settings or enter a city name in the search bar.';
 }
 
-// В шторке выключена геолокация.
+// La geolocalización está desactivada en el panel de ajustes rápidos.
 final class LocationServiceDisabledFailure extends WeatherFailure {
   const LocationServiceDisabledFailure();
 
@@ -44,7 +44,7 @@ final class LocationServiceDisabledFailure extends WeatherFailure {
       'Turn them on or enter a city name in the search bar.';
 }
 
-// Не смогли определить место: таймаут, нет спутников, странная ошибка плагина.
+// No se pudo determinar la ubicación: tiempo de espera agotado, sin satélites, fallo raro del plugin.
 final class LocationUnavailableFailure extends WeatherFailure {
   const LocationUnavailableFailure();
 
@@ -54,9 +54,9 @@ final class LocationUnavailableFailure extends WeatherFailure {
       'Try the geolocation button again or enter a city name.';
 }
 
-// --- поиск и сеть ---
+// --- búsqueda y red ---
 
-// Такого города нет (сервис вернул пустой список).
+// Esa ciudad no existe (el servicio devolvió una lista vacía).
 final class CityNotFoundFailure extends WeatherFailure {
   const CityNotFoundFailure(this.query);
 
@@ -67,7 +67,7 @@ final class CityNotFoundFailure extends WeatherFailure {
       'City "$query" was not found. Check the name and try again.';
 }
 
-// Нет связи с сервером: нет интернета, таймаут, обрыв.
+// Sin conexión con el servidor: no hay internet, tiempo de espera agotado, corte.
 final class ConnectionFailure extends WeatherFailure {
   const ConnectionFailure();
 
@@ -77,7 +77,7 @@ final class ConnectionFailure extends WeatherFailure {
       'Check your internet connection (retrying automatically).';
 }
 
-// Сервер ответил, но не то, что мы ждали: код не 200 или непонятный JSON.
+// El servidor respondió, pero no lo esperado: código distinto de 200 o JSON incomprensible.
 final class ServerFailure extends WeatherFailure {
   const ServerFailure({this.statusCode});
 

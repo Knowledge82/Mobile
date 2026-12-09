@@ -9,12 +9,12 @@ import 'state/weather_controller.dart';
 import 'ui/app_background.dart';
 import 'ui/home_page.dart';
 
-// «Сборочный цех» приложения: здесь, и только здесь, создаются настоящие
-// сервисы и склеиваются в контроллер. Всё остальное получает готовое снаружи
-// (внедрение зависимостей), поэтому в тестах подставляются подделки.
+// «Sala de montaje» de la app: aquí, y solo aquí, se crean los servicios reales
+// y se unen en el controlador. Todo lo demás recibe lo ya hecho desde fuera
+// (inyección de dependencias), por eso en los tests se pueden poner dobles de prueba.
 void main() {
-  // Один HTTP-клиент на всё приложение (он держит соединения, их выгодно переиспользовать).
-  // Закрывать его не нужно: он живёт, пока живёт приложение.
+  // Un solo cliente HTTP para toda la app (mantiene conexiones abiertas y conviene reutilizarlas).
+  // No hace falta cerrarlo: vive mientras viva la app.
   final http.Client client = http.Client();
 
   runApp(
@@ -39,15 +39,15 @@ class WeatherApp extends StatelessWidget {
     return MaterialApp(
       title: 'Weather',
       debugShowCheckedModeBanner: false,
-      // Тёмная тема: светлый текст на фоне-картинке с затемнением читается лучше.
+      // Tema oscuro: el texto claro sobre un fondo de imagen oscurecido se lee mejor.
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.blue,
           brightness: Brightness.dark,
         ),
       ),
-      // builder оборачивает ВСЁ приложение (навигатор и все экраны) один раз:
-      // здесь, и только здесь, появляется фон. Вкладки его не создают и не меняют.
+      // builder envuelve TODA la app (el navegador y todas las pantallas) una sola vez:
+      // aquí, y solo aquí, aparece el fondo. Las pestañas no lo crean ni lo cambian.
       builder: (BuildContext context, Widget? child) =>
           AppBackground(child: child ?? const SizedBox.shrink()),
       home: HomePage(controller: controller),

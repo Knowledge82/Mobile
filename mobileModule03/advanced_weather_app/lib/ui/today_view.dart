@@ -8,13 +8,13 @@ import 'line_chart.dart';
 import 'location_header.dart';
 import 'weather_icon.dart';
 
-// Вкладка Today: место, график температуры за день и список по часам.
+// Pestaña Today: lugar, gráfico de temperatura del día y lista por horas.
 class TodayView extends StatelessWidget {
   const TodayView({super.key, required this.report});
 
   final WeatherReport report;
 
-  static const Color _lineColor = Color(0xFFFFC857); // тёплая линия на тёмном фоне
+  static const Color _lineColor = Color(0xFFFFC857); // línea cálida sobre fondo oscuro
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +27,8 @@ class TodayView extends StatelessWidget {
               'to ${formatTemperature(_max(temperatures))}';
 
     return ChartListPage(
-      // Шапка тоже на «стекле»: без него светлый текст на ярком участке фона
-      // (у горизонта) читается плохо (контраст около 3:1 вместо 7:1).
+      // La cabecera también va sobre «cristal»: sin él, el texto claro en una zona brillante del fondo
+      // (junto al horizonte) se lee mal (contraste de unos 3:1 en lugar de 7:1).
       header: GlassCard(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         radius: 16,

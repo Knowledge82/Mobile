@@ -6,12 +6,12 @@ import 'glass_card.dart';
 import 'location_header.dart';
 import 'weather_icon.dart';
 
-// Вкладка Currently. Читается за три секунды, потому что порядок сверху вниз
-// это порядок важности, а размер шрифта показывает, что главное:
-//   1. где (город, регион, страна);
-//   2. какая погода (крупная иконка и очень крупная температура);
-//   3. словами (описание);
-//   4. ветер (мельче всего).
+// Pestaña Currently. Se lee en tres segundos, porque el orden de arriba abajo
+// es el orden de importancia, y el tamaño de la fuente indica qué es lo principal:
+//   1. dónde (ciudad, región, país);
+//   2. qué tiempo hace (icono grande y temperatura muy grande);
+//   3. con palabras (descripción);
+//   4. viento (lo más pequeño).
 class CurrentView extends StatelessWidget {
   const CurrentView({super.key, required this.report});
 
@@ -22,8 +22,8 @@ class CurrentView extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final CurrentWeather current = report.current;
 
-    // Center + SingleChildScrollView + Column(min): по центру, пока места хватает;
-    // в ландшафте, с клавиатурой и при крупном шрифте прокручивается без overflow.
+    // Center + SingleChildScrollView + Column(min): centrado mientras haya sitio;
+    // en horizontal, con teclado y con fuente grande se desplaza sin overflow.
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -59,8 +59,8 @@ class CurrentView extends StatelessWidget {
                   children: [
                     const Icon(Icons.air, size: 22),
                     const SizedBox(width: 8),
-                    // Flexible: при крупном шрифте на узком экране текст переносится,
-                    // а не вылезает за край (иначе overflow в Row).
+                    // Flexible: con fuente grande en una pantalla estrecha el texto salta de línea,
+                    // en vez de sobresalir por el borde (si no, overflow en el Row).
                     Flexible(
                       child: Text(
                         'Wind: ${formatWind(current.windSpeed)}',

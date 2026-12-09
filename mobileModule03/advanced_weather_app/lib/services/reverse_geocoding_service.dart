@@ -5,17 +5,17 @@ import '../models/coordinates.dart';
 import '../models/place.dart';
 import 'http_json.dart';
 
-// «Координаты => место»: какой это город.
-// У Open-Meteo такого запроса НЕТ (их геокодер ищет только по названию),
-// поэтому берём отдельный сервис.
+// «Coordenadas => lugar»: de qué ciudad se trata.
+// Open-Meteo NO tiene esa consulta (su geocodificador solo busca por nombre),
+// por eso usamos otro servicio.
 abstract interface class ReverseGeocodingService {
   Future<Place> lookup(Coordinates coordinates);
 }
 
-// BigDataCloud, бесплатный «client-side» запрос без ключа:
+// BigDataCloud, consulta «client-side» gratuita y sin clave:
 // https://www.bigdatacloud.com/docs/api/free-reverse-geocode-to-city-api
-// Условия: вызывать надо с устройства пользователя для ЕГО текущего места
-// (ровно наш случай), не с сервера и не пакетами.
+// Condiciones: hay que llamar desde el dispositivo del usuario para SU ubicación actual
+// (justo nuestro caso), no desde un servidor ni por lotes.
 final class BigDataCloudReverseGeocodingService
     implements ReverseGeocodingService {
   BigDataCloudReverseGeocodingService(this._client);
@@ -37,10 +37,10 @@ final class BigDataCloudReverseGeocodingService
     final Map<String, dynamic> json = await getJson(_client, uri);
 
     return parseResponse(() {
-      // city бывает пустой строкой (не null!), тогда берём locality.
+      // city a veces es una cadena vacía (¡no null!); entonces usamos locality.
       final String name = _firstNotEmpty(json['city'], json['locality']);
       if (name.isEmpty) {
-        throw const FormatException('no city name'); // станет ServerFailure
+        throw const FormatException('no city name'); // se convertirá en ServerFailure
       }
       return Place(
         name: name,
@@ -51,7 +51,7 @@ final class BigDataCloudReverseGeocodingService
     });
   }
 
-  // Первая непустая строка из кандидатов, иначе ''.
+  // Primera cadena no vacía de los candidatos; si no, ''.
   String _firstNotEmpty(Object? a, [Object? b]) {
     for (final Object? value in [a, b]) {
       if (value is String && value.trim().isNotEmpty) {

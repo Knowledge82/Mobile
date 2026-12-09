@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'chart_math.dart';
 
-// Одна кривая на графике: подпись (для легенды), значения и цвет.
+// Una curva del gráfico: etiqueta (para la leyenda), valores y color.
 class ChartSeries {
   const ChartSeries({
     required this.label,
@@ -11,19 +11,19 @@ class ChartSeries {
   });
 
   final String label;
-  final List<double> values; // по одному значению на каждую подпись оси X
+  final List<double> values; // un valor por cada etiqueta del eje X
   final Color color;
 }
 
-// Линейный график: одна или несколько кривых, сетка с подписями температур слева
-// и подписями (часы или дни) снизу.
+// Gráfico de líneas: una o varias curvas, cuadrícula con etiquetas de temperatura a la izquierda
+// y etiquetas (horas o días) abajo.
 //
-// Нарисован вручную через CustomPainter, без пакета для графиков (см. разбор
-// ex03, раздел «Альтернативы»). Виджет умеет:
-//   - несколько кривых на общих осях (для Weekly: минимум и максимум);
-//   - подписи оси X сами «прореживаются», чтобы не слипаться;
-//   - легенда над графиком, если кривых больше одной;
-//   - работает на пустых данных и на одной точке.
+// Dibujado a mano con CustomPainter, sin paquete de gráficos (ver el análisis
+// ex03, sección «Alternativas»). El widget sabe:
+//   - varias curvas sobre los mismos ejes (para Weekly: mínimo y máximo);
+//   - las etiquetas del eje X se «aclaran» solas para no amontonarse;
+//   - leyenda sobre el gráfico, si hay más de una curva;
+//   - funciona con datos vacíos y con un solo punto.
 class LineChart extends StatelessWidget {
   const LineChart({
     super.key,
@@ -104,8 +104,8 @@ class _LineChartPainter extends CustomPainter {
   final String Function(double value) formatY;
   final TextStyle labelStyle;
 
-  // Поля вокруг области рисования: слева место под подписи температур,
-  // снизу под подписи оси X, справа запас, чтобы последняя подпись не обрезалась.
+  // Márgenes alrededor del área de dibujo: a la izquierda sitio para las etiquetas de temperatura,
+  // abajo para las del eje X, a la derecha un margen para que la última etiqueta no se corte.
   static const double _left = 40;
   static const double _right = 20;
   static const double _top = 10;
@@ -114,13 +114,13 @@ class _LineChartPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final List<double> all = [for (final ChartSeries s in series) ...s.values];
-    if (all.isEmpty) return; // рисовать нечего
+    if (all.isEmpty) return; // no hay nada que dibujar
 
     final double plotWidth = size.width - _left - _right;
     final double plotHeight = size.height - _top - _bottom;
-    if (plotWidth <= 0 || plotHeight <= 0) return; // слишком тесно
+    if (plotWidth <= 0 || plotHeight <= 0) return; // demasiado justo
 
-    // --- ось Y: «красивые» значения, охватывающие все данные ---
+    // --- eje Y: valores «bonitos» que abarcan todos los datos ---
     double lo = all.first;
     double hi = all.first;
     for (final double v in all) {
@@ -141,20 +141,20 @@ class _LineChartPainter extends CustomPainter {
       _drawText(canvas, formatY(tick), Offset(_left - 6, y), alignRight: true);
     }
 
-    // --- ось X: подписи, прореженные по реальной ширине текста ---
+    // --- eje X: etiquetas aclaradas según la anchura real del texto ---
     final int count = series.map((ChartSeries s) => s.values.length).reduce((a, b) => a > b ? a : b);
     double widest = 0;
     for (final String label in xLabels) {
       final double w = _measure(label).width;
       if (w > widest) widest = w;
     }
-    final int maxLabels = (plotWidth / (widest + 12)).floor(); // +12: зазор между подписями
+    final int maxLabels = (plotWidth / (widest + 12)).floor(); // +12: hueco entre etiquetas
     for (final int i in labelIndices(xLabels.length, maxLabels)) {
       final double x = xAt(i, count, _left, plotWidth);
       _drawText(canvas, xLabels[i], Offset(x, size.height - _bottom / 2), centerX: true);
     }
 
-    // --- кривые ---
+    // --- curvas ---
     for (final ChartSeries s in series) {
       _drawSeries(canvas, s, axisMin, axisMax, plotWidth, plotHeight, count);
     }
@@ -179,9 +179,9 @@ class _LineChartPainter extends CustomPainter {
         ),
     ];
 
-    // Плавная линия: между соседними точками S-образная кривая. Контрольные точки
-    // стоят на высоте КОНЦОВ отрезка, поэтому линия никогда не «перелетает» выше
-    // максимума и ниже минимума (с «умными» сплайнами такое бывает).
+    // Línea suave: entre puntos vecinos, una curva en S. Los puntos de control
+    // están a la altura de los EXTREMOS del segmento, por eso la línea nunca «se pasa» por encima
+    // del máximo ni por debajo del mínimo (con splines «inteligentes» eso ocurre).
     final Path line = Path()..moveTo(points.first.dx, points.first.dy);
     for (int i = 1; i < points.length; i++) {
       final Offset a = points[i - 1];
@@ -190,7 +190,7 @@ class _LineChartPainter extends CustomPainter {
       line.cubicTo(midX, a.dy, midX, b.dy, b.dx, b.dy);
     }
 
-    // Заливка под первой кривой нужна только одиночному графику (Today).
+    // El relleno bajo la primera curva solo hace falta en el gráfico de una curva (Today).
     if (series.length == 1 && points.length > 1) {
       final double bottom = _top + plotHeight;
       final Path fill = Path.from(line)
@@ -218,7 +218,7 @@ class _LineChartPainter extends CustomPainter {
         ..strokeJoin = StrokeJoin.round,
     );
 
-    // Точки: на коротких рядах (неделя) их видно и приятно, на 24 часах это шум.
+    // Puntos: en series cortas (la semana) se ven bien y quedan agradables; en 24 horas son ruido.
     if (points.length <= 8) {
       final Paint dot = Paint()..color = s.color;
       for (final Offset p in points) {
@@ -231,8 +231,8 @@ class _LineChartPainter extends CustomPainter {
       TextPainter(text: TextSpan(text: text, style: labelStyle), textDirection: TextDirection.ltr)
         ..layout();
 
-  // Рисует подпись. [at] это точка привязки: правый край по центру высоты
-  // (подписи оси Y) или центр по горизонтали (подписи оси X).
+  // Dibuja una etiqueta. [at] es el punto de anclaje: el borde derecho a media altura
+  // (etiquetas del eje Y) o el centro en horizontal (etiquetas del eje X).
   void _drawText(
     Canvas canvas,
     String text,

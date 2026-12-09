@@ -1,6 +1,6 @@
-// Тесты «координаты => место» (BigDataCloud) на подставном HTTP-клиенте.
+// Tests de «coordenadas => lugar» (BigDataCloud) con un cliente HTTP simulado.
 //
-// ВАЖНО: тесты не запускались (см. docs/02-ex01.md).
+// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex01.md).
 
 import 'dart:convert';
 
@@ -21,7 +21,7 @@ http.Response jsonResponse(Object body, [int status = 200]) =>
 const Coordinates here = Coordinates(41.3874, 2.1686);
 
 void main() {
-  test('город, регион, страна', () async {
+  test('ciudad, región, país', () async {
     late Uri url;
     final service = BigDataCloudReverseGeocodingService(
       MockClient((http.Request request) async {
@@ -47,7 +47,7 @@ void main() {
     expect(url.queryParameters['longitude'], '2.1686');
   });
 
-  test('city пустой: берём locality', () async {
+  test('city vacío: usamos locality', () async {
     final service = BigDataCloudReverseGeocodingService(
       MockClient(
         (_) async => jsonResponse({
@@ -62,7 +62,7 @@ void main() {
     expect((await service.lookup(here)).name, 'Ciutat Vella');
   });
 
-  test('нет ни city, ни locality: ServerFailure (контроллер подставит координаты)', () async {
+  test('ni city ni locality: ServerFailure (el controlador pondrá las coordenadas)', () async {
     final service = BigDataCloudReverseGeocodingService(
       MockClient(
         (_) async => jsonResponse({'city': '', 'locality': '', 'countryName': 'X'}),
@@ -72,7 +72,7 @@ void main() {
     await expectLater(service.lookup(here), throwsA(isA<ServerFailure>()));
   });
 
-  test('402 (бан по IP у этого сервиса): ServerFailure', () async {
+  test('402 (bloqueo por IP en este servicio): ServerFailure', () async {
     final service = BigDataCloudReverseGeocodingService(
       MockClient((_) async => jsonResponse({}, 402)),
     );
@@ -80,7 +80,7 @@ void main() {
     await expectLater(service.lookup(here), throwsA(isA<ServerFailure>()));
   });
 
-  test('нет сети: ConnectionFailure', () async {
+  test('sin red: ConnectionFailure', () async {
     final service = BigDataCloudReverseGeocodingService(
       MockClient((_) async => throw http.ClientException('no network')),
     );

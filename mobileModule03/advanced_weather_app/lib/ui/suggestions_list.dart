@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../config.dart';
 import '../models/place.dart';
 
-// Выпадающий список подсказок: «город / регион, страна».
-// Белая карточка с тенью поверх вкладок (лежит в Stack), закруглённая и
-// прижатая к верху. Название города жирное и крупное, регион и страна мельче.
+// Lista desplegable de sugerencias: «ciudad / región, país».
+// Tarjeta blanca con sombra sobre las pestañas (va en un Stack), redondeada y
+// pegada arriba. El nombre de la ciudad en negrita y más grande, región y país más pequeños.
 class SuggestionsList extends StatelessWidget {
   const SuggestionsList({
     super.key,
@@ -20,8 +20,8 @@ class SuggestionsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<Place> shown = places.take(maxSuggestions).toList();
 
-    // Align не «съедает» нажатия вне списка: клики мимо проваливаются
-    // на вкладки под ним.
+    // Align no «se come» los toques fuera de la lista: los clics que fallan
+    // pasan a las pestañas que hay debajo.
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -29,10 +29,10 @@ class SuggestionsList extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
           child: Material(
-            color: const Color(0xFAFFFFFF), // белый 98%
+            color: const Color(0xFAFFFFFF), // blanco al 98%
             elevation: 8,
             borderRadius: BorderRadius.circular(16),
-            clipBehavior: Clip.antiAlias, // скругление обрезает и подсветку нажатия
+            clipBehavior: Clip.antiAlias, // el redondeo recorta también el resalte del toque
             child: ListView.separated(
               shrinkWrap: true,
               padding: EdgeInsets.zero,

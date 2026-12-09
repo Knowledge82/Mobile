@@ -4,13 +4,13 @@ import '../models/place.dart';
 import '../models/weather_report.dart';
 import 'http_json.dart';
 
-// «Место => прогноз».
+// «Lugar => pronóstico».
 abstract interface class WeatherService {
-  // Бросает ConnectionFailure или ServerFailure.
+  // Lanza ConnectionFailure o ServerFailure.
   Future<WeatherReport> fetch(Place place);
 }
 
-// Weather Forecast API от Open-Meteo: https://open-meteo.com/en/docs
+// Weather Forecast API de Open-Meteo: https://open-meteo.com/en/docs
 final class OpenMeteoWeatherService implements WeatherService {
   OpenMeteoWeatherService(this._client);
 
@@ -24,11 +24,11 @@ final class OpenMeteoWeatherService implements WeatherService {
       'current': 'temperature_2m,weather_code,wind_speed_10m,is_day',
       'hourly': 'temperature_2m,weather_code,wind_speed_10m,is_day',
       'daily': 'weather_code,temperature_2m_max,temperature_2m_min',
-      // auto: часовой пояс самого места. Без него daily не работает, а часы
-      // были бы по Гринвичу.
+      // auto: la zona horaria del propio lugar. Sin ella daily no funciona, y las horas
+      // serían las de Greenwich.
       'timezone': 'auto',
       'forecast_days': '7',
-      // По умолчанию и так °C и км/ч, но явное лучше неявного.
+      // Por defecto ya son °C y km/h, pero lo explícito es mejor que lo implícito.
       'temperature_unit': 'celsius',
       'wind_speed_unit': 'kmh',
     });
@@ -38,24 +38,24 @@ final class OpenMeteoWeatherService implements WeatherService {
   }
 
   WeatherReport _parse(Place place, Map<String, dynamic> json) {
-    // --- сейчас ---
+    // --- ahora ---
     final Map<String, dynamic> current = json['current'] as Map<String, dynamic>;
     final DateTime now = DateTime.parse(current['time'] as String);
 
-    // --- по часам: в ответе 7 суток подряд (168 значений), нам нужен «сегодня» ---
+    // --- por horas: la respuesta trae 7 días seguidos (168 valores), nosotros necesitamos «hoy» ---
     final Map<String, dynamic> hourly = json['hourly'] as Map<String, dynamic>;
     final List<Object?> hourTimes = hourly['time'] as List<Object?>;
     final List<Object?> hourTemps = hourly['temperature_2m'] as List<Object?>;
     final List<Object?> hourCodes = hourly['weather_code'] as List<Object?>;
     final List<Object?> hourWinds = hourly['wind_speed_10m'] as List<Object?>;
-    // is_day: необязательное «украшение» (иконка), поэтому его отсутствие не ошибка.
+    // is_day: «adorno» opcional (el icono), por eso su ausencia no es un error.
     final List<Object?>? hourDay = hourly['is_day'] as List<Object?>?;
 
     final List<HourlyWeather> today = [];
     for (int i = 0; i < hourTimes.length; i++) {
       final DateTime time = DateTime.parse(hourTimes[i] as String);
-      // «Сегодня» определяем по ТЕКУЩЕМУ времени места (current.time),
-      // а не по часам телефона: в Токио и в Барселоне «сегодня» разное.
+      // «Hoy» se decide por la hora ACTUAL del lugar (current.time),
+      // no por el reloj del teléfono: en Tokio y en Barcelona «hoy» es distinto.
       if (time.year == now.year && time.month == now.month && time.day == now.day) {
         today.add(
           HourlyWeather(
@@ -69,7 +69,7 @@ final class OpenMeteoWeatherService implements WeatherService {
       }
     }
 
-    // --- по дням ---
+    // --- por días ---
     final Map<String, dynamic> daily = json['daily'] as Map<String, dynamic>;
     final List<Object?> dayDates = daily['time'] as List<Object?>;
     final List<Object?> dayCodes = daily['weather_code'] as List<Object?>;
@@ -97,13 +97,13 @@ final class OpenMeteoWeatherService implements WeatherService {
     );
   }
 
-  // JSON-число может прийти и как 12 (int), и как 12.5 (double): приводим через num.
-  // null (нет данных) даст TypeError и станет ServerFailure.
+  // Un número JSON puede venir como 12 (int) y como 12.5 (double): lo convertimos con num.
+  // null (sin datos) provoca TypeError y se convierte en ServerFailure.
   double _number(Object? value) => (value as num).toDouble();
 
   int _integer(Object? value) => (value as num).toInt();
 
-  // 1 = день, 0 = ночь. Нет значения или оно странное: считаем днём (иконка солнца
-  // лучше, чем падение экрана из-за украшения).
+  // 1 = día, 0 = noche. Si falta el valor o es raro: contamos como día (un icono de sol
+  // es mejor que tumbar la pantalla por culpa de un adorno).
   bool _isDay(Object? value) => value is num ? value != 0 : true;
 }

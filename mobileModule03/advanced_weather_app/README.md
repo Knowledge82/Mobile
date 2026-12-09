@@ -1,41 +1,41 @@
 # advanced_weather_app
 
-Погодное приложение с оформлением (Piscine Mobile, модуль 03: «Design»).
-Один проект на пять упражнений: ex00 (строка поиска), ex01 (фон), ex02 (вкладка Currently),
-ex03 (вкладка Today с графиком), ex04 (вкладка Weekly с графиком). В репозитории лежит
-состояние после ex04.
+Aplicación del tiempo con diseño cuidado (Piscine Mobile, módulo 03: «Design»).
+Un solo proyecto para los cinco ejercicios: ex00 (barra de búsqueda), ex01 (fondo), ex02 (pestaña
+Currently), ex03 (pestaña Today con gráfico) y ex04 (pestaña Weekly con gráfico). El repositorio
+contiene el estado final, después de ex04.
 
-Проект продолжает [medium_weather_app](../../mobileModule02/medium_weather_app) из модуля 02
-(по сабжу его копируют в новую папку). Логика (GPS, поиск, прогноз, ошибки) осталась прежней;
-изменилось оформление и добавились иконки, графики и дни недели.
+El proyecto continúa `medium_weather_app` del módulo 02 (el enunciado pide copiarlo en una carpeta
+nueva). La lógica (GPS, búsqueda, pronóstico, errores) es la misma; cambia el aspecto y se añaden
+iconos, gráficos y días de la semana.
 
-- Разбор по слоям: [ex00](../../docs/03-ex00.md), [ex01](../../docs/03-ex01.md),
-  [ex02](../../docs/03-ex02.md), [ex03](../../docs/03-ex03.md), [ex04](../../docs/03-ex04.md).
-- Платформенные папки (`android/`), разрешения Android и скрипт для них: в разборе
-  [02-ex00](../../docs/02-ex00.md), раздел 6 (те же шаги, только имя проекта другое).
-
-## Что нового по сравнению с модулем 02
+## Qué hay de nuevo respecto al módulo 02
 
     lib/
-      config.dart               maxSuggestions = 5 (одно место для «не больше 5 подсказок»)
+      config.dart               maxSuggestions = 5 (un único sitio para «no más de 5 sugerencias»)
       ui/
-        app_background.dart     фон: ОДИН раз, в MaterialApp.builder, под всеми экранами
-        glass_card.dart         полупрозрачная тёмная плашка («стекло») для читаемости
-        weather_icon.dart       код погоды WMO (+ день/ночь) -> иконка и её цвет
-        line_chart.dart         свой линейный график (CustomPainter), 1 или 2 кривые
-        chart_math.dart         арифметика графика (красивые деления оси, подписи, координаты)
-        chart_list_page.dart    каркас Today/Weekly: шапка + график + прокручиваемый список
-        search_app_bar.dart     яркое поле, крестик, заметная кнопка геолокации
-        suggestions_list.dart   подсказки: белая карточка, до 5 штук
-        current_view.dart / today_view.dart / weekly_view.dart   вкладки
-    assets/images/background.jpg  фон (сгенерирован скриптом tools/make_background.py)
+        app_background.dart     fondo: UNA sola vez, en MaterialApp.builder, bajo todas las pantallas
+        glass_card.dart         placa oscura semitransparente («cristal») para mejorar la legibilidad
+        weather_icon.dart       código de tiempo WMO (+ día/noche) -> icono y su color
+        line_chart.dart         gráfico de líneas propio (CustomPainter), con 1 o 2 curvas
+        chart_math.dart         aritmética del gráfico (divisiones bonitas del eje, etiquetas, coordenadas)
+        chart_list_page.dart    esqueleto de Today/Weekly: cabecera + gráfico + lista desplazable
+        search_app_bar.dart     campo vivo, cruz para borrar, botón de geolocalización bien visible
+        suggestions_list.dart   sugerencias: tarjeta blanca, hasta 5
+        current_view.dart / today_view.dart / weekly_view.dart   pestañas
+    assets/images/background.jpg  fondo (generado con el script tools/make_background.py)
 
-## Запуск
+## Permisos de Android
+
+`android/app/src/main/AndroidManifest.xml` declara `INTERNET`, `ACCESS_COARSE_LOCATION` y
+`ACCESS_FINE_LOCATION` (igual que en el módulo 02).
+
+## Ejecución
 
     flutter pub get
     flutter analyze
     flutter test
-    flutter run -d <устройство>
+    flutter run -d <dispositivo>
 
-Красоту автоматически проверить нельзя: после `flutter test` обязательно посмотрите приложение
-глазами на телефоне (список проверок есть в каждом разборе, раздел «Запуск и проверка»).
+La belleza no se puede comprobar automáticamente: tras `flutter test`, mira siempre la aplicación
+en un teléfono (legibilidad del texto sobre el fondo, gráficos, modo horizontal y fuente grande).

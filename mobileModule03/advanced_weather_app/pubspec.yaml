@@ -32,10 +32,10 @@ dependencies:
     sdk: flutter
   material_ui: ^1.1.0
 
-  # HTTP-клиент (запросы к Open-Meteo и обратному геокодеру)
+  # Cliente HTTP (peticiones a Open-Meteo y al geocodificador inverso)
   http: ^1.2.0
 
-  # Геолокация по GPS устройства и запрос разрешений
+  # Geolocalización por GPS del dispositivo y petición de permisos
   geolocator: ^14.0.0
 
   # The following adds the Cupertino Icons font to your application.
@@ -64,7 +64,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # Фон приложения (сгенерирован скриптом tools/make_background.py).
+  # Imagen de fondo de la app (generada por el script tools/make_background.py).
   assets:
     - assets/images/background.jpg
 

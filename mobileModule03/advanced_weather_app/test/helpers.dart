@@ -1,5 +1,5 @@
-// Общие помощники виджет-тестов: поиск текста на странице вкладки, запуск
-// приложения на подделках, «напечатать и нажать поиск».
+// Ayudantes comunes de los tests de widgets: buscar texto en la página de la pestaña, arrancar
+// la app con dobles, «escribir y pulsar buscar».
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +7,7 @@ import 'package:advanced_weather_app/main.dart';
 
 import 'fakes.dart';
 
-// Текст именно на странице вкладки (а не в нижней панели с теми же словами).
+// Texto justo en la página de la pestaña (y no en la barra inferior, que tiene las mismas palabras).
 Finder pageText(String text) => find.descendant(
   of: find.byType(TabBarView),
   matching: find.text(text),
@@ -26,7 +26,7 @@ Finder barTab(String title) => find.descendant(
 int selectedIndex(WidgetTester tester) =>
     DefaultTabController.of(tester.element(find.byType(TabBarView))).index;
 
-// Дать цепочке async-вызовов дойти до конца и перерисоваться.
+// Dejar que la cadena de llamadas async llegue al final y se redibuje.
 Future<void> settle(WidgetTester tester, [Duration time = Duration.zero]) async {
   await tester.pump(time);
   await tester.pump();

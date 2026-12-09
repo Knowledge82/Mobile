@@ -3,13 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../failures.dart';
 import 'glass_card.dart';
 
-// Сообщение об ошибке посреди вкладки. Висит, пока его не заменят данные.
+// Mensaje de error en medio de la pestaña. Se queda hasta que lo sustituyan los datos.
 class MessageView extends StatelessWidget {
   const MessageView({super.key, required this.failure});
 
   final WeatherFailure failure;
 
-  // switch по sealed-классу: компилятор следит, что иконка есть для каждой ошибки.
+  // switch sobre una clase sealed: el compilador vigila que haya icono para cada error.
   IconData get _icon => switch (failure) {
     LocationDeniedFailure() ||
     LocationDeniedForeverFailure() ||
@@ -24,8 +24,8 @@ class MessageView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
 
-    // Сообщение лежит на «стекле»: читается на любом фоне. Иконка цвета ошибки
-    // (в тёмной теме он светло-розовый, контрастный), текст обычным светлым.
+    // El mensaje va sobre el «cristal»: se lee sobre cualquier fondo. El icono con el color de error
+    // (en el tema oscuro es rosa claro, contrastado), el texto con el color claro habitual.
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),

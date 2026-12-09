@@ -1,8 +1,8 @@
-// Расшифровка кодов погоды WMO (так их отдаёт Open-Meteo в поле weather_code).
-// Таблица: https://open-meteo.com/en/docs (раздел «WMO Weather interpretation codes»).
+// Descifrado de los códigos de tiempo WMO (así los da Open-Meteo en el campo weather_code).
+// Tabla: https://open-meteo.com/en/docs (sección «WMO Weather interpretation codes»).
 //
-// switch-выражение с константами: каждая ветка «код => текст», а `_` ловит всё
-// остальное. Незнакомый код (его могут добавить завтра) не должен ронять экран.
+// switch como expresión con constantes: cada rama es «código => texto», y `_` recoge todo
+// lo demás. Un código desconocido (mañana pueden añadir uno) no debe tumbar la pantalla.
 String describeWeatherCode(int code) => switch (code) {
   0 => 'Clear sky',
   1 => 'Mainly clear',

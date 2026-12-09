@@ -7,9 +7,9 @@ import 'today_view.dart';
 import 'weather_tab.dart';
 import 'weekly_view.dart';
 
-// Содержимое одной вкладки = функция от (вкладка, состояние).
-// Два вложенных switch по закрытым типам: компилятор проверит, что разобраны
-// ВСЕ состояния и ВСЕ вкладки.
+// Contenido de una pestaña = función de (pestaña, estado).
+// Dos switch anidados sobre tipos cerrados: el compilador comprobará que se tratan
+// TODOS los estados y TODAS las pestañas.
 class TabPage extends StatelessWidget {
   const TabPage({super.key, required this.tab, required this.state});
 

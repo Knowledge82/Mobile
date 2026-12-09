@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-// Три вкладки приложения. Порядок констант = порядок вкладок на экране
-// и индекс во TabController (currently = 0, today = 1, weekly = 2).
+// Las tres pestañas de la app. El orden de las constantes = el orden de las pestañas en pantalla
+// y el índice en el TabController (currently = 0, today = 1, weekly = 2).
 //
-// Enum с полями (enhanced enum, Dart 2.17+): название и иконка лежат рядом
-// с самой вкладкой, а не в трёх разных списках, которые легко рассинхронизировать.
+// Enum con campos (enhanced enum, Dart 2.17+): el nombre y el icono están junto a
+// la propia pestaña, y no en tres listas distintas que se desincronizan fácilmente.
 enum WeatherTab {
   currently('Currently', Icons.wb_sunny_outlined),
   today('Today', Icons.today_outlined),

@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-// Каркас вкладок Today и Weekly: шапка (место), график и ПРОКРУЧИВАЕМЫЙ список.
+// Esqueleto de las pestañas Today y Weekly: cabecera (lugar), gráfico y lista DESPLAZABLE.
 //
-// Два режима раскладки, потому что места на экранах бывает очень по-разному:
+// Dos modos de disposición, porque el espacio en las pantallas varía muchísimo:
 //
-//   просторно (высокий экран):  шапка и график стоят на месте, а прокручивается
-//                               только список под ними: график всегда на виду.
-//   тесно (ландшафт, крупный    всё одним списком: шапка и график это первые
-//   шрифт, низкое окно):        элементы, и прокручивается вся страница. Иначе
-//                               для самого списка не осталось бы места вообще.
+//   holgado (pantalla alta):     la cabecera y el gráfico se quedan fijos y solo se
+//                                desplaza la lista de debajo: el gráfico siempre se ve.
+//   justo (horizontal, fuente    todo en una sola lista: la cabecera y el gráfico son los
+//   grande, ventana baja):       primeros elementos y se desplaza toda la página. Si no,
+//                                no quedaría sitio para la propia lista.
 class ChartListPage extends StatelessWidget {
   const ChartListPage({
     super.key,
@@ -23,7 +23,7 @@ class ChartListPage extends StatelessWidget {
   final int itemCount;
   final IndexedWidgetBuilder itemBuilder;
 
-  // Высота окна, с которой шапка и график спокойно умещаются над списком.
+  // Altura de ventana con la que cabecera y gráfico caben con holgura sobre la lista.
   static const double _roomyHeight = 560;
 
   static const EdgeInsets _listPadding = EdgeInsets.fromLTRB(16, 0, 16, 16);
@@ -32,11 +32,11 @@ class ChartListPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        // Крупный системный шрифт раздувает шапку: требуем больше места.
+        // Una fuente grande del sistema infla la cabecera: exigimos más espacio.
         final double scale = MediaQuery.textScalerOf(context).scale(14) / 14;
         final bool roomy = constraints.maxHeight >= _roomyHeight * (scale < 1 ? 1 : scale);
 
-        // Не шире 600 px: на планшете и в вебе широкие строки читать неудобно.
+        // No más de 600 px: en una tableta o en una pantalla ancha las filas largas son incómodas de leer.
         Widget centered(Widget child) => Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 600), child: child),
@@ -63,7 +63,7 @@ class ChartListPage extends StatelessWidget {
         return centered(
           ListView.builder(
             padding: _listPadding,
-            itemCount: itemCount + 2, // +2: шапка и график
+            itemCount: itemCount + 2, // +2: la cabecera y el gráfico
             itemBuilder: (BuildContext context, int index) {
               if (index == 0) {
                 return Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: header);

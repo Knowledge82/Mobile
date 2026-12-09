@@ -8,9 +8,9 @@ import 'suggestions_list.dart';
 import 'tab_page.dart';
 import 'weather_tab.dart';
 
-// Главная страница: каркас «верхняя панель + вкладки + нижняя панель».
-// Состояние погоды живёт в WeatherController (его принесли снаружи),
-// а здесь только то, что принадлежит самому экрану: контроллер текстового поля.
+// Página principal: esqueleto «barra superior + pestañas + barra inferior».
+// El estado del tiempo vive en WeatherController (se lo traen de fuera),
+// y aquí solo está lo que pertenece a la propia pantalla: el controlador del campo de texto.
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.controller});
 
@@ -26,7 +26,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    // «При запуске приложения»: сразу пробуем определить место по GPS.
+    // «Al arrancar la app»: intentamos determinar el lugar por GPS de inmediato.
     widget.controller.useCurrentLocation();
   }
 
@@ -37,7 +37,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _handleGeolocation() {
-    _searchController.clear(); // как в ex01: поле и экран не должны спорить
+    _searchController.clear(); // como en ex01: el campo y la pantalla no deben contradecirse
     FocusScope.of(context).unfocus();
     widget.controller.useCurrentLocation();
   }
@@ -47,7 +47,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _handleSuggestionSelected(Place place) {
-    // Программная запись в поле onChanged НЕ вызывает: новых подсказок не будет.
+    // Escribir en el campo desde código NO llama a onChanged: no habrá sugerencias nuevas.
     _searchController.text = place.name;
     FocusScope.of(context).unfocus();
     widget.controller.select(place);
@@ -63,14 +63,14 @@ class _HomePageState extends State<HomePage> {
       ],
     );
 
-    // DefaultTabController стоит ВЫШЕ ListenableBuilder, поэтому перерисовка
-    // при каждом изменении данных его не трогает. Так выполняется требование
-    // «после поиска остаёмся на той же вкладке»: выбранная вкладка живёт
-    // в TabController и не зависит от того, что показывают страницы.
+    // DefaultTabController está POR ENCIMA de ListenableBuilder, así que el redibujado
+    // en cada cambio de datos no le afecta. Así se cumple el requisito
+    // «tras buscar nos quedamos en la misma pestaña»: la pestaña elegida vive
+    // en el TabController y no depende de lo que muestren las páginas.
     return DefaultTabController(
       length: WeatherTab.values.length,
       child: Scaffold(
-        // Прозрачный: фон приложения (AppBackground) один и лежит под всеми экранами.
+        // Transparente: el fondo de la app (AppBackground) es uno solo y va debajo de todas las pantallas.
         backgroundColor: Colors.transparent,
         appBar: SearchAppBar(
           controller: _searchController,
@@ -99,7 +99,7 @@ class _HomePageState extends State<HomePage> {
           },
         ),
         bottomNavigationBar: BottomAppBar(
-          color: glassColor, // полупрозрачная панель: фон виден и под ней
+          color: glassColor, // panel semitransparente: el fondo se ve también debajo
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           height: tabBar.preferredSize.height,

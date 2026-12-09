@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-// Путь к картинке фона (она объявлена в pubspec.yaml, раздел assets).
+// Ruta de la imagen de fondo (declarada en pubspec.yaml, sección assets).
 const String backgroundAsset = 'assets/images/background.jpg';
 
-// Фон приложения. Создаётся ОДИН раз, в MaterialApp.builder, то есть ВЫШЕ
-// навигатора и всех экранов: вкладки, поиск, ошибки лежат поверх него,
-// а он не перерисовывается и не дублируется (требование сабжа).
+// Fondo de la app. Se crea UNA sola vez, en MaterialApp.builder, es decir, POR ENCIMA
+// del navegador y de todas las pantallas: pestañas, búsqueda y errores van encima,
+// y él no se redibuja ni se duplica (requisito del enunciado).
 //
-// Слои снизу вверх:
-//   1. картинка на весь экран (BoxFit.cover: заполняет, обрезая лишнее по краям);
-//   2. тёмный градиент: чуть темнее сверху (под полем поиска) и снизу (под панелью
-//      вкладок), чтобы светлый текст читался на любом куске картинки;
-//   3. сам интерфейс (child).
+// Capas de abajo arriba:
+//   1. imagen a pantalla completa (BoxFit.cover: rellena, recortando lo que sobra por los bordes);
+//   2. degradado oscuro: algo más oscuro arriba (bajo el campo de búsqueda) y abajo (bajo la barra
+//      de pestañas), para que el texto claro se lea sobre cualquier trozo de la imagen;
+//   3. la propia interfaz (child).
 class AppBackground extends StatelessWidget {
   const AppBackground({super.key, required this.child});
 
@@ -25,8 +25,8 @@ class AppBackground extends StatelessWidget {
         Image.asset(
           backgroundAsset,
           fit: BoxFit.cover,
-          excludeFromSemantics: true, // декоративная: скринридеру она не нужна
-          // Если файл потерялся, приложение остаётся читаемым на сплошном цвете.
+          excludeFromSemantics: true, // decorativa: el lector de pantalla no la necesita
+          // Si el archivo se pierde, la app sigue siendo legible sobre un color liso.
           errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
               const ColoredBox(color: Color(0xFF1B3A5C)),
         ),

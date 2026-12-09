@@ -1,7 +1,7 @@
 import 'place.dart';
 import 'weather_code.dart';
 
-// Погода «сейчас»: температура в °C, ветер в км/ч (единицы мы просим у API явно).
+// Tiempo «ahora»: temperatura en °C, viento en km/h (las unidades se las pedimos a la API explícitamente).
 class CurrentWeather {
   const CurrentWeather({
     required this.temperature,
@@ -14,13 +14,13 @@ class CurrentWeather {
   final int weatherCode;
   final double windSpeed;
 
-  // Сейчас там день? (поле is_day API). Нужно иконке: ночью вместо солнца луна.
+  // ¿Es de día allí? (campo is_day de la API). Lo necesita el icono: de noche, luna en vez de sol.
   final bool isDay;
 
   String get description => describeWeatherCode(weatherCode);
 }
 
-// Один час сегодняшнего дня.
+// Una hora del día de hoy.
 class HourlyWeather {
   const HourlyWeather({
     required this.time,
@@ -30,7 +30,7 @@ class HourlyWeather {
     this.isDay = true,
   });
 
-  // Местное время ТОГО места, для которого запрошена погода (не время телефона).
+  // Hora local DEL LUGAR para el que se pidió el tiempo (no la hora del teléfono).
   final DateTime time;
   final double temperature;
   final int weatherCode;
@@ -40,7 +40,7 @@ class HourlyWeather {
   String get description => describeWeatherCode(weatherCode);
 }
 
-// Один день недели.
+// Un día de la semana.
 class DailyWeather {
   const DailyWeather({
     required this.date,
@@ -57,7 +57,7 @@ class DailyWeather {
   String get description => describeWeatherCode(weatherCode);
 }
 
-// Всё, что нужно трём вкладкам, одним объектом: место + три среза погоды.
+// Todo lo que necesitan las tres pestañas, en un solo objeto: lugar + tres cortes del tiempo.
 class WeatherReport {
   const WeatherReport({
     required this.place,
@@ -68,6 +68,6 @@ class WeatherReport {
 
   final Place place;
   final CurrentWeather current;
-  final List<HourlyWeather> hourly; // только сегодня, до 24 записей
-  final List<DailyWeather> daily; // до 7 дней
+  final List<HourlyWeather> hourly; // solo hoy, hasta 24 registros
+  final List<DailyWeather> daily; // hasta 7 días
 }

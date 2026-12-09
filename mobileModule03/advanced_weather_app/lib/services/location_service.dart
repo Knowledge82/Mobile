@@ -6,35 +6,35 @@ import 'package:geolocator/geolocator.dart';
 import '../failures.dart';
 import '../models/coordinates.dart';
 
-// «Где мы?» в виде интерфейса: контроллер знает только это, а не пакет geolocator.
-// В тестах подставляется подделка (FakeLocationService), на телефоне настоящий GPS.
+// «¿Dónde estamos?» como interfaz: el controlador solo conoce esto, no el paquete geolocator.
+// En los tests se pone un doble de prueba (FakeLocationService); en el teléfono, el GPS de verdad.
 abstract interface class LocationService {
-  // Бросает наследников WeatherFailure (нет разрешения, выключена геолокация...).
+  // Lanza subclases de WeatherFailure (sin permiso, geolocalización desactivada...).
   Future<Coordinates> currentCoordinates();
 }
 
 final class GeolocatorLocationService implements LocationService {
   const GeolocatorLocationService({this.timeout = const Duration(seconds: 15)});
 
-  // Сколько ждать координаты. Без таймаута «вечная» загрузка при плохом приёме.
+  // Cuánto esperar las coordenadas. Sin tiempo límite, la carga sería «eterna» con mala cobertura.
   final Duration timeout;
 
   @override
   Future<Coordinates> currentCoordinates() async {
     try {
-      // 1. Включена ли геолокация в системе (шторка, «Местоположение»).
+      // 1. ¿Está activada la geolocalización en el sistema? (panel de ajustes rápidos, «Ubicación»).
       if (!await Geolocator.isLocationServiceEnabled()) {
         throw const LocationServiceDisabledFailure();
       }
 
-      // 2. Есть ли разрешение. Если ещё не спрашивали (denied), спрашиваем:
-      //    на экране появится системный диалог.
+      // 2. ¿Hay permiso? Si aún no se preguntó (denied), preguntamos:
+      //    en la pantalla aparecerá el diálogo del sistema.
       LocationPermission permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
       }
 
-      // 3. Разбираем ВСЕ варианты ответа (switch по enum обязан быть полным).
+      // 3. Revisamos TODAS las respuestas posibles (el switch sobre un enum debe ser completo).
       switch (permission) {
         case LocationPermission.denied:
           throw const LocationDeniedFailure();
@@ -44,11 +44,11 @@ final class GeolocatorLocationService implements LocationService {
           throw const LocationUnavailableFailure();
         case LocationPermission.whileInUse:
         case LocationPermission.always:
-          break; // можно получать координаты
+          break; // ya se pueden obtener las coordenadas
       }
 
-      // 4. Сами координаты. Для погоды города хватает низкой точности: быстрее,
-      //    экономнее по батарее и работает даже с «примерным» разрешением.
+      // 4. Las coordenadas en sí. Para el tiempo de una ciudad basta con precisión baja: es más rápida,
+      //    gasta menos batería y funciona incluso con el permiso «aproximado».
       final Position position = await Geolocator.getCurrentPosition(
         locationSettings: LocationSettings(
           accuracy: LocationAccuracy.low,
@@ -57,7 +57,7 @@ final class GeolocatorLocationService implements LocationService {
       );
       return Coordinates(position.latitude, position.longitude);
     } on WeatherFailure {
-      rethrow; // наши собственные, уже готовые
+      rethrow; // las nuestras, ya listas
     } on TimeoutException {
       throw const LocationUnavailableFailure();
     } on LocationServiceDisabledException {
@@ -65,9 +65,9 @@ final class GeolocatorLocationService implements LocationService {
     } on PermissionDeniedException {
       throw const LocationDeniedFailure();
     } on Exception catch (error) {
-      // Всё остальное (например, нет записи в AndroidManifest.xml:
-      // PermissionDefinitionsNotFoundException). Приложение не падает,
-      // а причина остаётся в логе для разработчика.
+      // Todo lo demás (por ejemplo, falta la entrada en AndroidManifest.xml:
+      // PermissionDefinitionsNotFoundException). La app no se cae,
+      // y la causa queda en el log para el desarrollador.
       debugPrint('Geolocation failed: $error');
       throw const LocationUnavailableFailure();
     }
