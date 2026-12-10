@@ -1,11 +1,12 @@
-import 'dart:async';
+import 'dart:async'; // TimeoutException
 
-import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/foundation.dart' show debugPrint; // solo debugPrint, antes fue via material_ui
 import 'package:geolocator/geolocator.dart';
 
 import '../failures.dart';
 import '../models/coordinates.dart';
 
+// --- EL TRATO ---
 // «¿Dónde estamos?» como interfaz: el controlador solo conoce esto, no el paquete geolocator.
 // En los tests se pone un doble de prueba (FakeLocationService); en el teléfono, el GPS de verdad.
 abstract interface class LocationService {
@@ -13,6 +14,8 @@ abstract interface class LocationService {
   Future<Coordinates> currentCoordinates();
 }
 
+// --- EL EJECUTOR ---
+// prometemos cumplir el trato com implements y override
 final class GeolocatorLocationService implements LocationService {
   const GeolocatorLocationService({this.timeout = const Duration(seconds: 15)});
 
@@ -22,19 +25,20 @@ final class GeolocatorLocationService implements LocationService {
   @override
   Future<Coordinates> currentCoordinates() async {
     try {
-      // 1. ¿Está activada la geolocalización en el sistema? (panel de ajustes rápidos, «Ubicación»).
+      // 1. ¿Está activada la geolocalización en el sistema? (hablamos de «Ubicación»).
       if (!await Geolocator.isLocationServiceEnabled()) {
         throw const LocationServiceDisabledFailure();
       }
 
-      // 2. ¿Hay permiso? Si aún no se preguntó (denied), preguntamos:
+      // 2. ¿Hay permiso? Si aún no se ha preguntado (denied), preguntamos:
       //    en la pantalla aparecerá el diálogo del sistema.
       LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
+      if (permission == LocationPermission.denied) { // denied != deniedForever
         permission = await Geolocator.requestPermission();
       }
 
       // 3. Revisamos TODAS las respuestas posibles (el switch sobre un enum debe ser completo).
+      // LocationPermission - enum Geolocator
       switch (permission) {
         case LocationPermission.denied:
           throw const LocationDeniedFailure();
@@ -42,9 +46,9 @@ final class GeolocatorLocationService implements LocationService {
           throw const LocationDeniedForeverFailure();
         case LocationPermission.unableToDetermine:
           throw const LocationUnavailableFailure();
-        case LocationPermission.whileInUse:
+        case LocationPermission.whileInUse: // <- "Mientras se usa la app"
         case LocationPermission.always:
-          break; // ya se pueden obtener las coordenadas
+          break; // no hacemos nada, vamos al siguiente paso
       }
 
       // 4. Las coordenadas en sí. Para el tiempo de una ciudad basta con precisión baja: es más rápida,

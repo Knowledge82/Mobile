@@ -14,6 +14,7 @@ class Coordinates {
       '${latitude.toStringAsFixed(4)}, ${longitude.toStringAsFixed(4)}';
 
   // Igualdad por valor: la necesitan los tests (expect(a, b)) y la comparación de estados.
+  // sin redefinir se comparan referencias a objetos
   @override
   bool operator ==(Object other) =>
       other is Coordinates &&
