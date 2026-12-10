@@ -47,11 +47,13 @@ final class GeolocatorLocationService implements LocationService {
           break; // ya se pueden obtener las coordenadas
       }
 
-      // 4. Las coordenadas en sí. Para el tiempo de una ciudad basta con precisión baja: es más rápida,
-      //    gasta menos batería y funciona incluso con el permiso «aproximado».
+      // 4. Las coordenadas en sí. Precisión ALTA: el enunciado exige el GPS del dispositivo y solo este
+      //    nivel activa el receptor GPS (con `low` Android puede responder solo con Wi-Fi y antenas).
+      //    Dentro de un edificio el sistema recurre a la red; con el permiso «aproximado» devuelve
+      //    una posición aproximada, que también nos sirve.
       final Position position = await Geolocator.getCurrentPosition(
         locationSettings: LocationSettings(
-          accuracy: LocationAccuracy.low,
+          accuracy: LocationAccuracy.high,
           timeLimit: timeout,
         ),
       );
