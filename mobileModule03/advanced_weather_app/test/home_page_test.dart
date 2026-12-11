@@ -1,7 +1,5 @@
 // Tests de widget de toda la pantalla con dobles de los servicios: lo que ve el usuario.
 // El tiempo en los tests es simulado: tester.pump(Duration) «adelanta» los temporizadores.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/03-ex00.md ... docs/03-ex04.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

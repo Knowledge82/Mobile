@@ -1,7 +1,5 @@
 // Tests del controlador con dobles: toda la lógica de la app sin red, GPS ni pantalla.
 // Los temporizadores aquí son reales pero cortos (milisegundos): debounce y reintento.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex00.md ... docs/02-ex03.md; la lógica viene heredada del módulo 02).
 
 import 'dart:async';
 

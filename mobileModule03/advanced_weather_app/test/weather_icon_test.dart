@@ -1,7 +1,5 @@
 // Iconos según los códigos de tiempo: cada código conocido debe tener su propio icono
 // con sentido, y el desconocido un «signo de interrogación», no una caída.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/03-ex02.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

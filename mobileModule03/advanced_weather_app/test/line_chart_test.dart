@@ -1,7 +1,5 @@
 // Widget del gráfico: se dibuja sin excepciones con cualquier dato y tamaño.
 // (Cómo se ve exactamente la imagen no se puede comprobar con un test: eso se mira a ojo.)
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/03-ex03.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

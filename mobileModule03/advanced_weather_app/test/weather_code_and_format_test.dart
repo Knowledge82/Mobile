@@ -1,6 +1,4 @@
 // Funciones pequeñas y puras: códigos de tiempo y formato.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex02.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:advanced_weather_app/models/coordinates.dart';

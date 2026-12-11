@@ -1,6 +1,4 @@
 // Tests de «coordenadas => lugar» (BigDataCloud) con un cliente HTTP simulado.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex01.md).
 
 import 'dart:convert';
 

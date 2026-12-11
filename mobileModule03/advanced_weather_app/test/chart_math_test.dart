@@ -1,6 +1,4 @@
 // Aritmética del gráfico: funciones puras, se comprueban sin pantalla.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/03-ex03.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:advanced_weather_app/ui/chart_math.dart';

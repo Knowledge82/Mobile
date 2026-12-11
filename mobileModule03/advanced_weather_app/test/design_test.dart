@@ -1,8 +1,6 @@
 // Tests del diseño del módulo 03 por ejercicios: qué exige exactamente el enunciado y cómo
 // se puede comprobar sin mirar (presencia, cantidad, posición, desplazamiento).
 // La belleza no se puede comprobar con un test: ver la «comprobación manual» en docs/03-ex0*.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/03-ex00.md ... docs/03-ex04.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
