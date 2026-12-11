@@ -27,9 +27,7 @@ void main() {
     expect(formatLongDate(DateTime(2026, 3, 5)), '5 March 2026'); // día sin cero
   });
 
-  test('doce nombres de mes, siete de día de la semana, la semana empieza en lunes', () {
+  test('doce nombres de mes', () {
     expect(monthNames, hasLength(12));
-    expect(weekdayShortNames, hasLength(7));
-    expect(weekdayShortNames.first, 'Mon');
   });
 }

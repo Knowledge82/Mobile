@@ -171,17 +171,5 @@ void main() {
       expect(isSameDay(DateTime(2026, 11, 28, 1), DateTime(2026, 11, 28, 23)), isTrue);
       expect(isSameDay(DateTime(2026, 11, 28), DateTime(2026, 11, 29)), isFalse);
     });
-
-    test('entryCountsByDay cuenta las entradas por días', () {
-      final Map<DateTime, int> counts = entryCountsByDay([
-        e('1', DateTime(2026, 11, 28, 8)),
-        e('2', DateTime(2026, 11, 28, 20)),
-        e('3', DateTime(2026, 11, 27, 9)),
-      ]);
-
-      expect(counts[DateTime(2026, 11, 28)], 2);
-      expect(counts[DateTime(2026, 11, 27)], 1);
-      expect(counts[DateTime(2026, 11, 26)], isNull);
-    });
   });
 }

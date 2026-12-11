@@ -14,15 +14,13 @@ reglas de seguridad siguen igual (la misma base, las mismas `firestore.rules`); 
     lib/
       logic/                     lógica pura, sin Flutter ni base de datos
         diary_stats.dart           últimas entradas, porcentajes (método del mayor resto), entradas del día
-        calendar_math.dart         cuadrícula del mes, desplazamiento de meses, días del mes
       ui/
         home_page.dart             carcasa: UNA sola suscripción a las entradas, guardián, barra inferior con dos pestañas
         profile_page.dart          pestaña «Perfil» (antes: lista de todas las entradas)
-        agenda_page.dart           pestaña «Agenda»
-        month_calendar.dart        calendario mensual propio (no usamos table_calendar)
+        agenda_page.dart           pestaña «Agenda»: calendario del paquete table_calendar + lista del día
         diary_actions.dart         crear / leer / borrar, comunes a las dos pestañas
         entry_tile.dart            fila de entrada, común a las dos pestañas
-    test/                        + diary_stats_test, calendar_math_test, month_calendar_test, agenda_page_test;
+    test/                        + diary_stats_test, agenda_page_test;
                                    profile_page_test reescrito
 
 Las entradas siguen en la ruta `users/{uid}/entries/{id}` (`email`, `date`, `title`, `feeling`, `content`).

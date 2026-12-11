@@ -5,9 +5,9 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:table_calendar/table_calendar.dart' show TableCalendar;
 import 'package:advanced_diary_app/models/diary_entry.dart';
 import 'package:advanced_diary_app/models/feeling.dart';
-import 'package:advanced_diary_app/ui/month_calendar.dart';
 
 import 'fakes.dart';
 import 'helpers.dart';
@@ -31,7 +31,9 @@ Future<Harness> openAgenda(WidgetTester tester, {List<DiaryEntry>? entries}) asy
   return h;
 }
 
-Finder day(int y, int m, int d) => find.byKey(dayCellKey(DateTime(y, m, d)));
+// Celda de un día del mes mostrado. Los días de los meses vecinos no se dibujan (outsideDaysVisible: false),
+// así que el número del día es único dentro del calendario.
+Finder day(int d) => find.descendant(of: find.byType(TableCalendar<DiaryEntry>), matching: find.text('$d'));
 
 void main() {
   group('apertura de la página', () {
@@ -75,7 +77,7 @@ void main() {
     testWidgets('elegimos ayer: cambian la cabecera y la lista', (tester) async {
       await openAgenda(tester);
 
-      await tapAndSettle(tester, day(2026, 11, 27));
+      await tapAndSettle(tester, day(27));
 
       expect(find.text('27 November 2026'), findsOneWidget);
       expect(find.text('Yesterday'), findsOneWidget);
@@ -85,19 +87,20 @@ void main() {
     testWidgets('día sin entradas: «No entries on this day.»', (tester) async {
       await openAgenda(tester);
 
-      await tapAndSettle(tester, day(2026, 11, 20));
+      await tapAndSettle(tester, day(20));
 
       expect(find.text('20 November 2026'), findsOneWidget);
       expect(find.text('No entries on this day.'), findsOneWidget);
     });
 
-    testWidgets('pulsamos un día gris del mes siguiente: el calendario pasa de página', (tester) async {
+    testWidgets('swipe a la izquierda: pasa al mes siguiente; el día elegido no cambia', (tester) async {
       await openAgenda(tester);
 
-      await tapAndSettle(tester, day(2026, 12, 2)); // se ve como «cola» en la cuadrícula de noviembre
+      await tester.fling(find.byType(TableCalendar<DiaryEntry>), const Offset(-300, 0), 1000);
+      await tester.pumpAndSettle();
 
       expect(find.text('December 2026'), findsOneWidget);
-      expect(find.text('Next month'), findsOneWidget);
+      expect(find.text('28 November 2026'), findsOneWidget);
     });
 
     testWidgets('las flechas pasan los meses; el día elegido no cambia', (tester) async {
@@ -113,7 +116,7 @@ void main() {
     testWidgets('Today vuelve a hoy desde otro mes', (tester) async {
       await openAgenda(tester);
       await tapAndSettle(tester, find.byTooltip('Previous month'));
-      await tapAndSettle(tester, day(2026, 10, 10));
+      await tapAndSettle(tester, day(10));
       expect(find.text('10 October 2026'), findsOneWidget);
 
       await tapAndSettle(tester, find.text('Today'));
@@ -125,7 +128,7 @@ void main() {
 
     testWidgets('cambiar al perfil y volver no restablece el día elegido', (tester) async {
       await openAgenda(tester);
-      await tapAndSettle(tester, day(2026, 11, 27));
+      await tapAndSettle(tester, day(27));
 
       await tapAndSettle(tester, profileTab);
       expect(find.text('My diary'), findsOneWidget);
@@ -162,7 +165,7 @@ void main() {
 
     testWidgets('se borró la última entrada del día: aparece «No entries on this day.»', (tester) async {
       final Harness h = await openAgenda(tester);
-      await tapAndSettle(tester, day(2026, 11, 27));
+      await tapAndSettle(tester, day(27));
 
       await tapAndSettle(tester, find.byTooltip('Delete entry'));
       await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Delete'));
@@ -213,16 +216,15 @@ void main() {
       expect(find.text('Surprise'), findsOneWidget);
     });
 
-    testWidgets('bajo los días con entradas se ven marcas (para el lector de pantalla: «N entries»)', (tester) async {
-      final SemanticsHandle handle = tester.ensureSemantics();
-      addTearDown(handle.dispose);
+    testWidgets('el calendario marca los días con entradas (eventLoader: cuántas hay en cada día)', (tester) async {
       await openAgenda(tester);
 
-      String label(int d) => tester.getSemantics(day(2026, 11, d)).label;
+      final TableCalendar<DiaryEntry> calendar = tester.widget(find.byType(TableCalendar<DiaryEntry>));
+      int count(int d) => calendar.eventLoader!(DateTime.utc(2026, 11, d)).length; // el paquete envía días en UTC
 
-      expect(label(28), '28 November 2026, today, 2 entries');
-      expect(label(27), '27 November 2026, 1 entry');
-      expect(label(26), '26 November 2026');
+      expect(count(28), 2);
+      expect(count(27), 1);
+      expect(count(26), 0);
     });
   });
 
