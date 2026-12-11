@@ -29,7 +29,7 @@ class SuggestionsList extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
           child: Material(
-            color: const Color(0xFAFFFFFF), // blanco al 98%
+            color: Colors.white, // opaco: con 98% se transparentaba el contenido de debajo
             elevation: 8,
             borderRadius: BorderRadius.circular(16),
             clipBehavior: Clip.antiAlias, // el redondeo recorta también el resalte del toque
