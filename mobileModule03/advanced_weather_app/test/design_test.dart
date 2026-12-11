@@ -62,6 +62,22 @@ void main() {
       expect(size.height, greaterThanOrEqualTo(40));
     });
 
+    testWidgets('el icono del botón de geolocalización contrasta con el botón (WCAG: mínimo 4,5:1)', (tester) async {
+      await pumpApp(tester);
+
+      final Finder button = find.byTooltip('Use my location');
+      final Icon icon = tester.widget<Icon>(
+        find.descendant(of: button, matching: find.byIcon(Icons.my_location)),
+      );
+      // El botón relleno usa el color primario del tema como fondo.
+      final Color background = Theme.of(tester.element(button)).colorScheme.primary;
+
+      final double a = icon.color!.computeLuminance();
+      final double b = background.computeLuminance();
+      final double ratio = (a > b ? a + 0.05 : b + 0.05) / (a > b ? b + 0.05 : a + 0.05);
+      expect(ratio, greaterThanOrEqualTo(4.5));
+    });
+
     testWidgets('la cruz solo aparece cuando hay texto y lo borra junto con las sugerencias', (tester) async {
       await pumpApp(tester);
       expect(find.byIcon(Icons.close), findsNothing);
@@ -180,6 +196,25 @@ void main() {
       ]) {
         expect(finder, findsOneWidget);
         expect(screen.contains(tester.getCenter(finder)), isTrue);
+      }
+    });
+
+    testWidgets('teléfono en horizontal: todo cabe sin desplazar (dos columnas)', (tester) async {
+      setScreen(tester, const Size(844, 390));
+      await pumpApp(tester);
+
+      // Hasta dónde llega la zona útil: la barra de pestañas de abajo.
+      final double limit = tester.getTopLeft(barTab('Today')).dy;
+      for (final Finder finder in [
+        onPage(find.text('Barcelona')),
+        onPage(find.text('Catalonia, Spain')),
+        onPage(find.byIcon(Icons.wb_cloudy)),
+        onPage(find.text('12.3°C')),
+        onPage(find.text('Partly cloudy')),
+        onPage(find.text('Wind: 10.5 km/h')),
+      ]) {
+        expect(finder, findsOneWidget);
+        expect(tester.getCenter(finder).dy, lessThan(limit));
       }
     });
 

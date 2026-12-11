@@ -23,6 +23,7 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onGeolocation;
 
   static const double _height = 68;
+  static const Color _locationIconColor = Color(0xFF0D1B2E);
 
   @override
   Size get preferredSize => const Size.fromHeight(_height);
@@ -86,7 +87,10 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
         Padding(
           padding: const EdgeInsets.only(right: 12),
           child: IconButton.filled(
-            icon: const Icon(Icons.my_location),
+            // El color del botón lo pone el tema (azul claro); el icono, expresamente oscuro:
+            // sin esto heredaba un gris claro de la barra y se fundía con el botón (contraste ~1:1).
+            // Azul casi negro sobre el azul claro: ~10:1 (WCAG pide 3:1 para iconos y 4,5:1 para texto).
+            icon: const Icon(Icons.my_location, color: _locationIconColor),
             tooltip: 'Use my location',
             onPressed: onGeolocation,
           ),
