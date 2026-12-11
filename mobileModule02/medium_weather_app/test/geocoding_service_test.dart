@@ -1,7 +1,5 @@
 // Tests de la búsqueda de ciudades (Open-Meteo Geocoding) con un cliente HTTP simulado.
 // No hay red: MockClient recibe la petición y devuelve una respuesta preparada de antemano.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex01.md).
 
 import 'dart:async';
 import 'dart:convert';

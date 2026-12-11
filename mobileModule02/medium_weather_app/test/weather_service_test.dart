@@ -1,7 +1,5 @@
 // Tests del análisis del pronóstico de Open-Meteo. La respuesta se montó a mano según la documentación
 // (https://open-meteo.com/en/docs); tiene la misma forma que la real.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/02-ex02.md).
 
 import 'dart:convert';
 
