@@ -1,6 +1,4 @@
 // ex00: página de inicio de sesión y camino hasta el perfil. Detalles: docs/04-ex00.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/04-ex00.md).
 
 import 'dart:async';
 
@@ -73,6 +71,20 @@ void main() {
       expect(h.auth.signInCalls, [SignInProvider.github]);
       expect(find.text('My diary'), findsOneWidget);
       expect(find.text('Signed in as u-gh'), findsOneWidget); // sin nombre ni correo: mostramos el uid
+    });
+
+    testWidgets('el resultado de signIn se perdió, pero Firebase dejó entrar: el perfil se abre igualmente', (tester) async {
+      final Harness h = await pumpApp(tester);
+      h.auth.gate = Completer<void>(); // signIn «no vuelve» nunca
+      await tapAndSettle(tester, loginButton);
+      await tester.tap(googleButton);
+      await tester.pump();
+
+      h.auth.signInExternally(alice); // solo llega el aviso de authStateChanges
+      await tester.pumpAndSettle();
+
+      expect(find.text('My diary'), findsOneWidget);
+      expect(find.text('Signed in as Alice'), findsOneWidget);
     });
 
     testWidgets('mientras se inicia sesión: los dos botones están desactivados, y en el pulsado gira el indicador', (tester) async {

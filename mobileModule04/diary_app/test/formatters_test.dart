@@ -1,4 +1,4 @@
-// Formato de fechas. IMPORTANTE: los tests no se han ejecutado (ver docs/04-ex00.md).
+// Formato de fechas.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:diary_app/ui/formatters.dart';

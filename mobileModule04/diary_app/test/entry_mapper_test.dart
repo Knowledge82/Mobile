@@ -1,6 +1,4 @@
 // Traducción entrada <-> documento de Firestore. Detalles: docs/04-ex01.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/04-ex00.md).
 
 import 'package:cloud_firestore/cloud_firestore.dart' show Timestamp;
 import 'package:flutter_test/flutter_test.dart';

@@ -1,7 +1,5 @@
 // ex01: perfil: lista, creación, lectura, borrado, funcionamiento sin red.
 // Detalles: docs/04-ex01.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/04-ex00.md).
 
 import 'dart:async';
 
