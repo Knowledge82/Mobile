@@ -1,6 +1,4 @@
 // Traducción de los códigos de error de Firebase Auth a los nuestros. Detalles: docs/04-ex00.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/04-ex00.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:advanced_diary_app/services/auth_service.dart';

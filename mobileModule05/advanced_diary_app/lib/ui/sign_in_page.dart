@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
+import '../models/app_user.dart';
 import '../services/auth_service.dart';
 import 'home_page.dart';
 
@@ -19,6 +22,39 @@ class _SignInPageState extends State<SignInPage> {
   // Con qué método entramos ahora (null: no pasa nada).
   SignInProvider? _busy;
 
+  // Escuchamos QUIÉN ha entrado (authStateChanges), y no solo el resultado de signIn: la fuente de
+  // verdad es el estado de Firebase. Si el resultado de signIn se pierde (la actividad del navegador
+  // se cerró, el plugin falló al convertir datos), el usuario ya está dentro y la página debe
+  // abrir la pantalla principal de todos modos.
+  StreamSubscription<AppUser?>? _authSubscription;
+  bool _homeOpened = false; // se abre una sola vez, aunque lleguen dos avisos
+
+  @override
+  void initState() {
+    super.initState();
+    _authSubscription = widget.services.auth.authStateChanges().listen((AppUser? user) {
+      if (user != null) _openHome(user);
+    });
+  }
+
+  @override
+  void dispose() {
+    _authSubscription?.cancel();
+    super.dispose();
+  }
+
+  void _openHome(AppUser user) {
+    if (_homeOpened || !mounted) return;
+    _homeOpened = true;
+    // pushReplacement: la página de inicio de sesión se sustituye por la pantalla principal, por eso
+    // «atrás» desde ella no vuelve aquí.
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => HomePage(services: widget.services, user: user),
+      ),
+    );
+  }
+
   Future<void> _signIn(SignInProvider provider) async {
     if (_busy != null) return; // un segundo toque mientras va el primero se ignora
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
@@ -26,14 +62,7 @@ class _SignInPageState extends State<SignInPage> {
 
     try {
       final user = await widget.services.auth.signIn(provider);
-      if (!mounted) return;
-      // pushReplacement: la página de inicio de sesión se sustituye por el perfil, por eso «atrás» desde
-      // el perfil lleva al saludo, y no a la página de inicio de sesión que ya no hace falta.
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(
-          builder: (BuildContext context) => HomePage(services: widget.services, user: user),
-        ),
-      );
+      _openHome(user); // si el aviso de authStateChanges llegó antes, aquí no se hace nada
     } on SignInCancelled {
       // Cerró la ventana de inicio de sesión: no es un error, no mostramos nada.
     } on AuthFailure catch (failure) {

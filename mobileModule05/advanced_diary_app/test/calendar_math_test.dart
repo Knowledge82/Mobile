@@ -1,6 +1,4 @@
 // ex01 (agenda): aritmética del calendario. Detalles: docs/05-ex01.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/05-ex00.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:advanced_diary_app/logic/calendar_math.dart';

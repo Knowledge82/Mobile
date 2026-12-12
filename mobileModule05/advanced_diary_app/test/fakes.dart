@@ -60,6 +60,13 @@ class FakeAuthService implements AuthService {
     _changes.add(null);
   }
 
+  // «Firebase dejó entrar al usuario, pero el resultado de signIn se perdió»: llega solo el aviso
+  // de authStateChanges (como en el teléfono con el fallo del plugin).
+  void signInExternally(AppUser user) {
+    _user = user;
+    _changes.add(user);
+  }
+
   // «El inicio de sesión desapareció solo» (token revocado, cierre desde otro dispositivo).
   void expireSession() {
     _user = null;

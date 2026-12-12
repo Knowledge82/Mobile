@@ -887,6 +887,7 @@ cd ~/Projects/Mobile/mobileModule05/advanced_diary_app
 flutter create --platforms=android --project-name advanced_diary_app .   # не затирает существующие файлы
 cd ~/Projects/Mobile
 PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule05/advanced_diary_app/android/app/src/main/AndroidManifest.xml
+tools/remove_task_affinity.sh mobileModule05/advanced_diary_app/android/app/src/main/AndroidManifest.xml   # иначе браузер не вернёт в приложение после входа
 tools/set_android_min_sdk.sh mobileModule05/advanced_diary_app/android/app/build.gradle.kts   # minSdk 24
 cd mobileModule05/advanced_diary_app
 flutterfire configure           # тот же проект Firebase; создаст НОВОЕ Android-приложение com.example.advanced_diary_app

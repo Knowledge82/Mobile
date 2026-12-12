@@ -1,7 +1,5 @@
 // ex01 (agenda): el propio widget del calendario, aparte de la base y de las páginas.
 // Detalles: docs/05-ex01.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/05-ex00.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

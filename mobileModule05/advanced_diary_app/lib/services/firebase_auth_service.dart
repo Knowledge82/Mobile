@@ -42,6 +42,12 @@ class FirebaseAuthService implements AuthService {
       return user;
     } on FirebaseAuthException catch (e) {
       throw translateAuthError(e.code);
+    } on AuthFailure {
+      rethrow; // nuestro propio error (arriba): no lo envolvemos otra vez
+    } catch (e) {
+      // Cualquier otro fallo del plugin (p. ej. un error de conversión de datos DESPUÉS de que Firebase
+      // ya haya dejado entrar al usuario): mostramos el texto real en vez de botones «muertos».
+      throw AuthUnknownFailure('$e');
     }
   }
 

@@ -1,7 +1,5 @@
 // ex00 (perfil): nombre, salir, últimas 2 entradas, total, porcentajes, nueva entrada.
 // Detalles: docs/05-ex00.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/05-ex00.md).
 
 import 'dart:async';
 

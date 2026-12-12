@@ -1,7 +1,5 @@
 // ex01 (agenda): la página con el calendario dentro de la aplicación completa.
 // Detalles: docs/05-ex01.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/05-ex00.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

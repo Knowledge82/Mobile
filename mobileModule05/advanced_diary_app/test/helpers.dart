@@ -38,7 +38,7 @@ Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-Finder get welcomeText => find.text('Welcome to your Diary');
+Finder get welcomeText => find.text('Diary');
 Finder get loginButton => find.widgetWithText(FilledButton, 'Login');
 Finder get googleButton => find.text('Continue with Google');
 Finder get githubButton => find.text('Continue with GitHub');

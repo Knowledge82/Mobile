@@ -1,7 +1,5 @@
 // «Estado de ánimo»: los nombres se guardan en la base, por eso no se pueden cambiar, y hay que leerlos
 // con tolerancia. Detalles: docs/04-ex01.md.
-//
-// IMPORTANTE: los tests no se han ejecutado (ver docs/04-ex00.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
