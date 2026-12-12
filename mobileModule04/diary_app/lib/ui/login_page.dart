@@ -83,19 +83,28 @@ class _LoginPageState extends State<LoginPage> {
                 padding: const EdgeInsets.all(24),
                 // Placa clara (92% de opacidad) bajo el texto: el follaje no impide
                 // leer ni en una pantalla alta ni en horizontal, donde ocupa más espacio.
+                // La sombra suave la despega del fondo.
                 child: Container(
-                  padding: const EdgeInsets.all(28),
+                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 32),
                   decoration: BoxDecoration(
                     color: const Color(0xEBF4F8EE),
                     borderRadius: BorderRadius.circular(24),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x33000000),
+                        blurRadius: 28,
+                        spreadRadius: 1,
+                        offset: Offset(0, 10),
+                      ),
+                    ],
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Welcome to your Diary',
+                        'Diary',
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.displaySmall?.copyWith(
+                        style: theme.textTheme.displayMedium?.copyWith(
                           color: const Color(0xFF1B5E20),
                           fontStyle: FontStyle.italic,
                           fontWeight: FontWeight.w600,

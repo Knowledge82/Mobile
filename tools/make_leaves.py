@@ -100,10 +100,10 @@ def place_leaf(layer, px, py, direction_deg, length, width, colors, bend, shadow
     sq.paste(tile, (r - pad, int(r - base_y)))
     sq = sq.rotate(-direction_deg, resample=Image.BICUBIC)  # +X → вдоль направления
     if shadow:
-        a = sq.split()[3].filter(ImageFilter.GaussianBlur(7))
+        a = sq.split()[3].filter(ImageFilter.GaussianBlur(9))
         sh = Image.new("RGBA", sq.size, (20, 40, 20, 0))
-        sh.putalpha(a.point(lambda p: int(p * 0.30)))
-        layer.alpha_composite(sh, (int(px - r + 5), int(py - r + 11)))
+        sh.putalpha(a.point(lambda p: int(p * 0.13)))
+        layer.alpha_composite(sh, (int(px - r + 4), int(py - r + 8)))
     layer.alpha_composite(sq, (int(px - r), int(py - r)))
 
 
@@ -146,6 +146,7 @@ def main():
         place_leaf(back, x, y, a, rnd.uniform(330, 400), rnd.uniform(170, 210),
                    ((52, 118, 58), (24, 84, 40)), bend=rnd.uniform(-25, 25), shadow=False)
     back = back.filter(ImageFilter.GaussianBlur(10))
+    back.putalpha(back.split()[3].point(lambda p: int(p * 0.55)))  # полупрозрачный: фон мягче
     canvas.alpha_composite(back)
 
     # --- ветки (передний план) ---
