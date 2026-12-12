@@ -76,6 +76,7 @@ Mobile/                          ← личный репозиторий (GitHub
 ├── tools/
 │   ├── export_module.sh         ← выгрузка модуля в репозиторий кампуса
 │   ├── patch_android_manifest.sh ← разрешения INTERNET и геолокации в AndroidManifest.xml
+│   ├── remove_task_affinity.sh   ← убирает taskAffinity="" (иначе вход через браузер не возвращается в приложение)
 │   ├── check_flutter_version.sh  ← сверка установленного Flutter/Dart с ожидаемой версией
 │   ├── make_background.py        ← генератор фона модуля 03 (картинка рисуется кодом, без лицензии)
 │   ├── make_leaves.py            ← генератор листвы для первого экрана модуля 04
@@ -866,6 +867,7 @@ cd ~/Projects/Mobile/mobileModule04/diary_app
 flutter create --platforms=android --project-name diary_app .   # не затирает существующие файлы
 cd ~/Projects/Mobile
 PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule04/diary_app/android/app/src/main/AndroidManifest.xml
+tools/remove_task_affinity.sh mobileModule04/diary_app/android/app/src/main/AndroidManifest.xml   # иначе браузер не вернёт в приложение после входа
 tools/set_android_min_sdk.sh mobileModule04/diary_app/android/app/build.gradle.kts   # minSdk 24
 cd mobileModule04/diary_app
 flutterfire configure           # после настройки проекта Firebase; заменяет lib/firebase_options.dart
