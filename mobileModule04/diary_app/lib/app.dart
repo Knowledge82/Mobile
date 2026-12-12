@@ -13,16 +13,26 @@ class DiaryApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Todos los textos de la aplicación salen del tema; con fontSizeFactor los agrandamos
-    // un poco en un solo sitio (el tamaño del sistema del usuario se aplica además encima).
-    final ThemeData base = ThemeData(
+    final ThemeData theme = ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E7D32)),
       useMaterial3: true,
     );
     return MaterialApp(
       title: 'Diary',
       debugShowCheckedModeBanner: false,
-      theme: base.copyWith(textTheme: base.textTheme.apply(fontSizeFactor: fontSizeFactor)),
+      theme: theme,
+      // Todos los textos un poco más grandes, en un solo sitio: multiplicamos el factor de
+      // texto de MediaQuery. Se suma al tamaño de letra que el usuario eligió en el sistema.
+      // (TextTheme.apply(fontSizeFactor) no sirve aquí: los tamaños del tema aún no están
+      // resueltos y salta una aserción.)
+      builder: (BuildContext context, Widget? child) {
+        final MediaQueryData media = MediaQuery.of(context);
+        final double system = media.textScaler.scale(14) / 14;
+        return MediaQuery(
+          data: media.copyWith(textScaler: TextScaler.linear(system * fontSizeFactor)),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       // La primera página es siempre la de inicio de sesión. Si ya hay sesión, ella misma
       // redirige al perfil (ver LoginPage).
       home: LoginPage(services: services),
