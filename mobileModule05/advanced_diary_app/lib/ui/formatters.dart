@@ -16,8 +16,6 @@ const List<String> monthNames = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-const List<String> weekdayShortNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
 // «November 2026»
 String formatMonth(DateTime date) => '${monthNames[date.month - 1]} ${date.year}';
 

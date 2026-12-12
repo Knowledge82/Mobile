@@ -107,14 +107,3 @@ List<DiaryEntry> entriesOnDay(List<DiaryEntry> entries, DateTime day) {
   found.sort(_newestFirst);
   return found;
 }
-
-// Cuántas entradas hay en cada día del calendario (clave: fecha sin hora).
-// El calendario dibuja con esto los puntos bajo los días en que se escribió algo.
-Map<DateTime, int> entryCountsByDay(List<DiaryEntry> entries) {
-  final Map<DateTime, int> counts = {};
-  for (final DiaryEntry e in entries) {
-    final DateTime key = DateTime(e.date.year, e.date.month, e.date.day);
-    counts[key] = (counts[key] ?? 0) + 1;
-  }
-  return counts;
-}

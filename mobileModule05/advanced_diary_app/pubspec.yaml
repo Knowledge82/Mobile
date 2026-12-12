@@ -19,6 +19,9 @@ dependencies:
   firebase_auth: ^7.0.1
   cloud_firestore: ^7.1.0
 
+  # Calendario listo (cuadrícula del mes, swipe, animación). Ver docs/05-ex01-table-calendar.md.
+  table_calendar: ^3.3.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
