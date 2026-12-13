@@ -152,7 +152,7 @@ void main() {
           content: 'Hello',
         ),
       );
-      await tester.pump();
+      await pumpStream(tester);
 
       expect(find.text('Total entries: 1'), findsOneWidget);
       expect(find.text('From the other phone'), findsOneWidget);
@@ -258,7 +258,7 @@ void main() {
       await tapAndSettle(tester, newEntryButton);
 
       await tester.enterText(titleField, '  A good day  ');
-      await tester.tap(find.text('Very happy'));
+      await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.text('Very happy')));
       await tester.enterText(contentField, 'We walked by the sea.');
       await tapAndSettle(tester, find.text('Save'));
 

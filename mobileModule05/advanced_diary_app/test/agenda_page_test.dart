@@ -209,7 +209,7 @@ void main() {
           content: 'From another phone.',
         ),
       );
-      await tester.pump();
+      await pumpStream(tester);
 
       expect(find.text('Surprise'), findsOneWidget);
     });

@@ -38,6 +38,17 @@ Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+// Esperar a que un cambio «de fuera» (h.diary.add sin pulsar nada) llegue hasta la pantalla.
+// El camino es largo: StreamController -> Stream.multi del doble -> StreamBuilder -> setState -> fotograma.
+// Cada salto cuesta un microtask, y un solo pump() puede dibujar el fotograma ANTES de que
+// llegue el último. Por eso: varias vueltas cortas y, al final, asentar las animaciones.
+Future<void> pumpStream(WidgetTester tester) async {
+  for (int i = 0; i < 5; i++) {
+    await tester.pump(const Duration(milliseconds: 10));
+  }
+  await tester.pumpAndSettle();
+}
+
 Finder get welcomeText => find.text('Diary');
 Finder get loginButton => find.widgetWithText(FilledButton, 'Login');
 Finder get googleButton => find.text('Continue with Google');
