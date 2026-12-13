@@ -885,6 +885,7 @@ cd ~/Projects/Mobile && EXPECTED="diary_app" CHECK=1 tools/export_module.sh 04 ~
 ```bash
 cd ~/Projects/Mobile/mobileModule05/advanced_diary_app
 flutter create --platforms=android --project-name advanced_diary_app .   # не затирает существующие файлы
+rm -f test/widget_test.dart   # шаблонный тест ссылается на несуществующий MyApp, ломает flutter analyze
 cd ~/Projects/Mobile
 PERMISSIONS=INTERNET tools/patch_android_manifest.sh mobileModule05/advanced_diary_app/android/app/src/main/AndroidManifest.xml
 tools/remove_task_affinity.sh mobileModule05/advanced_diary_app/android/app/src/main/AndroidManifest.xml   # иначе браузер не вернёт в приложение после входа
